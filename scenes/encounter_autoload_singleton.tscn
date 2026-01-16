@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dubd8xd7mvha8"]
+
+[ext_resource type="Script" uid="uid://8k6em6nstop0" path="res://scripts/encounter_autoload_singleton.gd" id="1_3kpok"]
+
+[node name="Node" type="Node"]
+script = ExtResource("1_3kpok")

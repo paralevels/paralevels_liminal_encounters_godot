@@ -1,0 +1,106 @@
+[gd_scene load_steps=12 format=3 uid="uid://ckpluolv74iyg"]
+
+[ext_resource type="Script" uid="uid://5fdhalafptk7" path="res://scripts/encounters_menu.gd" id="1_cpqv7"]
+[ext_resource type="Texture2D" uid="uid://calekecx78qy6" path="res://assets/menu_bg.png" id="1_di06f"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dp0as"]
+font_size = 48
+font_color = Color(0.8784314, 0.8784314, 0.8784314, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cpqv7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aquf8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_it4ig"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qp6r7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cpqv7"]
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.39215687)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aquf8"]
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.54901963)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_318ph"]
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.7058824)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_318ph"]
+
+[node name="EncountersMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cpqv7")
+
+[node name="BackgroundImage" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_di06f")
+expand_mode = 4
+stretch_mode = 6
+
+[node name="MainLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuTitle" type="Label" parent="MainLayout"]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_vertical = 1
+text = "Liminal Encounters"
+label_settings = SubResource("LabelSettings_dp0as")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CatalogFilter" type="HBoxContainer" parent="MainLayout"]
+custom_minimum_size = Vector2(1080, 84)
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Select" type="OptionButton" parent="MainLayout/CatalogFilter"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cpqv7")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_aquf8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_it4ig")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qp6r7")
+toggle_mode = false
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="EncountersList" type="VBoxContainer" parent="MainLayout/ScrollContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Footer" type="VBoxContainer" parent="MainLayout"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Info" type="Button" parent="MainLayout/Footer"]
+custom_minimum_size = Vector2(1080, 96)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.8784314, 0.8784314, 0.8784314, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_cpqv7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_aquf8")
+theme_override_styles/hover = SubResource("StyleBoxFlat_318ph")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_318ph")
+text = "[ ]"

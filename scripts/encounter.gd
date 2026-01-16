@@ -1,0 +1,244 @@
+extends Control
+
+const MAIN_MENU := "res://scenes/encounters_menu.tscn"
+const ENCOUNTER_JSON := [
+	"res://content/encounter/%s/encounter.json",
+	"user://content/encounter/%s/encounter.json",
+]
+const DIALOGUE_NAV := "DialogueRow/Margin/VRow/HRow"
+const CHOICE_WRAPPER := preload("res://scenes/encounter_dialogue_choice.tscn")
+
+# Image scroll control numbers
+const IMAGE_SCROLL := "ScrollRow/Margin/HRow"
+const IMAGE_SCROLL_LEFT_STATE = -1
+const IMAGE_SCROLL_CENTER_STATE = 0
+const IMAGE_SCROLL_RIGHT_STATE = 1
+const IMAGE_SCROLL_LEFT = -1     # Image is 3000x2000, viewport is 1080x2000.
+const IMAGE_SCROLL_RIGHT = 1     # 3 even cuts of 0-1080, 960-1920, 1920-3000.
+const IMAGE_LEFT_POS_X = 960.0   # Image viewport is centered at x = -960.
+const IMAGE_CENTER_POS_X = 0.0   # Add / subtract 960 each way to scroll.
+const IMAGE_RIGHT_POS_X = -960.0
+const IMAGE_POS_Y = 0.0          # Image y value stays at 0.0
+
+@onready var image: TextureRect = $ImageRow/Image
+@onready var image_scroll_left: Button = get_node(IMAGE_SCROLL + "/LeftContainer/Left")
+@onready var image_scroll_right: Button = get_node(IMAGE_SCROLL + "/RightContainer/Right")
+@onready var dialogue_text: Label = $DialogueRow/Margin/VRow/DialogueText
+@onready var prev_button: Button = get_node(DIALOGUE_NAV + "/LeftContainer/Previous")
+@onready var next_button: Button = get_node(DIALOGUE_NAV + "/RightContainer/Next")
+@onready var menu_button: Button = get_node(DIALOGUE_NAV + "/MiddleContainer/Menu")
+@onready var choice_container: HBoxContainer = get_node(DIALOGUE_NAV + "/RightContainer/Choices")
+
+# Navigation rules:
+# - current_scene, previous_scene, next_scene are indices into scenes[].
+# - Next normally moves linear (current+1), unless a choice set scene_offset.
+# - Choices do NOT move immediately; they just set scene_offset for Next.
+# - Previous returns to the previous_scene index-1 and choice branch origin.
+
+var encounter_id: int = EncounterAutoloadSingleton.CURRENT_ENCOUNTER_ID
+var save_key: String = "encounter_%d" % encounter_id
+
+var scenes: Array = []       # Saves scenes from JSON
+var choices: Array[int] = [] # Saves choices made by user
+var previous_scene: int = -1 # Previous scene array index
+var current_scene: int = 0   # Current scene array index
+var next_scene: int = 1      # Next scene array index
+var last_scene: int = -1     # Last scene array index
+var scene_offset: int = 0    # Scene array index offset
+
+var image_scroll_state: int = IMAGE_SCROLL_CENTER_STATE
+
+func _ready():
+	_ensure_user_content()
+	_load_encounter_data()
+	_setup_button_signals()
+	_show_scene()
+
+func _source() -> int:
+	# Encounter contents are divided by ID number range
+	# 1000000 to 2000000 for built-in
+	# Over 2000000 for extension packets
+	if encounter_id < 2000000:
+		return 0
+	return 1
+
+func _ensure_user_content():
+	var path := "user://content/encounter"
+	var dir := DirAccess.open("user://")
+	if dir:
+		dir.make_dir_recursive(path)
+
+func _encounter_completed():
+	return current_scene > last_scene
+
+func _load_encounter_data():
+	var filename: String = ENCOUNTER_JSON[_source()] % encounter_id
+	var file := FileAccess.open(filename, FileAccess.READ)
+	if file == null:
+		push_error("Failed to open encounter json: %s" % filename)
+		_go_to_main_menu()
+	var text := file.get_as_text()
+	var data : Variant = JSON.parse_string(text)
+	if data is Dictionary and data.has("scenes"):
+		scenes = data["scenes"]
+		choices.resize(scenes.size())
+		last_scene = scenes.size() - 1
+		var save_data: Dictionary = \
+			EncounterAutoloadSingleton.read_save_file(save_key)
+		# Status 1 = In Progress. Load scene state.
+		if save_data.get("status_id") == 1:
+			previous_scene = save_data.get("previous_scene", previous_scene)
+			current_scene = save_data.get("current_scene", current_scene)
+			next_scene = save_data.get("next_scene", next_scene)
+	else:
+		push_error("Failed to load encounter data.")
+		_go_to_main_menu()
+
+func _save_data():
+	var save_data: Dictionary = \
+		EncounterAutoloadSingleton.read_save_file(save_key)
+	if _encounter_completed():
+		# Status 2 = Completed
+		# Encounter will start from the beginning
+		save_data["status_id"] = 2
+	else:
+		# Status 1 = In Progress
+		save_data["status_id"] = 1
+		# Save scene state
+		save_data["previous_scene"] = previous_scene
+		save_data["current_scene"] = current_scene
+		save_data["next_scene"] = next_scene
+	EncounterAutoloadSingleton.write_save_file(save_key, save_data)
+
+func _show_scene():
+	# Save first
+	_save_data()
+
+	# The End
+	if _encounter_completed():
+		_go_to_main_menu()
+		return
+
+	# Error
+	if scenes.size() == 0:
+		return
+
+	# Get scene
+	var scene: Dictionary = scenes[current_scene]
+
+	# Set image
+	image.texture = load(scene["image"])
+
+	# Reset image scroll and position
+	image_scroll_state = IMAGE_SCROLL_CENTER_STATE
+	image.set_position(Vector2(IMAGE_CENTER_POS_X, IMAGE_POS_Y))
+	_update_scroll_button_states()
+
+	# Set dialogue text
+	dialogue_text.text = scene.get("text", "")
+	if dialogue_text.text.length() > 280:
+		push_warning("Scene %d dialogue text pushes boundary." % current_scene)
+
+	# Reset Previous button
+	prev_button.visible = current_scene > 0
+
+	# Reset Next button
+	next_button.visible = false
+	if current_scene < last_scene:
+		next_button.text = "Next"
+	else:
+		next_button.text = "End"
+
+	# Reset offset
+	scene_offset = 0
+
+	# Delete old choices
+	_delete_choices()
+
+	# Either show choices or the Next button
+	if scene.has("choices"):
+		var choices_data: Array = scene.get("choices")
+		for i in range(choices_data.size()):
+			var choice_data: Dictionary = choices_data[i]
+			var choice_wrapper: MarginContainer = CHOICE_WRAPPER.instantiate()
+			# Add choice button objects to the scene tree
+			choice_container.add_child(choice_wrapper)
+			# Set up choice button data
+			choice_wrapper.setup_from_data(choice_data, i)
+			# Connect choice button press to handler
+			choice_wrapper.choice_button.pressed.connect(
+				_on_choice_pressed.bind(i, int(choice_data.get("next_scene"))))
+	else:
+		next_button.visible = true
+
+func _setup_button_signals():
+	prev_button.pressed.connect(_on_prev_pressed)
+	next_button.pressed.connect(_on_next_pressed)
+	image_scroll_left.pressed.connect(_on_image_scroll_left_pressed)
+	image_scroll_right.pressed.connect(_on_image_scroll_right_pressed)
+	menu_button.pressed.connect(_on_menu_pressed)
+
+func _on_prev_pressed():
+	# Compute next, current, previous scene indexes
+	# for the previous scene
+	next_scene = previous_scene + 1
+	current_scene = previous_scene
+	previous_scene = previous_scene - 1
+	# Show the previous scene
+	_show_scene()
+
+func _on_next_pressed():
+	# Compute previous, current, next scene indexes
+	# for the next scene
+	previous_scene = current_scene
+	current_scene = next_scene + scene_offset
+	next_scene = next_scene + scene_offset + 1
+	# Show to next scene
+	_show_scene()
+
+func _get_image_scroll_position(scroll_direction: int):
+	# Get new scroll state while staying inbounds
+	image_scroll_state = clamp(
+		image_scroll_state + scroll_direction, # New scroll state
+		IMAGE_SCROLL_LEFT_STATE,               # Left state minimum
+		IMAGE_SCROLL_RIGHT_STATE)              # Right state maximum
+	# Match new scroll state to image positions
+	match image_scroll_state:
+		IMAGE_SCROLL_LEFT_STATE:
+			return Vector2(IMAGE_LEFT_POS_X, IMAGE_POS_Y)
+		IMAGE_SCROLL_CENTER_STATE:
+			return Vector2(IMAGE_CENTER_POS_X, IMAGE_POS_Y)
+		IMAGE_SCROLL_RIGHT_STATE:
+			return Vector2(IMAGE_RIGHT_POS_X, IMAGE_POS_Y)
+
+func _update_scroll_button_states():
+	image_scroll_left.disabled = (image_scroll_state == IMAGE_SCROLL_LEFT_STATE)
+	image_scroll_right.disabled = (image_scroll_state == IMAGE_SCROLL_RIGHT_STATE)
+
+func _on_image_scroll_left_pressed():
+	image.set_position(_get_image_scroll_position(IMAGE_SCROLL_LEFT))
+	_update_scroll_button_states()
+
+func _on_image_scroll_right_pressed():
+	image.set_position(_get_image_scroll_position(IMAGE_SCROLL_RIGHT))
+	_update_scroll_button_states()
+
+func _delete_choices():
+	# Delete old choices when scene changes or choice made
+	for choice_button in choice_container.get_children():
+		choice_button.queue_free()
+
+func _on_choice_pressed(choice: int, choice_offset: int):
+	_delete_choices()               # Delete choices
+	choices[current_scene] = choice # Save choice
+	next_button.visible = true      # Show Next button
+	# Compute scene offset
+	# Normally step 1 scene. Offset of 1 means step 2 scenes.
+	scene_offset = choice_offset - current_scene - 1
+	# No scene change after making a choice
+
+func _on_menu_pressed():
+	_go_to_main_menu()
+
+func _go_to_main_menu():
+	get_tree().change_scene_to_file(MAIN_MENU)

@@ -1,0 +1,319 @@
+[gd_scene load_steps=25 format=3 uid="uid://cmpw833hjfbya"]
+
+[ext_resource type="Script" uid="uid://bfxmai64ney6x" path="res://scripts/encounter.gd" id="1_lp88p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0kgoe"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nw3qf"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mw7nh"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uu60v"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ip0ee"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_se0eo"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_034qn"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8lsj0"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x7m0v"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4v40o"]
+content_margin_left = 16.0
+content_margin_top = 12.0
+content_margin_right = 16.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aw8b7"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lp88p"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_75kek"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ensgf"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kb58x"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kyyri"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2rix4"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2kmb0"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_owrdj"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eu4s7"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_woaxd"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2dnca"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3l52i"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[node name="Encounter" type="Control"]
+custom_minimum_size = Vector2(1080, 2000)
+layout_mode = 3
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -540.0
+offset_right = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lp88p")
+
+[node name="ImageRow" type="VBoxContainer" parent="."]
+clip_contents = true
+custom_minimum_size = Vector2(3000, 2000)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -960.0
+offset_right = 960.0
+offset_bottom = 2000.0
+grow_horizontal = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Image" type="TextureRect" parent="ImageRow"]
+custom_minimum_size = Vector2(3000, 2000)
+layout_mode = 2
+stretch_mode = 2
+
+[node name="Character" type="TextureRect" parent="ImageRow"]
+layout_mode = 2
+
+[node name="SymbolLayer" type="Control" parent="ImageRow"]
+layout_mode = 2
+
+[node name="ScrollRow" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(1080, 114)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 686.0
+offset_bottom = 800.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Margin" type="MarginContainer" parent="ScrollRow"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="HRow" type="HBoxContainer" parent="ScrollRow/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="LeftContainer" type="HBoxContainer" parent="ScrollRow/Margin/HRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Left" type="Button" parent="ScrollRow/Margin/HRow/LeftContainer"]
+custom_minimum_size = Vector2(80, 82)
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0kgoe")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_nw3qf")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_mw7nh")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_uu60v")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ip0ee")
+text = "<<"
+
+[node name="RightContainer" type="HBoxContainer" parent="ScrollRow/Margin/HRow"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="Right" type="Button" parent="ScrollRow/Margin/HRow/RightContainer"]
+custom_minimum_size = Vector2(80, 82)
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxEmpty_se0eo")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_034qn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_8lsj0")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_x7m0v")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4v40o")
+text = ">>"
+
+[node name="DialogueRow" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(1080, 400)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -400.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="Margin" type="MarginContainer" parent="DialogueRow"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VRow" type="VBoxContainer" parent="DialogueRow/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="DialogueText" type="Label" parent="DialogueRow/Margin/VRow"]
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_aw8b7")
+autowrap_mode = 3
+
+[node name="HRow" type="HBoxContainer" parent="DialogueRow/Margin/VRow"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="LeftContainer" type="HBoxContainer" parent="DialogueRow/Margin/VRow/HRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="Previous" type="Button" parent="DialogueRow/Margin/VRow/HRow/LeftContainer"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lp88p")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_75kek")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ensgf")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_kb58x")
+text = "Previous"
+
+[node name="MiddleContainer" type="HBoxContainer" parent="DialogueRow/Margin/VRow/HRow"]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Menu" type="Button" parent="DialogueRow/Margin/VRow/HRow/MiddleContainer"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kyyri")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2rix4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2kmb0")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_owrdj")
+text = "Menu"
+
+[node name="RightContainer" type="HBoxContainer" parent="DialogueRow/Margin/VRow/HRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="Next" type="Button" parent="DialogueRow/Margin/VRow/HRow/RightContainer"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_eu4s7")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_woaxd")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2dnca")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3l52i")
+text = "Next"
+
+[node name="Choices" type="HBoxContainer" parent="DialogueRow/Margin/VRow/HRow/RightContainer"]
+layout_mode = 2

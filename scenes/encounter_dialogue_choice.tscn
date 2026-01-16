@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://dj1vv0ki26vpo"]
+
+[ext_resource type="Script" uid="uid://dideqkdvkfs12" path="res://scripts/encounter_dialogue_choice.gd" id="1_r78hn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fqgo5"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r78hn"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0d0lq"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bgdm5"]
+content_margin_left = 24.0
+content_margin_top = 12.0
+content_margin_right = 24.0
+content_margin_bottom = 12.0
+
+[node name="Margin" type="MarginContainer"]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+script = ExtResource("1_r78hn")
+
+[node name="Choice" type="Button" parent="."]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_fqgo5")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_r78hn")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_0d0lq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bgdm5")
+text = "Choice"
