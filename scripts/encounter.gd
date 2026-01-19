@@ -2,8 +2,8 @@ extends Control
 
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
 const ENCOUNTER_JSON := [
-	"res://content/encounter/%s/encounter.json",
-	"user://content/encounter/%s/encounter.json",
+	"res://content/encounters/%s/encounter.json",
+	"user://content/encounters/%s/encounter.json",
 ]
 const DIALOGUE_NAV := "DialogueRow/Margin/VRow/HRow"
 const CHOICE_WRAPPER := preload("res://scenes/encounter_dialogue_choice.tscn")
@@ -63,7 +63,7 @@ func _source() -> int:
 	return 1
 
 func _ensure_user_content():
-	var path := "user://content/encounter"
+	var path := "user://content/encounters"
 	var dir := DirAccess.open("user://")
 	if dir:
 		dir.make_dir_recursive(path)

@@ -10,7 +10,7 @@ metadata={
 
 [deps]
 
-source_file="res://content/encounter/1000001/images/1.webp"
+source_file="res://content/encounters/1000001/images/1.webp"
 dest_files=["res://.godot/imported/1.webp-9b55f6106db9cca84214bd2371e57e2e.ctex"]
 
 [params]
