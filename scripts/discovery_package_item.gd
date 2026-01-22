@@ -1,0 +1,113 @@
+extends Button
+
+class_name DiscoveryPackageItem
+
+const CACHE_PATH := "user://cache/packages/images"
+
+@onready var thumbnail: TextureRect = $MarginContainer/ImageContainer/Thumbnail
+@onready var title_label: Label = $MarginContainer/LabelContainer/TitleLabel
+@onready var status_label: Label = $MarginContainer/LabelContainer/StatusLabel
+@onready var http_image: HTTPRequest = $HttpImage
+
+var package_id    : int = -1
+var locked        : bool = false
+var title         : String = ""
+var desc          : String = ""
+var catalog_file  : String = ""
+var package_file  : String = ""
+var image_file    : String = ""
+var catalog_url   : String = ""
+var package_url   : String = ""
+var image_url     : String = ""
+var version       : String = ""
+var package_status: int = 0 # 0 = New, 1 = Installing, 2 = Installed
+
+func _ready():
+	_ensure_user_cache_dir()
+	http_image.request_completed.connect(_on_cache_image_request_completed)
+
+func _ensure_user_cache_dir() -> void:
+	var dir := DirAccess.open("user://")
+	if dir:
+		dir.make_dir_recursive(CACHE_PATH)
+
+func _cache_image():
+	if image_url == "":
+		return
+	var err := http_image.request(image_url)
+	if err != OK:
+		status_label.text = "Failed to cache image %s." % image_url
+
+func _on_cache_image_request_completed(
+	result:        int,
+	response_code: int,
+	_headers:       PackedStringArray,
+	body:          PackedByteArray) -> void:
+
+	if result != HTTPRequest.RESULT_SUCCESS or \
+		response_code < 200 or response_code >= 300:
+		return
+
+	var cached_image = CACHE_PATH + "/" + image_file
+	var file := FileAccess.open(cached_image, FileAccess.WRITE)
+	file.store_buffer(body)
+	file.close()
+	_place_thumbnail()
+
+func _place_thumbnail():
+	var cached_image = CACHE_PATH + "/" + image_file
+	var bytes: PackedByteArray = FileAccess.get_file_as_bytes(cached_image)
+	var image = Image.new()
+	# Try webp, png, and jpg formats
+	var err := image.load_webp_from_buffer(bytes)
+	if err != OK:
+		err = image.load_png_from_buffer(bytes)
+	if err != OK:
+		err = image.load_jpg_from_buffer(bytes)
+	if err != OK:
+		return
+	var texture := ImageTexture.create_from_image(image)
+	thumbnail.texture = texture
+
+func _decorate_status() -> void:
+	# Decorate label based on saved status
+	match package_status:
+		0:
+			# Green label
+			status_label.text = "NEW"
+			status_label.add_theme_color_override("font_color", Color(0.0, 0.58, 0.30))
+		1:
+			# Orange label
+			status_label.text = "INSTALLING"
+			status_label.add_theme_color_override("font_color", Color(1.0, 0.64, 0.25))
+		2:
+			# Indigo label
+			status_label.text = "INSTALLED"
+			status_label.add_theme_color_override("font_color", Color(0.17, 0.0, 0.70))
+
+func set_package_status(status: int) -> void:
+	package_status = status
+	_decorate_status()
+
+func setup_from_data(pack: Dictionary) -> void:
+	package_id   = int(pack.get("id", -1))
+	locked       = pack.get("locked", false)
+	title        = pack.get("title", "Untitled")
+	desc         = pack.get("description", "")
+	catalog_file = pack.get("catalog_file", "")
+	package_file = pack.get("package_file", "")
+	image_file   = pack.get("image_file", "")
+	catalog_url  = pack.get("catalog_url", "")
+	package_url  = pack.get("package_url", "")
+	image_url    = pack.get("image_url", "")
+	version      = pack.get("version", "")	
+	title_label.text = title
+	
+	_decorate_status()
+	
+	# Download, cache thumbnail if file does not exist
+	var cached_image = CACHE_PATH + "/" + image_file
+	if not FileAccess.file_exists(cached_image):
+		_cache_image()
+	else:
+		_place_thumbnail()

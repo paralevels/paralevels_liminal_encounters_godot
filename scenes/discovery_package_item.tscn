@@ -1,0 +1,71 @@
+[gd_scene load_steps=6 format=3 uid="uid://bssi5fwm442m5"]
+
+[ext_resource type="Script" uid="uid://d2ru6r5rjysmx" path="res://scripts/discovery_package_item.gd" id="1_b2e5b"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b2e5b"]
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.39215687)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xphqb"]
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.54901963)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_152qt"]
+bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.7058824)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b2e5b"]
+
+[node name="DiscoveryPackageItem" type="Button"]
+custom_minimum_size = Vector2(1080, 360)
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 360.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_b2e5b")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xphqb")
+theme_override_styles/hover = SubResource("StyleBoxFlat_152qt")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_b2e5b")
+script = ExtResource("1_b2e5b")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(1080, 360)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 360.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+
+[node name="ImageContainer" type="HBoxContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(320, 320)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Thumbnail" type="TextureRect" parent="MarginContainer/ImageContainer"]
+custom_minimum_size = Vector2(320, 320)
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="LabelContainer" type="HBoxContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(680, 320)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 0
+
+[node name="TitleLabel" type="Label" parent="MarginContainer/LabelContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 48
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/LabelContainer"]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 2
+
+[node name="HttpImage" type="HTTPRequest" parent="."]
