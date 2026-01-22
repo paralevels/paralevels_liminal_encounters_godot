@@ -127,7 +127,7 @@ func _show_scene():
 	var scene: Dictionary = scenes[current_scene]
 
 	# Set image
-	image.texture = load(scene["image"])
+	image.texture = _load_texture(scene["image"])
 
 	# Reset image scroll and position
 	image_scroll_state = IMAGE_SCROLL_CENTER_STATE
@@ -170,6 +170,35 @@ func _show_scene():
 				_on_choice_pressed.bind(i, int(choice_data.get("next_scene"))))
 	else:
 		next_button.visible = true
+
+func _load_texture(path: String) -> Texture2D:
+	if path.begins_with("res://"):
+		# Imported resource, safe to load
+		var tex := load(path)
+		return tex if tex is Texture2D else null
+
+	if path.begins_with("user://"):
+		# Raw file on disk, load via Image
+		if not FileAccess.file_exists(path):
+			push_error("Image missing on disk: %s" % path)
+			return null
+
+		var img := Image.new()
+		var err := OK
+
+		# If you're always using webp, use this:
+		err = img.load(path)
+
+		# In Godot 4, Image.load() auto-detects format by extension,
+		# so you usually don't need load_webp_from_buffer.
+		if err != OK:
+			push_error("Failed to load image file: %s err=%d" % [path, err])
+			return null
+
+		return ImageTexture.create_from_image(img)
+
+	push_error("Unsupported image path: %s" % path)
+	return null
 
 func _setup_button_signals():
 	prev_button.pressed.connect(_on_prev_pressed)
