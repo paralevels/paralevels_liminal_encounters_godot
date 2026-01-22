@@ -6,13 +6,14 @@ const CACHE_PATH := "user://cache/packages/images"
 
 @onready var thumbnail: TextureRect = $MarginContainer/ImageContainer/Thumbnail
 @onready var title_label: Label = $MarginContainer/LabelContainer/TitleLabel
+@onready var desc_label: Label = $MarginContainer/LabelContainer/DescLabel
 @onready var status_label: Label = $MarginContainer/LabelContainer/StatusLabel
 @onready var http_image: HTTPRequest = $HttpImage
 
 var package_id    : int = -1
 var locked        : bool = false
 var title         : String = ""
-var desc          : String = ""
+var description   : String = ""
 var catalog_file  : String = ""
 var package_file  : String = ""
 var image_file    : String = ""
@@ -93,7 +94,7 @@ func setup_from_data(pack: Dictionary) -> void:
 	package_id   = int(pack.get("id", -1))
 	locked       = pack.get("locked", false)
 	title        = pack.get("title", "Untitled")
-	desc         = pack.get("description", "")
+	description  = pack.get("description", "")
 	catalog_file = pack.get("catalog_file", "")
 	package_file = pack.get("package_file", "")
 	image_file   = pack.get("image_file", "")
@@ -102,7 +103,7 @@ func setup_from_data(pack: Dictionary) -> void:
 	image_url    = pack.get("image_url", "")
 	version      = pack.get("version", "")	
 	title_label.text = title
-	
+	desc_label.text = description
 	_decorate_status()
 	
 	# Download, cache thumbnail if file does not exist
