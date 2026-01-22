@@ -5,6 +5,7 @@ const ENCOUNTER_JSON := [
 	"res://content/encounters/%s/encounter.json",
 	"user://content/encounters/%s/encounter.json",
 ]
+const ENCOUNTER_IMAGE_PATH := "content/encounters/%d/images"
 const DIALOGUE_NAV := "DialogueRow/Margin/VRow/HRow"
 const CHOICE_WRAPPER := preload("res://scenes/encounter_dialogue_choice.tscn")
 
@@ -171,13 +172,17 @@ func _show_scene():
 	else:
 		next_button.visible = true
 
-func _load_texture(path: String) -> Texture2D:
-	if path.begins_with("res://"):
+func _load_texture(filename: String) -> Texture2D:
+	var root := "res://" if _source() == 0 else "user://"
+	var path := "{0}{1}/{2}".format(
+		[root, ENCOUNTER_IMAGE_PATH % encounter_id, filename])
+
+	if root == "res://":
 		# Imported resource, safe to load
 		var tex := load(path)
 		return tex if tex is Texture2D else null
 
-	if path.begins_with("user://"):
+	if root == "user://":
 		# Raw file on disk, load via Image
 		if not FileAccess.file_exists(path):
 			push_error("Image missing on disk: %s" % path)
@@ -189,10 +194,8 @@ func _load_texture(path: String) -> Texture2D:
 		# If you're always using webp, use this:
 		err = img.load(path)
 
-		# In Godot 4, Image.load() auto-detects format by extension,
-		# so you usually don't need load_webp_from_buffer.
 		if err != OK:
-			push_error("Failed to load image file: %s err=%d" % [path, err])
+			push_error("Failed to load image file: %s" % path)
 			return null
 
 		return ImageTexture.create_from_image(img)
