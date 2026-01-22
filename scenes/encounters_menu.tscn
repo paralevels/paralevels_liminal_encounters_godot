@@ -31,16 +31,17 @@ content_margin_top = 12.0
 content_margin_right = 12.0
 content_margin_bottom = 12.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cpqv7"]
-bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.39215687)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t66i2"]
+content_margin_bottom = 12.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aquf8"]
-bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.54901963)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p7a7o"]
+content_margin_bottom = 12.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_318ph"]
-bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.7058824)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4t8bd"]
+content_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_318ph"]
+content_margin_bottom = 12.0
 
 [node name="EncountersMenu" type="Control"]
 layout_mode = 3
@@ -110,13 +111,14 @@ layout_mode = 2
 theme_override_constants/separation = 8
 
 [node name="Portal" type="Button" parent="MainLayout/Footer"]
-custom_minimum_size = Vector2(1080, 96)
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_colors/font_color = Color(0.8784314, 0.8784314, 0.8784314, 1)
 theme_override_font_sizes/font_size = 48
-theme_override_styles/normal = SubResource("StyleBoxFlat_cpqv7")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_aquf8")
-theme_override_styles/hover = SubResource("StyleBoxFlat_318ph")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_t66i2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_p7a7o")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_4t8bd")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_318ph")
 text = "[ ]"
