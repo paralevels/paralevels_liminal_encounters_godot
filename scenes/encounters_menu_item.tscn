@@ -54,6 +54,6 @@ vertical_alignment = 1
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_font_sizes/font_size = 32
-text = "[Status]"
+text = "Status"
 horizontal_alignment = 2
 vertical_alignment = 1
