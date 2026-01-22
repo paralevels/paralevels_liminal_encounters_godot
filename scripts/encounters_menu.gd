@@ -2,10 +2,12 @@ extends Control
 
 const CATALOG_DIR := ["res://content/catalog", "user://content/catalog"]
 const MENU_ITEM_SCENE := preload("res://scenes/encounters_menu_item.tscn")
+const ENCOUNTER_SCENE := "res://scenes/encounter.tscn"
+const DISCOVERY_SCENE := "res://scenes/discovery.tscn"
 
 @onready var catalog_filter: OptionButton = $MainLayout/CatalogFilter/Select
-@onready var encounter_list: VBoxContainer = \
-	$MainLayout/ScrollContainer/EncountersList
+@onready var encounter_list: VBoxContainer = $MainLayout/ScrollContainer/EncountersList
+@onready var portal_button: Button = $MainLayout/Footer/Portal
 
 const default_catalog_filter := "Show All"
 
@@ -17,6 +19,7 @@ func _ready():
 	_load_catalog_filter()
 	_setup_catalog_filter()
 	_load_menu()
+	portal_button.pressed.connect(_on_portal_pressed)
 
 func _ensure_user_content():
 	var path := "user://content/catalog"
@@ -124,4 +127,7 @@ func _load_menu() -> void:
 func _on_encounter_item_pressed(encounter: EncountersMenuItem) -> void:
 	# Set global variable for all scenes
 	EncounterAutoloadSingleton.CURRENT_ENCOUNTER_ID = encounter.encounter_id
-	get_tree().change_scene_to_file("res://scenes/encounter.tscn")
+	get_tree().change_scene_to_file(ENCOUNTER_SCENE)
+
+func _on_portal_pressed() -> void:
+	get_tree().change_scene_to_file(DISCOVERY_SCENE)
