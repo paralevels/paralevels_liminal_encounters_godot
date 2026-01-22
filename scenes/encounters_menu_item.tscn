@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://5te4k3477lyx"]
+[gd_scene load_steps=7 format=3 uid="uid://5te4k3477lyx"]
 
 [ext_resource type="Script" uid="uid://deutjd85o8qp8" path="res://scripts/encounters_menu_item.gd" id="1_q2mx1"]
 
@@ -10,6 +10,9 @@ bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.54901963)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gi4xk"]
 bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.7058824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ey4u6"]
+bg_color = Color(0.05882353, 0.05882353, 0.05882353, 0.47058824)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q2mx1"]
 
@@ -26,6 +29,7 @@ theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_q2mx1")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ghedk")
 theme_override_styles/hover = SubResource("StyleBoxFlat_gi4xk")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ey4u6")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_q2mx1")
 script = ExtResource("1_q2mx1")
 
