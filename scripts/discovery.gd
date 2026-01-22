@@ -28,6 +28,8 @@ func _ready():
 func _ensure_user_downloads_dir() -> void:
 	var dir := DirAccess.open("user://")
 	if dir:
+		dir.make_dir_recursive(CONTENT_PATH + "/catalog")
+		dir.make_dir_recursive(CONTENT_PATH + "/encounters")
 		dir.make_dir_recursive(DOWNLOADS_PATH)
 		dir.make_dir_recursive(EXTRACT_PATH)
 
