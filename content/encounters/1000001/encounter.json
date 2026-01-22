@@ -4,12 +4,12 @@
   "scenes": [
     {
       "id": 0,
-      "image": "res://content/encounters/1000001/images/1.webp",
+      "image": "0.webp",
       "text": "You arrive at the threshold of something you can’t yet name.",
     },
     {
       "id": 1,
-      "image": "res://content/encounters/1000001/images/2.webp",
+      "image": "1.webp",
       "text": "Do you move closer, or do you hold back and watch?\n\n  1. Yes\n  2. No",
       "choices": [
           {
@@ -26,12 +26,12 @@
     },
     {
       "id": 2,
-      "image": "res://content/encounters/1000001/images/3.webp",
+      "image": "2.webp",
       "text": "Whatever you chose, the moment has already changed you. Whatever you chose, the moment has already changed you. Whatever you chose, the moment has already changed you. Whatever you chose, the moment has already changed you. TTTTTTTTTTTTT",
     },
     {
       "id": 3,
-      "image": "res://content/encounters/1000001/images/3.webp",
+      "image": "3.webp",
       "text": "The End.",
     }
   ]

@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5het05fnmmgb"
-path="res://.godot/imported/1.webp-9b55f6106db9cca84214bd2371e57e2e.ctex"
+uid="uid://cwr3upt5hr2is"
+path="res://.godot/imported/1.webp-d3dc29fb1ba8b79493873722952d469d.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://content/encounters/1000001/images/1.webp"
-dest_files=["res://.godot/imported/1.webp-9b55f6106db9cca84214bd2371e57e2e.ctex"]
+dest_files=["res://.godot/imported/1.webp-d3dc29fb1ba8b79493873722952d469d.ctex"]
 
 [params]
 
