@@ -12,7 +12,6 @@ const DISCOVERY_SCENE := "res://scenes/discovery.tscn"
 const default_catalog_filter := "Show All"
 
 var catalog_array: Array = []
-var current_catalog_filter : String = "Show All" 
 
 func _ready():
 	_load_catalog_array()
@@ -32,14 +31,20 @@ func _load_catalog_filter() -> void:
 	var filter_values: Dictionary = {}
 	for catalog in catalog_array:
 		filter_values[catalog.get("catalog", "Untitled")] = true
+
 	# Clear filters
 	catalog_filter.clear()
+
 	# Put default option first
 	catalog_filter.add_item(default_catalog_filter, 0)
+
 	var i: int = 1 # Start index from 1
+
 	# Put catalog names as options
 	var filter_array := filter_values.keys()
-	filter_array.sort() # Create order from key values
+	# Sort names
+	filter_array.sort()
+
 	for filter_value in filter_array:
 		catalog_filter.add_item(filter_value, i)
 		i += 1
@@ -79,10 +84,7 @@ func _setup_catalog_filter():
 
 func _on_filter_selected(index: int) -> void:
 	var filter_value := catalog_filter.get_item_text(index)
-	if filter_value == default_catalog_filter:
-		current_catalog_filter = default_catalog_filter
-	else:
-		current_catalog_filter = filter_value
+	EncounterAutoloadSingleton.CURRENT_CATALOG_FILTER = filter_value
 	_load_menu()
 
 func _load_catalog_array() -> void:
@@ -115,9 +117,9 @@ func _load_menu() -> void:
 	for encounter in encounter_list.get_children():
 		encounter.queue_free()
 	# Add catalog data to encounter buttons
+	var filter := EncounterAutoloadSingleton.CURRENT_CATALOG_FILTER
 	for catalog in catalog_array:
-		if current_catalog_filter == catalog.get("catalog") or \
-			current_catalog_filter == default_catalog_filter:
+		if filter == catalog.get("catalog") or filter == default_catalog_filter:
 			var button: EncountersMenuItem = MENU_ITEM_SCENE.instantiate()
 			encounter_list.add_child(button)
 			button.name = catalog.get("key", "encounter_key")
