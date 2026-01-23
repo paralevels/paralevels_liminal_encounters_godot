@@ -45,9 +45,15 @@ func _load_catalog_filter() -> void:
 	# Sort names
 	filter_array.sort()
 
+	var selected := 0
+
 	for filter_value in filter_array:
+		if filter_value == EncounterAutoloadSingleton.CURRENT_CATALOG_FILTER:
+			selected = i
 		catalog_filter.add_item(filter_value, i)
 		i += 1
+
+	catalog_filter.selected = selected
 
 func _setup_catalog_filter():
 	# _load_catalog_filter() can be called repeatedly
