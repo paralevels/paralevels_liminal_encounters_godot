@@ -17,7 +17,9 @@ var remote_package_array: Array = []
 func _ready():
 	menu_button.pressed.connect(_on_menu_pressed)
 	http_package_list.request_completed.connect(_on_package_list_request_completed)
-	DownloadManagerAutoload.download_completed.connect(_on_download_completed)
+	# Must check signal is_connected to limit 1 connection on scene re-entry
+	if not DownloadManagerAutoload.download_completed.is_connected(_on_download_completed):
+		DownloadManagerAutoload.download_completed.connect(_on_download_completed)
 	_fetch_remote_package_list()
 
 func _on_menu_pressed() -> void:
@@ -92,7 +94,7 @@ func _is_package_installing(catalog_file: String) -> bool:
 		return true
 	return false
 
-func _on_download_completed(package_id: int):
+func _on_download_completed(package_id: int, status: int):
 	var button : DiscoveryPackageItem = \
 		get_node(PACKAGE_LIST_BUTTON_NAME + "%d" % package_id)
-	button.set_package_status(2) # 2 = INSTALLED
+	button.set_package_status(status)

@@ -6,7 +6,7 @@ const EXTRACT_PATH := "user://cache/downloads/packages/extract"
 
 @onready var http_package: HTTPRequest = $HttpPackage
 
-signal download_completed(package_id)
+signal download_completed(package_id: int, status: int)
 
 var downloads_queue: Array = []
 var is_downloading: bool = false
@@ -112,7 +112,7 @@ func _extract_downloaded_archive(package: Dictionary):
 	delete_save_file(package.get("catalog_file"))
 
 	# Emit download completion signal
-	emit_signal("download_completed", package.get("id"))
+	emit_signal("download_completed", package.get("id"), 2)
 
 	is_downloading = false 	# Reset downloads
 	if downloads_queue.size() > 0:
