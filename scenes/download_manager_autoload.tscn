@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bgj1dl13g451t"]
+
+[ext_resource type="Script" uid="uid://b0ay5xu1g0qx" path="res://scripts/download_manager_autoload.gd" id="1_ddutp"]
+
+[node name="Node" type="Node"]
+script = ExtResource("1_ddutp")
+
+[node name="HttpPackage" type="HTTPRequest" parent="."]

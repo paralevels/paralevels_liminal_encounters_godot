@@ -108,5 +108,3 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_cbhca")
 text = "Menu"
 
 [node name="HttpPackageList" type="HTTPRequest" parent="."]
-
-[node name="HttpPackage" type="HTTPRequest" parent="."]
