@@ -2,7 +2,6 @@ extends Node
 
 const CONTENT_PATH := "user://content"
 const DOWNLOADS_PATH := "user://cache/downloads/packages"
-const EXTRACT_PATH := "user://cache/downloads/packages/extract"
 
 @onready var http_package: HTTPRequest = $HttpPackage
 
@@ -17,7 +16,6 @@ const STATUS_INSTALLING := 3
 const STATUS_INSTALLED := 4
 
 var package_status: Dictionary = {} # { package_id (int): status (int)}
-var package_extract_path: String = ""
 var downloads_queue: Array = []
 
 func _ready():
@@ -30,7 +28,6 @@ func _ensure_user_downloads_dir() -> void:
 		dir.make_dir_recursive(CONTENT_PATH + "/catalog")
 		dir.make_dir_recursive(CONTENT_PATH + "/encounters")
 		dir.make_dir_recursive(DOWNLOADS_PATH)
-		dir.make_dir_recursive(EXTRACT_PATH)
 
 func get_package_status(package_id: int) -> int:
 	if package_status.has(package_id):
@@ -44,7 +41,6 @@ func _set_package_status(package_id: int, status: int) -> void:
 	if status == STATUS_INSTALLED:
 		package_status.erase(package_id)
 		_delete_save_file(package_id)
-		_delete_dir_recursive(package_extract_path)
 	else:
 		package_status[package_id] = status
 		_write_save_file(package_id, status)
@@ -122,47 +118,148 @@ func _install_package(
 	_extract_package(package)
 
 func _extract_package(package: Dictionary) -> void:
-	var reader := ZIPReader.new()
-	var err := reader.open(DOWNLOADS_PATH + "/" + package.get("package_file"))
+	var zip_path: String = DOWNLOADS_PATH + "/" + package.get("package_file", "")
+	var zr := ZIPReader.new()
+	var err := zr.open(zip_path)
 	if err != OK:
-		push_error("Failed to extract downloaded package.")
+		push_error("ZIP open failed: %d" % err)
 		_finish_download()
 		return
 
-	# Loop over files in the package archive
-	var files := reader.get_files()
-	for path in files:
-		# Skip over attempts to leave the current directory
-		if path.contains("..") or path.begins_with("/") or path.begins_with("\\"):
+	# 1) Read manifest from zip (no extraction)
+	var manifest := _read_manifest_from_zip(zr)
+	if manifest.is_empty():
+		push_error("Missing/invalid manifest.json in package.")
+		_finish_download()
+		return
+
+	# 2) Validate manifest matches package
+	var pid := int(package.get("id", -1))
+	if int(manifest.get("id", -2)) != pid:
+		push_error("Manifest id mismatch. expected=%d got=%s" % [pid, str(manifest.get("id"))])
+		_finish_download()
+		return
+
+	var root := String(manifest.get("root", ""))
+	if root == "" or not root.ends_with("/"):
+		push_error("Invalid manifest root: %s" % root)
+		_finish_download()
+		return
+
+	var files: Array = manifest.get("files", [])
+	if files.is_empty():
+		push_error("Manifest has no files[].")
+		_finish_download()
+		return
+
+	# 3) Build allowed set of zip entries
+	var allowed := {} # Dictionary-as-set: { "catalog_2001/encounters/...": true }
+	allowed[root + "manifest.json"] = true
+	for rel in files:
+		var rel_s := String(rel)
+		if rel_s.begins_with("/") or rel_s.contains("..") or rel_s.contains("\\"):
+			push_error("Manifest contains suspicious path: %s" % rel_s)
+			_finish_download()
+			return
+		allowed[root + rel_s] = true
+
+	# 4) Strict validation against zip file list
+	var zip_files := zr.get_files()
+
+	for z in zip_files:
+		var zpath := String(z)
+		if zpath.ends_with("/"):
+			continue # ignore dir entries if present
+		if not allowed.has(zpath):
+			push_error("Zip contains unexpected file: %s" % zpath)
+			_finish_download()
+			return
+
+	# 4b) Every required file must exist in zip
+	for k in allowed.keys():
+		if String(k).ends_with("/"):
 			continue
-		
-		# Append file to extract path
-		var extract_path := EXTRACT_PATH.path_join(path)
-
-		# A directory. Create it and skip.
-		if path.ends_with("/"):
-			_create_dir(extract_path)
+		# skip manifest itself here
+		if k == root + "manifest.json":
 			continue
+		if not zip_files.has(k):
+			push_error("Zip missing required file: %s" % k)
+			_finish_download()
+			return
 
-		# A file. Create parent directories.
-		_create_dir(extract_path)
-		
-		# Write file
-		var data: PackedByteArray = reader.read_file(path)
-		var file2 := FileAccess.open(extract_path, FileAccess.WRITE)
-		if file2 == null:
-			push_error("Failed to extract file %s" % extract_path)
-			continue
-		file2.store_buffer(data)
-		file2.close()
+	# 5) Extract only required files to final destinations
+	for rel in files:
+		var rel_s := String(rel)
+		var zip_entry := root + rel_s
+		var bytes: PackedByteArray = zr.read_file(zip_entry)
+		if bytes.is_empty():
+			push_error("Failed to read zip entry: %s" % zip_entry)
+			_finish_download()
+			return
 
-	# Move extracted files to the content directory
-	package_extract_path = "%s/catalog_%d" % [EXTRACT_PATH, package.get("id")]
-	_move_dir_contents(package_extract_path, CONTENT_PATH)
+		var out_path := _map_package_rel_to_install_path(rel_s)
+		if out_path == "":
+			push_error("Manifest path not installable: %s" % rel_s)
+			_finish_download()
+			return
 
-	_set_package_status(package.get("id"), STATUS_INSTALLED)
+		_ensure_parent_dir(out_path)
 
+		# overwrite behavior
+		if FileAccess.file_exists(out_path):
+			var dd := DirAccess.open(out_path.get_base_dir())
+			if dd:
+				dd.remove(out_path.get_file())
+
+		var out := FileAccess.open(out_path, FileAccess.WRITE)
+		if out == null:
+			push_error("Failed to write: %s" % out_path)
+			_finish_download()
+			return
+		out.store_buffer(bytes)
+		out.close()
+
+	_set_package_status(pid, STATUS_INSTALLED)
 	_finish_download()
+
+func _read_manifest_from_zip(zr: ZIPReader) -> Dictionary:
+	# Find *any* manifest.json in the zip; require root folder.
+	var manifest_path := ""
+	for z in zr.get_files():
+		var zpath := String(z)
+		if zpath.ends_with("/"):
+			continue
+		if zpath.ends_with("/manifest.json"):
+			manifest_path = zpath
+			break
+	if manifest_path == "":
+		return {}
+
+	var bytes: PackedByteArray = zr.read_file(manifest_path)
+	if bytes.is_empty():
+		return {}
+
+	var text := bytes.get_string_from_utf8()
+	var v: Variant = JSON.parse_string(text)
+	if v is Dictionary:
+		# If root not set, infer root from location of manifest.json
+		if not v.has("root"):
+			v["root"] = manifest_path.trim_suffix("manifest.json")
+		return v
+	return {}
+
+func _map_package_rel_to_install_path(rel: String) -> String:
+	# Only allow these two roots. Everything else aborts.
+	if rel.begins_with("catalog/"):
+		return CONTENT_PATH + "/" + rel
+	if rel.begins_with("encounters/"):
+		return CONTENT_PATH + "/" + rel
+	return ""
+
+func _ensure_parent_dir(full_path: String) -> void:
+	var dir := DirAccess.open("user://")
+	if dir:
+		dir.make_dir_recursive(full_path.get_base_dir())
 
 func _finish_download():
 	if not downloads_queue.is_empty():
@@ -171,101 +268,6 @@ func _finish_download():
 		if downloads_queue.size() > 0:
 			# Start next download.
 			_download_package()
-
-func _create_dir(full_path: String) -> void:
-	var dir := DirAccess.open("user://")
-	if dir:
-		dir.make_dir_recursive(full_path.get_base_dir())
-
-func _move_dir_contents(src_dir: String, dst_dir: String) -> void:
-	var dir := DirAccess.open(src_dir)
-	if dir == null:
-		push_error("Cannot open dir: %s" % src_dir)
-		return
-
-	# Move files in this directory
-	for f in dir.get_files():
-		_move_file(src_dir.path_join(f), dst_dir.path_join(f))
-
-	# Recurse into subdirectories
-	for d in dir.get_directories():
-		_move_dir_recursive(src_dir.path_join(d), dst_dir.path_join(d))
-
-	# After moving contents, remove now-empty src_dir (best-effort)
-	var parent := src_dir.get_base_dir()
-	var base := src_dir.get_file()
-	var parent_dir := DirAccess.open(parent)
-	if parent_dir:
-		parent_dir.remove(base) # remove the directory entry if empty
-
-func _move_dir_recursive(src_dir: String, dst_dir: String) -> void:
-	var dir := DirAccess.open(src_dir)
-	if dir == null:
-		push_error("Cannot open dir: %s" % src_dir)
-		return
-
-	# Move files
-	for f in dir.get_files():
-		_move_file(src_dir.path_join(f), dst_dir.path_join(f))
-
-	# Recurse directories
-	for d in dir.get_directories():
-		_move_dir_recursive(src_dir.path_join(d), dst_dir.path_join(d))
-
-	# Remove now-empty source directory
-	var parent := src_dir.get_base_dir()
-	var base := src_dir.get_file()
-	var parent_dir := DirAccess.open(parent)
-	if parent_dir:
-		parent_dir.remove(base)
-
-func _move_file(src: String, dst: String) -> void:
-	# If dst exists, remove it.
-	if FileAccess.file_exists(dst):
-		var dst_dir := DirAccess.open(dst.get_base_dir())
-		if dst_dir:
-			dst_dir.remove(dst.get_file())
-
-	# Create sub-directories
-	_create_dir(dst)
-
-	# Move
-	var src_dir := DirAccess.open(src.get_base_dir())
-	if src_dir == null:
-		push_error("Cannot open src dir for move: %s" % src)
-		return
-
-	var err := src_dir.rename(src, dst)
-	if err != OK:
-		push_error("Failed to move %s -> %s (err=%d)" % [src, dst, err])
-
-func _delete_dir_recursive(path: String) -> void:
-	if not DirAccess.dir_exists_absolute(path):
-		return
-
-	var dir := DirAccess.open(path)
-	if dir == null:
-		push_error("Cannot open dir for delete: %s" % path)
-		return
-
-	# Delete files
-	for f in dir.get_files():
-		var errf := dir.remove(f)
-		if errf != OK:
-			push_warning("Failed to remove file %s/%s (err=%d)" % [path, f, errf])
-
-	# Delete subdirs
-	for d in dir.get_directories():
-		_delete_dir_recursive(path.path_join(d))
-
-	# Remove this directory from its parent
-	var parent := path.get_base_dir()
-	var base := path.get_file()
-	var pdir := DirAccess.open(parent)
-	if pdir:
-		var errd := pdir.remove(base)
-		if errd != OK:
-			push_warning("Failed to remove dir %s (err=%d)" % [path, errd])
 
 func _save_file_path(package_id: int) -> String:
 	return DOWNLOADS_PATH + "/download_%d.json" % package_id
