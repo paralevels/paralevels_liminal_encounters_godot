@@ -2,10 +2,9 @@ extends Control
 
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
 const CONTENT_PATH := "user://content"
-const DOWNLOADS_PATH := "user://cache/downloads/packages"
 const PACKAGE_ITEM_SCENE := preload("res://scenes/discovery_package_item.tscn")
 const PACKAGE_LIST_REMOTE_SRC := "https://paralevels.com/resources/data/le/catalog/list.json"
-const PACKAGE_LIST_BUTTON_NAME := "MainContainer/Body/PackageList/PackageButton"
+const PACKAGE_BUTTON := "MainContainer/Body/PackageList/PackageButton"
 
 @onready var status_label: Label = $MainContainer/MarginContainer/Status
 @onready var package_list: VBoxContainer = $MainContainer/Body/PackageList
@@ -17,9 +16,9 @@ var remote_package_array: Array = []
 func _ready():
 	menu_button.pressed.connect(_on_menu_pressed)
 	http_package_list.request_completed.connect(_on_package_list_request_completed)
-	# Must check signal is_connected to limit 1 connection on scene re-entry
-	if not DownloadManagerAutoload.download_completed.is_connected(_on_download_completed):
-		DownloadManagerAutoload.download_completed.connect(_on_download_completed)
+	# Check signal is_connected to limit 1 connection on reload
+	if not DownloadManagerAutoload.package_status_changed.is_connected(_on_package_status_changed):
+		DownloadManagerAutoload.package_status_changed.connect(_on_package_status_changed)
 	_fetch_remote_package_list()
 
 func _on_menu_pressed() -> void:
@@ -61,40 +60,27 @@ func _build_package_list():
 
 	status_label.text = "Press to install an extension package."
 
-	for pack in remote_package_array:
-		pack["id"] = int(pack.get("id", -1))
+	for package in remote_package_array:
+		package["id"] = int(package.get("id", -1))
 		var button: DiscoveryPackageItem = PACKAGE_ITEM_SCENE.instantiate()
 		package_list.add_child(button)
-		button.name = "PackageButton%d" % pack["id"]
-		button.setup_from_data(pack)
-		button.pressed.connect(_on_package_item_pressed.bind(button, pack))
-		if _is_package_installing(pack.get("catalog_file", "")):
-			button.set_package_status(1) # Set INSTALLING status
-			button.disabled = true
-		elif _is_package_installed(pack.get("catalog_file", "")):
-			button.set_package_status(2) # Set INSTALLED status
-			button.disabled = true
+		button.name = "PackageButton%d" % package["id"]
+		button.setup_from_data(package)
+		button.pressed.connect(_on_package_item_pressed.bind(package))
+		if _is_package_installed(package.get("catalog_file", "")):
+			button.set_package_status(4) # Set INSTALLED status
+		else:
+			button.set_package_status(
+				DownloadManagerAutoload.get_package_status(package["id"]))
 
-func _on_package_item_pressed(
-	button: DiscoveryPackageItem, package: Dictionary) -> void:
-	button.set_package_status(1) # Set INSTALLING status
-	button.disabled = true
-	DownloadManagerAutoload.write_save_file(package.get("catalog_file"), package)
-	DownloadManagerAutoload.downloads_queue.append(package)
-	if not DownloadManagerAutoload.is_downloading:
-		DownloadManagerAutoload.download_package()
+func _on_package_item_pressed(package: Dictionary) -> void:
+	DownloadManagerAutoload.queue_package(package)
 
 func _is_package_installed(catalog_file: String) -> bool:
 	if FileAccess.file_exists(CONTENT_PATH + "/catalog/" + catalog_file):
 		return true
 	return false
 
-func _is_package_installing(catalog_file: String) -> bool:
-	if FileAccess.file_exists(DOWNLOADS_PATH + "/" + catalog_file):
-		return true
-	return false
-
-func _on_download_completed(package_id: int, status: int):
-	var button : DiscoveryPackageItem = \
-		get_node(PACKAGE_LIST_BUTTON_NAME + "%d" % package_id)
-	button.set_package_status(status)
+func _on_package_status_changed(package_id: int, status: int):
+	var btn : DiscoveryPackageItem = get_node(PACKAGE_BUTTON + str(package_id))
+	btn.set_package_status(status)

@@ -22,7 +22,7 @@ var catalog_url   : String = ""
 var package_url   : String = ""
 var image_url     : String = ""
 var version       : String = ""
-var package_status: int = 0 # 0 = New, 1 = Installing, 2 = Installed
+var package_status: int = 0 # See _decorate_status()
 
 func _ready():
 	_ensure_user_cache_dir()
@@ -73,20 +73,38 @@ func _place_thumbnail():
 	thumbnail.texture = texture
 
 func _decorate_status() -> void:
-	# Decorate label based on saved status
+	# Decorate label based on status
 	match package_status:
+		-1:
+			# Green label
+			status_label.text = "RETRY"
+			status_label.add_theme_color_override("font_color", Color(0.0, 0.58, 0.30))
+			disabled = false
 		0:
 			# Green label
 			status_label.text = "NEW"
 			status_label.add_theme_color_override("font_color", Color(0.0, 0.58, 0.30))
+			disabled = false
 		1:
+			# Orange label
+			status_label.text = "QUEUED"
+			status_label.add_theme_color_override("font_color", Color(1.0, 0.64, 0.25))
+			disabled = true
+		2:
+			# Orange label
+			status_label.text = "DOWNLOADING"
+			status_label.add_theme_color_override("font_color", Color(1.0, 0.64, 0.25))
+			disabled = true
+		3:
 			# Orange label
 			status_label.text = "INSTALLING"
 			status_label.add_theme_color_override("font_color", Color(1.0, 0.64, 0.25))
-		2:
+			disabled = true
+		4:
 			# Indigo label
 			status_label.text = "INSTALLED"
 			status_label.add_theme_color_override("font_color", Color(0.17, 0.0, 0.70))
+			disabled = true
 
 func _on_unlock_pressed():
 	push_warning("Unlocked pressed")
@@ -118,5 +136,6 @@ func setup_from_data(pack: Dictionary) -> void:
 	else:
 		_place_thumbnail()
 
-	if not locked:
-		unlock_button.visible = false
+	# Only visible for INSTALLED and locked packages
+	if locked and package_status == 4:
+		unlock_button.visible = true
