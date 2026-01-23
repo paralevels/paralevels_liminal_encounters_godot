@@ -1,5 +1,7 @@
 extends MarginContainer
 
+class_name EncounterDialogueChoice
+
 @onready var choice_button :Button = $Choice
 
 var choice_index: int

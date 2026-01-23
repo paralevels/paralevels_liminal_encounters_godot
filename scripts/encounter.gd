@@ -1,5 +1,7 @@
 extends Control
 
+class_name Encounter
+
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
 const ENCOUNTER_JSON := [
 	"res://content/encounters/%s/encounter.json",
