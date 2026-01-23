@@ -111,6 +111,9 @@ func _on_unlock_pressed():
 
 func set_package_status(status: int) -> void:
 	package_status = status
+	if package_status == 4 and locked:
+		# Visible if INSTALLED and locked
+		unlock_button.visible = true
 	_decorate_status()
 
 func setup_from_data(pack: Dictionary) -> void:
@@ -135,7 +138,3 @@ func setup_from_data(pack: Dictionary) -> void:
 		_cache_image()
 	else:
 		_place_thumbnail()
-
-	# Only visible for INSTALLED and locked packages
-	if locked and package_status == 4:
-		unlock_button.visible = true
