@@ -19,6 +19,7 @@ config/icon="uid://d3argcqun6se7"
 [autoload]
 
 EncounterAutoloadSingleton="*res://scenes/encounter_autoload_singleton.tscn"
+DownloadManagerAutoload="*res://scenes/download_manager_autoload.tscn"
 
 [display]
 
