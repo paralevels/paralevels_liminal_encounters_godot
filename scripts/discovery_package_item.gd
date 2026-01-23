@@ -7,7 +7,8 @@ const CACHE_PATH := "user://cache/packages/images"
 @onready var thumbnail: TextureRect = $MarginContainer/ImageContainer/Thumbnail
 @onready var title_label: Label = $MarginContainer/LabelContainer/TitleLabel
 @onready var desc_label: Label = $MarginContainer/LabelContainer/DescLabel
-@onready var status_label: Label = $MarginContainer/LabelContainer/StatusLabel
+@onready var status_label: Label = $MarginContainer/LabelContainer/HRow/StatusLabel
+@onready var unlock_button: Button = $MarginContainer/LabelContainer/HRow/Unlock
 @onready var http_image: HTTPRequest = $HttpImage
 
 var package_id    : int = -1
@@ -25,6 +26,7 @@ var package_status: int = 0 # 0 = New, 1 = Installing, 2 = Installed
 
 func _ready():
 	_ensure_user_cache_dir()
+	unlock_button.pressed.connect(_on_unlock_pressed)
 	http_image.request_completed.connect(_on_cache_image_request_completed)
 
 func _ensure_user_cache_dir() -> void:
@@ -86,6 +88,9 @@ func _decorate_status() -> void:
 			status_label.text = "INSTALLED"
 			status_label.add_theme_color_override("font_color", Color(0.17, 0.0, 0.70))
 
+func _on_unlock_pressed():
+	push_warning("Unlocked pressed")
+
 func set_package_status(status: int) -> void:
 	package_status = status
 	_decorate_status()
@@ -112,3 +117,6 @@ func setup_from_data(pack: Dictionary) -> void:
 		_cache_image()
 	else:
 		_place_thumbnail()
+
+	if not locked:
+		unlock_button.visible = false

@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bssi5fwm442m5"]
+[gd_scene load_steps=11 format=3 uid="uid://bssi5fwm442m5"]
 
 [ext_resource type="Script" uid="uid://d2ru6r5rjysmx" path="res://scripts/discovery_package_item.gd" id="1_b2e5b"]
 
@@ -15,6 +15,30 @@ bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.7058824)
 bg_color = Color(0.05882353, 0.05882353, 0.05882353, 0.627451)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b2e5b"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xphqb"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_id1j4"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hk7ld"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iwqeo"]
+content_margin_left = 12.0
+content_margin_top = 12.0
+content_margin_right = 12.0
+content_margin_bottom = 12.0
 
 [node name="DiscoveryPackageItem" type="Button"]
 custom_minimum_size = Vector2(1080, 360)
@@ -74,10 +98,36 @@ size_flags_vertical = 1
 theme_override_font_sizes/font_size = 32
 autowrap_mode = 3
 
-[node name="StatusLabel" type="Label" parent="MarginContainer/LabelContainer"]
+[node name="HRow" type="HBoxContainer" parent="MarginContainer/LabelContainer"]
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="MarginContainer/LabelContainer/HRow"]
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 1
 theme_override_font_sizes/font_size = 48
+
+[node name="Unlock" type="Button" parent="MarginContainer/LabelContainer/HRow"]
+custom_minimum_size = Vector2(160, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("StyleBoxEmpty_xphqb")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_id1j4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_hk7ld")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_iwqeo")
+
+[node name="UnlockLabel" type="Label" parent="MarginContainer/LabelContainer/HRow/Unlock"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.21176471, 0.21176471, 0.21176471, 1)
+theme_override_font_sizes/font_size = 42
+text = "Unlock"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="HttpImage" type="HTTPRequest" parent="."]
