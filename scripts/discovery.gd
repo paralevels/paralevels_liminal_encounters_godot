@@ -31,13 +31,12 @@ func _fetch_remote_package_list() -> void:
 		status_label.text = "Failed to load remote package list."
 
 func _on_package_list_request_completed(
-	result:        int,
-	response_code: int,
-	_headers:       PackedStringArray,
-	body:          PackedByteArray) -> void:
+	res:      int,
+	res_code: int,
+	_headers: PackedStringArray,
+	body:     PackedByteArray) -> void:
 
-	if result != HTTPRequest.RESULT_SUCCESS or \
-		response_code < 200 or response_code >= 300:
+	if res != HTTPRequest.RESULT_SUCCESS or res_code < 200 or res_code >= 300:
 		status_label.text = "Failed to load remote package list."
 		return
 	var text := body.get_string_from_utf8()
@@ -82,5 +81,7 @@ func _is_package_installed(catalog_file: String) -> bool:
 	return false
 
 func _on_package_status_changed(package_id: int, status: int):
-	var btn : DiscoveryPackageItem = get_node(PACKAGE_BUTTON + str(package_id))
-	btn.set_package_status(status)
+	var btn : DiscoveryPackageItem = \
+		get_node_or_null(PACKAGE_BUTTON + str(package_id))
+	if btn:
+		btn.set_package_status(status)
