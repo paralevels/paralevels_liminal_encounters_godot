@@ -9,14 +9,15 @@ const EXTRACT_PATH := "user://cache/downloads/packages/extract"
 signal package_status_changed(package_id: int, status: int)
 
 # status enum (use ints)
+const STATUS_RETRY := -1
 const STATUS_NEW := 0
 const STATUS_QUEUED := 1
 const STATUS_DOWNLOADING := 2
 const STATUS_INSTALLING := 3
 const STATUS_INSTALLED := 4
-const STATUS_RETRY := -1
 
 var package_status: Dictionary = {} # { package_id (int): status (int)}
+var package_extract_path: String = ""
 var downloads_queue: Array = []
 
 func _ready():
@@ -33,7 +34,7 @@ func _ensure_user_downloads_dir() -> void:
 
 func get_package_status(package_id: int) -> int:
 	if package_status.has(package_id):
-		return package_status[package_id].get("status", STATUS_NEW)
+		return package_status.get(package_id, STATUS_NEW)
 	elif _read_save_file(package_id).get("id") == package_id:
 		# No active status but save file left behind
 		return STATUS_RETRY
@@ -43,20 +44,29 @@ func _set_package_status(package_id: int, status: int) -> void:
 	if status == STATUS_INSTALLED:
 		package_status.erase(package_id)
 		_delete_save_file(package_id)
+		_delete_dir_recursive(package_extract_path)
 	else:
-		package_status[package_id] = {"status": status}
+		package_status[package_id] = status
 		_write_save_file(package_id, status)
 	emit_signal("package_status_changed", package_id, status)
 
 func queue_package(package: Dictionary) -> void:
-	downloads_queue.append(package)
 	var package_id: int = package.get("id", -1)
+	if _is_package_in_queue(package_id):
+		return
 	if _read_save_file(package_id).get("id") == package_id:
 		# Save file already exists. Delete cache, and retry
 		_delete_cache(package.get("package_file", ""))
+	downloads_queue.append(package)
 	_set_package_status(package_id, STATUS_QUEUED)
 	if downloads_queue.size() == 1:
 		_download_package()
+
+func _is_package_in_queue(package_id: int) -> bool:
+	for p in downloads_queue:
+		if int(p.get("id", -1)) == package_id:
+			return true
+	return false
 
 func _delete_cache(package_file: String) -> void:
 	var parent_dir := DirAccess.open(DOWNLOADS_PATH)
@@ -74,6 +84,7 @@ func _download_package() -> void:
 		var err := http_package.request(package.get("package_url"))
 		if err != OK:
 			push_error("Invalid package %s" % package.get("package_url"))
+			_finish_download()
 
 func _is_package_cached(package_file: String) -> bool:
 	if FileAccess.file_exists(DOWNLOADS_PATH + "/" + package_file):
@@ -81,14 +92,14 @@ func _is_package_cached(package_file: String) -> bool:
 	return false
 
 func _install_package(
-	result:        int,
-	response_code: int,
-	_headers:       PackedStringArray,
-	body:          PackedByteArray) -> void:
+	res:      int,
+	res_code: int,
+	_headers: PackedStringArray,
+	body:     PackedByteArray) -> void:
 
-	if result != HTTPRequest.RESULT_SUCCESS or \
-		response_code < 200 or response_code >= 300:
+	if res != HTTPRequest.RESULT_SUCCESS or res_code < 200 or res_code >= 300:
 		push_error("Failed to download package archive.")
+		_finish_download()
 		return
 
 	# Prepare path and file
@@ -101,6 +112,7 @@ func _install_package(
 
 	if not file:
 		push_error("Failed to save downloaded package.")
+		_finish_download()
 		return
 
 	# Write data to file
@@ -114,6 +126,7 @@ func _extract_package(package: Dictionary) -> void:
 	var err := reader.open(DOWNLOADS_PATH + "/" + package.get("package_file"))
 	if err != OK:
 		push_error("Failed to extract downloaded package.")
+		_finish_download()
 		return
 
 	# Loop over files in the package archive
@@ -144,17 +157,20 @@ func _extract_package(package: Dictionary) -> void:
 		file2.close()
 
 	# Move extracted files to the content directory
-	var extracted = "{0}/catalog_{1}".format([EXTRACT_PATH, package.get("id")])
-	_move_dir_contents(extracted, CONTENT_PATH)
+	package_extract_path = "%s/catalog_%d" % [EXTRACT_PATH, package.get("id")]
+	_move_dir_contents(package_extract_path, CONTENT_PATH)
 
 	_set_package_status(package.get("id"), STATUS_INSTALLED)
 
-	# End current download.
-	downloads_queue.pop_at(0)
+	_finish_download()
 
-	if downloads_queue.size() > 0:
-		# Start next download.
-		_download_package()
+func _finish_download():
+	if not downloads_queue.is_empty():
+		# End current download.
+		downloads_queue.pop_at(0)
+		if downloads_queue.size() > 0:
+			# Start next download.
+			_download_package()
 
 func _create_dir(full_path: String) -> void:
 	var dir := DirAccess.open("user://")
@@ -173,9 +189,7 @@ func _move_dir_contents(src_dir: String, dst_dir: String) -> void:
 
 	# Recurse into subdirectories
 	for d in dir.get_directories():
-		var src_sub := src_dir.path_join(d)
-		var dst_sub := dst_dir.path_join(d)
-		_move_dir_recursive(src_sub, dst_sub)
+		_move_dir_recursive(src_dir.path_join(d), dst_dir.path_join(d))
 
 	# After moving contents, remove now-empty src_dir (best-effort)
 	var parent := src_dir.get_base_dir()
@@ -256,11 +270,6 @@ func _delete_dir_recursive(path: String) -> void:
 func _save_file_path(package_id: int) -> String:
 	return DOWNLOADS_PATH + "/download_%d.json" % package_id
 
-func _create_save_file(package_id: int) -> void:
-	var file := FileAccess.open(_save_file_path(package_id), FileAccess.WRITE)
-	file.store_string("{}")
-	file.close()
-
 func _write_save_file(package_id: int, status: int) -> void:
 	var file := FileAccess.open(_save_file_path(package_id), FileAccess.WRITE)
 	var json := JSON.stringify({ "id":package_id, "status": status }, "\t")
@@ -268,11 +277,12 @@ func _write_save_file(package_id: int, status: int) -> void:
 	file.close()
 
 func _read_save_file(package_id: int) -> Dictionary:
-	var file := FileAccess.open(_save_file_path(package_id), FileAccess.READ)
+	var path := _save_file_path(package_id)
+	if not FileAccess.file_exists(path):
+		return {}
+	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
-		# File does not exist. Create file, read again.
-		_create_save_file(package_id)
-		file = FileAccess.open(_save_file_path(package_id), FileAccess.READ)
+		return {}
 	var text := file.get_as_text()
 	file.close()
 	if text.length() > 0:
@@ -282,9 +292,6 @@ func _read_save_file(package_id: int) -> Dictionary:
 			# Convert floats back to ints
 			data["id"] = int(data.get("id", -1))
 			return data
-		else:
-			# Failed. Make new save file.
-			_create_save_file(package_id)
 	return {}
 
 func _delete_save_file(package_id: int) -> void:
