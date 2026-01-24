@@ -75,10 +75,9 @@ func _download_package() -> void:
 		push_warning("Queue is empty.")
 		return
 	var package = downloads_queue[0]
-	if get_package_status(int(package.get("id", -1))) != STATUS_QUEUED:
-		push_error("Attempted to download package that is not on queue.")
-		_set_package_status(int(package.get("id")), STATUS_RETRY)
-		_finish_download()
+	var pid: int = int(package.get("id", -1))
+	if get_package_status(pid) != STATUS_QUEUED:
+		_safe_fail(pid, STATUS_RETRY, "Tried to download package that's not on queue.")
 		return
 	if _is_package_cached(package.get("package_file")):
 		# Skip download, extract cached package
@@ -88,9 +87,7 @@ func _download_package() -> void:
 		# Make HTTP request to download package
 		var err := http_package.request(package.get("package_url"))
 		if err != OK:
-			push_error("Invalid package %s" % package.get("package_url"))
-			_set_package_status(int(package.get("id", -1)), STATUS_RETRY)
-			_finish_download()
+			_safe_fail(pid, STATUS_RETRY, "Invalid package %s" % package.get("package_url"))
 
 func _is_package_cached(package_file: String) -> bool:
 	if FileAccess.file_exists(DOWNLOADS_PATH + "/" + package_file):
@@ -109,20 +106,17 @@ func _install_package(
 
 	# Prepare path and file
 	var package: Dictionary = downloads_queue[0]
+	var pid: int = int(package.get("id", -1))
 	var package_file: String = package.get("package_file")
 	var filepath: String = DOWNLOADS_PATH + "/" + package_file
 	var file := FileAccess.open(filepath, FileAccess.WRITE)
 
 	if res != HTTPRequest.RESULT_SUCCESS or res_code < 200 or res_code >= 300:
-		push_error("Failed to download package.")
-		_set_package_status(int(package.get("id", -1)), STATUS_RETRY)
-		_finish_download()
+		_safe_fail(pid, STATUS_RETRY, "Failed to download package.")
 		return
 
 	if not file:
-		push_error("Failed to save downloaded package.")
-		_set_package_status(int(package.get("id", -1)), STATUS_RETRY)
-		_finish_download()
+		_safe_fail(pid, STATUS_RETRY, "Failed to save downloaded package.")
 		return
 
 	# Write data to file
@@ -139,38 +133,28 @@ func _extract_package(package: Dictionary) -> void:
 	var zr := ZIPReader.new()
 	var err := zr.open(zip_path)
 	if err != OK:
-		push_error("ZIP open failed: %d" % err)
-		_set_package_status(pid, STATUS_FAILED)
-		_finish_download()
+		_safe_fail(pid, STATUS_FAILED, "ZIP open failed: %d" % err)
 		return
 
 	# 1) Read manifest from zip (no extraction)
 	var manifest := _read_manifest_from_zip(zr, pid)
 	if manifest.is_empty():
-		push_error("Missing/invalid manifest.json in package.")
-		_set_package_status(pid, STATUS_FAILED)
-		_finish_download()
+		_safe_fail(pid, STATUS_FAILED, "Missing/invalid manifest.json in package.")
 		return
 
 	# 2) Validate manifest matches package
 	if int(manifest.get("id", -2)) != pid:
-		push_error("Manifest id mismatch. expected=%d got=%s" % [pid, str(manifest.get("id"))])
-		_set_package_status(pid, STATUS_FAILED)
-		_finish_download()
+		_safe_fail(pid, STATUS_FAILED, "Manifest id mismatch. expected=%d got=%s" % [pid, str(manifest.get("id"))])
 		return
 
 	var root := String(manifest.get("root", ""))
 	if root == "" or not root.ends_with("/"):
-		push_error("Invalid manifest root: %s" % root)
-		_set_package_status(pid, STATUS_FAILED)
-		_finish_download()
+		_safe_fail(pid, STATUS_FAILED, "Invalid manifest root: %s" % root)
 		return
 
 	var files: Array = manifest.get("files", [])
 	if files.is_empty():
-		push_error("Manifest has no files[].")
-		_set_package_status(pid, STATUS_FAILED)
-		_finish_download()
+		_safe_fail(pid, STATUS_FAILED, "Manifest has no files[].")
 		return
 
 	# 3) Build allowed set of zip entries
@@ -179,9 +163,7 @@ func _extract_package(package: Dictionary) -> void:
 	for rel in files:
 		var rel_s := String(rel)
 		if rel_s.begins_with("/") or rel_s.contains("..") or rel_s.contains("\\"):
-			push_error("Manifest contains suspicious path: %s" % rel_s)
-			_set_package_status(pid, STATUS_FAILED)
-			_finish_download()
+			_safe_fail(pid, STATUS_FAILED, "Manifest has suspicious path: %s" % rel_s)
 			return
 		allowed[root + rel_s] = true
 
@@ -193,9 +175,7 @@ func _extract_package(package: Dictionary) -> void:
 		if zpath.ends_with("/"):
 			continue # ignore dir entries if present
 		if not allowed.has(zpath):
-			push_error("Zip contains unexpected file: %s" % zpath)
-			_set_package_status(pid, STATUS_FAILED)
-			_finish_download()
+			_safe_fail(pid, STATUS_FAILED, "Zip contains unexpected file: %s" % zpath)
 			return
 
 	# 4b) Every required file must exist in zip
@@ -206,9 +186,7 @@ func _extract_package(package: Dictionary) -> void:
 		if k == root + "manifest.json":
 			continue
 		if not zip_files.has(k):
-			push_error("Zip missing required file: %s" % k)
-			_set_package_status(pid, STATUS_FAILED)
-			_finish_download()
+			_safe_fail(pid, STATUS_FAILED, "Zip missing required file: %s" % k)
 			return
 
 	# 5) Extract only required files to final destinations
@@ -216,17 +194,13 @@ func _extract_package(package: Dictionary) -> void:
 		var rel_s := String(rel)
 		var zip_entry := root + rel_s
 		if not zip_files.has(zip_entry):
-			push_error("Missing file: %s" % zip_entry)
-			_set_package_status(pid, STATUS_FAILED)
-			_finish_download()
+			_safe_fail(pid, STATUS_FAILED, "Missing file: %s" % zip_entry)
 			return
 		var bytes: PackedByteArray = zr.read_file(zip_entry)
 
 		var out_path := _map_package_rel_to_install_path(rel_s)
 		if out_path == "":
-			push_error("Manifest path not installable: %s" % rel_s)
-			_set_package_status(pid, STATUS_FAILED)
-			_finish_download()
+			_safe_fail(pid, STATUS_FAILED, "Manifest path not installable: %s" % rel_s)
 			return
 
 		_ensure_parent_dir(out_path)
@@ -239,9 +213,7 @@ func _extract_package(package: Dictionary) -> void:
 
 		var out := FileAccess.open(out_path, FileAccess.WRITE)
 		if out == null:
-			push_error("Failed to write: %s" % out_path)
-			_set_package_status(pid, STATUS_FAILED)
-			_finish_download()
+			_safe_fail(pid, STATUS_FAILED, "Failed to write: %s" % out_path)
 			return
 		out.store_buffer(bytes)
 		out.close()
@@ -250,6 +222,19 @@ func _extract_package(package: Dictionary) -> void:
 
 	_set_package_status(pid, STATUS_INSTALLED)
 	_finish_download()
+
+func _safe_fail(package_id: int, status: int, msg: String) -> void:
+	push_error(msg)
+	_set_package_status(package_id, status)
+	_finish_download()
+
+func _finish_download():
+	if not downloads_queue.is_empty():
+		# End current download.
+		downloads_queue.pop_at(0)
+		if downloads_queue.size() > 0:
+			# Start next download.
+			_download_package()
 
 func _read_manifest_from_zip(zr: ZIPReader, pid: int) -> Dictionary:
 	# Find *any* manifest.json in the zip; require root folder.
@@ -297,14 +282,6 @@ func _ensure_parent_dir(full_path: String) -> void:
 	var dir := DirAccess.open("user://")
 	if dir:
 		dir.make_dir_recursive(full_path.get_base_dir())
-
-func _finish_download():
-	if not downloads_queue.is_empty():
-		# End current download.
-		downloads_queue.pop_at(0)
-		if downloads_queue.size() > 0:
-			# Start next download.
-			_download_package()
 
 func _save_file_path(package_id: int) -> String:
 	return DOWNLOADS_PATH + "/download_%d.json" % package_id
