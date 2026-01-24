@@ -71,16 +71,19 @@ func _delete_cache(package_file: String) -> void:
 		parent_dir.remove(package_file)
 
 func _download_package() -> void:
+	if downloads_queue.is_empty():
+		push_warning("Queue is empty.")
+		return
 	var package = downloads_queue[0]
+	if get_package_status(int(package.get("id", -1))) != STATUS_QUEUED:
+		push_error("Attempted to download package that is not on queue.")
+		_set_package_status(int(package.get("id")), STATUS_RETRY)
+		_finish_download()
+		return
 	if _is_package_cached(package.get("package_file")):
 		# Skip download, extract cached package
 		_extract_package(package)
 	else:
-		if get_package_status(int(package.get("id", -1))) != STATUS_QUEUED:
-			push_error("Attempted to download package that is not on queue.")
-			_set_package_status(int(package.get("id")), STATUS_RETRY)
-			_finish_download()
-			return
 		_set_package_status(int(package.get("id", -1)), STATUS_DOWNLOADING)
 		# Make HTTP request to download package
 		var err := http_package.request(package.get("package_url"))
@@ -99,6 +102,10 @@ func _install_package(
 	res_code: int,
 	_headers: PackedStringArray,
 	body:     PackedByteArray) -> void:
+
+	if downloads_queue.is_empty():
+		push_warning("Download completed but queue is empty.")
+		return
 
 	# Prepare path and file
 	var package: Dictionary = downloads_queue[0]
@@ -239,6 +246,8 @@ func _extract_package(package: Dictionary) -> void:
 		out.store_buffer(bytes)
 		out.close()
 
+	zr.close()
+
 	_set_package_status(pid, STATUS_INSTALLED)
 	_finish_download()
 
@@ -256,7 +265,7 @@ func _read_manifest_from_zip(zr: ZIPReader, pid: int) -> Dictionary:
 	if manifest_path == "":
 		return {}
 
-	var expected_root := "catalog_%d" % pid
+	var expected_root := "catalog_%d/" % pid
 	if not manifest_path.begins_with(expected_root):
 		return {}
 
