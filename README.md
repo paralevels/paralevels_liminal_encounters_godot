@@ -80,4 +80,4 @@ This is a private project. No external contributions are accepted at this time.
 ---
 
 ## Contact
-For business inquiries: contact@paralevels.com, paralevels.com
+For business inquiries: contact@paralevels.com, https://paralevels.com
