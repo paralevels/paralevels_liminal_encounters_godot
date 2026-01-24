@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://ccxhyn3av2dvl"]
 
 [ext_resource type="Script" uid="uid://bxjmvgvdwh57n" path="res://scripts/discovery.gd" id="1_ccxmg"]
-[ext_resource type="Texture2D" uid="uid://b50scnbqy23gh" path="res://assets/discovery_bg.png" id="2_uvlvc"]
+[ext_resource type="Texture2D" uid="uid://b50scnbqy23gh" path="res://assets/discovery_bg.webp" id="2_uvlvc"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ccxmg"]
 font_size = 48

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b50scnbqy23gh"
-path="res://.godot/imported/discovery_bg.png-ac4f257b6d87b3298e9dadcbc2e99515.ctex"
+uid="uid://ckyelgn8ykukn"
+path="res://.godot/imported/menu_bg.webp-ac614b67d46a8c31b9c2a668582b3a53.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/discovery_bg.png"
-dest_files=["res://.godot/imported/discovery_bg.png-ac4f257b6d87b3298e9dadcbc2e99515.ctex"]
+source_file="res://assets/menu_bg.webp"
+dest_files=["res://.godot/imported/menu_bg.webp-ac614b67d46a8c31b9c2a668582b3a53.ctex"]
 
 [params]
 
