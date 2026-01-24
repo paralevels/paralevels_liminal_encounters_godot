@@ -75,6 +75,11 @@ func _place_thumbnail():
 func _decorate_status() -> void:
 	# Decorate label based on status
 	match package_status:
+		-2:
+			# Red label
+			status_label.text = "FAILED"
+			status_label.add_theme_color_override("font_color", Color(0.450, 0.075, 0.075))
+			disabled = true
 		-1:
 			# Green label
 			status_label.text = "RETRY"
