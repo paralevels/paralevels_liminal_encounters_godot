@@ -2,19 +2,15 @@
 
 [ext_resource type="Script" uid="uid://d2ru6r5rjysmx" path="res://scripts/discovery_package_item.gd" id="1_b2e5b"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b2e5b"]
-bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.39215687)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_152qt"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xphqb"]
-bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.54901963)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rjuiy"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_152qt"]
-bg_color = Color(0.12156863, 0.12156863, 0.12156863, 0.7058824)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rjuiy"]
-bg_color = Color(0.05882353, 0.05882353, 0.05882353, 0.627451)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8egks"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b2e5b"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_br1lk"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xphqb"]
 content_margin_left = 12.0
@@ -48,11 +44,11 @@ offset_bottom = 360.0
 grow_horizontal = 2
 size_flags_horizontal = 3
 theme_override_constants/h_separation = 4
-theme_override_styles/normal = SubResource("StyleBoxFlat_b2e5b")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_xphqb")
-theme_override_styles/hover = SubResource("StyleBoxFlat_152qt")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_rjuiy")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_b2e5b")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_152qt")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_rjuiy")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_8egks")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_b2e5b")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_br1lk")
 script = ExtResource("1_b2e5b")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
