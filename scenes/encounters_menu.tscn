@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=3 uid="uid://ckpluolv74iyg"]
 
 [ext_resource type="Script" uid="uid://5fdhalafptk7" path="res://scripts/encounters_menu.gd" id="1_cpqv7"]
-[ext_resource type="Texture2D" uid="uid://calekecx78qy6" path="res://assets/menu_bg.webp" id="1_di06f"]
+[ext_resource type="Texture2D" uid="uid://ckyelgn8ykukn" path="res://assets/menu_bg.webp" id="1_di06f"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_dp0as"]
 font_size = 48
