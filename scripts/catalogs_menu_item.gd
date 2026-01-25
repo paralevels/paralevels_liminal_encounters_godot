@@ -7,7 +7,6 @@ class_name CatalogsMenuItem
 
 var catalog_id: int
 var catalog_title: String
-var catalog_key: String
 var catalog_locked: bool
 
 func _decorate_locked() -> void:
