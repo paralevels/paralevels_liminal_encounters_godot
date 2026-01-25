@@ -14,7 +14,7 @@ config/name="liminal_encounters"
 run/main_scene="uid://dijpahy6eyypj"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 boot_splash/bg_color=Color(0, 0, 0, 1)
-config/icon="uid://d3argcqun6se7"
+config/icon="uid://cca3m4yid7ods"
 
 [autoload]
 
