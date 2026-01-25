@@ -8,27 +8,27 @@ font_size = 48
 font_color = Color(0.8784314, 0.8784314, 0.8784314, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cpqv7"]
-content_margin_left = 12.0
+content_margin_left = 24.0
 content_margin_top = 12.0
-content_margin_right = 12.0
+content_margin_right = 24.0
 content_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aquf8"]
-content_margin_left = 12.0
+content_margin_left = 24.0
 content_margin_top = 12.0
-content_margin_right = 12.0
+content_margin_right = 24.0
 content_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_it4ig"]
-content_margin_left = 12.0
+content_margin_left = 24.0
 content_margin_top = 12.0
-content_margin_right = 12.0
+content_margin_right = 24.0
 content_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qp6r7"]
-content_margin_left = 12.0
+content_margin_left = 24.0
 content_margin_top = 12.0
-content_margin_right = 12.0
+content_margin_right = 24.0
 content_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t66i2"]
@@ -84,10 +84,14 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(1080, 84)
 layout_mode = 2
 theme_override_constants/separation = 8
-alignment = 1
 
 [node name="Select" type="OptionButton" parent="MainLayout/CatalogFilter"]
+custom_minimum_size = Vector2(1080, 84)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.7254902, 1)
+theme_override_colors/font_focus_color = Color(0.1254902, 0.1254902, 0.7254902, 1)
+theme_override_colors/font_pressed_color = Color(0.1254902, 0.1254902, 0.7254902, 1)
+theme_override_colors/font_hover_color = Color(0.1254902, 0.1254902, 0.7254902, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxEmpty_cpqv7")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_aquf8")

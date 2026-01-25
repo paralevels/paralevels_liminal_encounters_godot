@@ -61,7 +61,11 @@ func _setup_catalog_filter():
 	catalog_filter.item_selected.connect(_on_filter_selected)
 	# Set font size in the inner dropdown list
 	var filter_popup := catalog_filter.get_popup()
-	filter_popup.add_theme_font_size_override("font_size", 48)
+	filter_popup.add_theme_font_size_override("font_size", 32)
+	filter_popup.add_theme_color_override("font_color", Color(0.125, 0.125, 0.725))
+	filter_popup.add_theme_color_override("font_pressed_color", Color(0.125, 0.125, 0.725))
+	filter_popup.add_theme_color_override("font_hover_color", Color(0.125, 0.125, 0.725))
+	filter_popup.add_theme_color_override("font_focus_color", Color(0.125, 0.125, 0.725))
 
 	# Panel background (dropdown container)
 	var styleboxflat := StyleBoxFlat.new()
@@ -80,13 +84,13 @@ func _setup_catalog_filter():
 	filter_popup.add_theme_stylebox_override("focus", styleboxempty)
 
 	# Add padding to items
-	filter_popup.add_theme_constant_override("item_margin_left", 12)
+	filter_popup.add_theme_constant_override("item_margin_left", 24)
 	filter_popup.add_theme_constant_override("item_margin_right", 12)
-	filter_popup.add_theme_constant_override("item_margin_top", 12)
+	filter_popup.add_theme_constant_override("item_margin_top", 24)
 	filter_popup.add_theme_constant_override("item_margin_bottom", 12)
 
 	# Space between rows
-	filter_popup.add_theme_constant_override("v_separation", 12)
+	filter_popup.add_theme_constant_override("v_separation", 24)
 
 func _on_filter_selected(index: int) -> void:
 	var filter_value := catalog_filter.get_item_text(index)
