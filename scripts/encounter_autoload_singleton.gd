@@ -3,7 +3,7 @@ extends Node
 # Autoloaded singleton scene
 # Scenes have access without explicit import
 
-var CURRENT_CATALOG_FILTER : String = "Show All"
+var CURRENT_CATALOG_ID : int = 0
 var CURRENT_ENCOUNTER_ID: int = -1
 
 func _ensure_save_dir():
