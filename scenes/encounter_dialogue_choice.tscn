@@ -34,11 +34,11 @@ theme_override_constants/margin_right = 20
 script = ExtResource("1_r78hn")
 
 [node name="Choice" type="Button" parent="."]
-custom_minimum_size = Vector2(0, 72)
+custom_minimum_size = Vector2(96, 72)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxEmpty_fqgo5")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_r78hn")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_0d0lq")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_bgdm5")
-text = "Choice"
+text = "C"
