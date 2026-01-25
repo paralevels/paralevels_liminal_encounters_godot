@@ -1,109 +1,45 @@
 extends Control
 
-const CATALOG_DIR := ["res://content/catalog", "user://content/catalog"]
-const MENU_ITEM_SCENE := preload("res://scenes/encounters_menu_item.tscn")
+const CATALOGS_DIR := ["res://content/catalogs", "user://content/catalogs"]
+const CATALOGS_ITEM_SCENE := preload("res://scenes/catalogs_menu_item.tscn")
+const ENCOUNTERS_ITEM_SCENE := preload("res://scenes/encounters_menu_item.tscn")
 const ENCOUNTER_SCENE := "res://scenes/encounter.tscn"
 const DISCOVERY_SCENE := "res://scenes/discovery.tscn"
+const SHOW_ALL_ID := 0
 
-@onready var catalog_filter: OptionButton = $MainLayout/CatalogFilter/Select
-@onready var encounter_list: VBoxContainer = $MainLayout/ScrollContainer/EncountersList
+@onready var current_catalog: Button = $MainLayout/CurrentCatalog
+@onready var items_list: VBoxContainer = $MainLayout/ScrollContainer/ItemsList
 @onready var portal_button: Button = $MainLayout/Footer/Portal
 
-const default_catalog_filter := "Show All"
-
-var catalog_array: Array = []
+var catalogs: Array = []
+var encounters: Array = []
 
 func _ready():
-	_load_catalog_array()
-	_load_catalog_filter()
-	_setup_catalog_filter()
-	_load_menu()
+	_load_data()
+	_load_encounters_menu()
+	current_catalog.pressed.connect(_on_current_catalog_pressed)
 	portal_button.pressed.connect(_on_portal_pressed)
 
-func _ensure_user_content():
-	var path := "user://content/catalog"
+func _ensure_user_content_catalogs_dir():
+	var path := "user://content/catalogs"
 	var dir := DirAccess.open("user://")
 	if dir:
 		dir.make_dir_recursive(path)
 
-func _load_catalog_filter() -> void:
-	# Extract unique catalog names
-	var filter_values: Dictionary = {}
-	for catalog in catalog_array:
-		filter_values[catalog.get("catalog", "Untitled")] = true
-
-	# Clear filters
-	catalog_filter.clear()
-
-	# Put default option first
-	catalog_filter.add_item(default_catalog_filter, 0)
-
-	var i: int = 1 # Start index from 1
-
-	# Put catalog names as options
-	var filter_array := filter_values.keys()
-	# Sort names
-	filter_array.sort()
-
-	var selected := 0
-
-	for filter_value in filter_array:
-		if filter_value == EncounterAutoloadSingleton.CURRENT_CATALOG_FILTER:
-			selected = i
-		catalog_filter.add_item(filter_value, i)
-		i += 1
-
-	catalog_filter.selected = selected
-
-func _setup_catalog_filter():
-	# _load_catalog_filter() can be called repeatedly
-	# _setup_catalog_filter() only once
-	catalog_filter.item_selected.connect(_on_filter_selected)
-	# Set font size in the inner dropdown list
-	var filter_popup := catalog_filter.get_popup()
-	filter_popup.add_theme_font_size_override("font_size", 32)
-	filter_popup.add_theme_color_override("font_color", Color(0.125, 0.125, 0.725))
-	filter_popup.add_theme_color_override("font_pressed_color", Color(0.125, 0.125, 0.725))
-	filter_popup.add_theme_color_override("font_hover_color", Color(0.125, 0.125, 0.725))
-	filter_popup.add_theme_color_override("font_focus_color", Color(0.125, 0.125, 0.725))
-
-	# Panel background (dropdown container)
-	var styleboxflat := StyleBoxFlat.new()
-	styleboxflat.bg_color = Color(0, 0, 0, 0.95) # nearly black background
-	styleboxflat.content_margin_left = 0
-	styleboxflat.content_margin_right = 0
-	styleboxflat.content_margin_top = 0
-	styleboxflat.content_margin_bottom = 0
-	filter_popup.add_theme_stylebox_override("panel", styleboxflat)
-	filter_popup.add_theme_stylebox_override("panel_disabled", styleboxflat)
-
-	# Set stylebox to empty (no background)
-	var styleboxempty := StyleBoxEmpty.new()
-	filter_popup.add_theme_stylebox_override("pressed", styleboxempty)
-	filter_popup.add_theme_stylebox_override("hover", styleboxempty)
-	filter_popup.add_theme_stylebox_override("focus", styleboxempty)
-
-	# Add padding to items
-	filter_popup.add_theme_constant_override("item_margin_left", 24)
-	filter_popup.add_theme_constant_override("item_margin_right", 12)
-	filter_popup.add_theme_constant_override("item_margin_top", 24)
-	filter_popup.add_theme_constant_override("item_margin_bottom", 12)
-
-	# Space between rows
-	filter_popup.add_theme_constant_override("v_separation", 24)
-
-func _on_filter_selected(index: int) -> void:
-	var filter_value := catalog_filter.get_item_text(index)
-	EncounterAutoloadSingleton.CURRENT_CATALOG_FILTER = filter_value
-	_load_menu()
-
-func _load_catalog_array() -> void:
-	_ensure_user_content()
-	# Load catalog directory
-	for c_dir in CATALOG_DIR:
+func _load_data() -> void:
+	_ensure_user_content_catalogs_dir()
+	# Prepend "Show All"
+	catalogs.append({
+		"id"    : SHOW_ALL_ID,
+		"title" : "Show All",
+		"locked": false,
+		"encounters": [],
+	})
+	# Load catalogs directory
+	for c_dir in CATALOGS_DIR:
 		var dir := DirAccess.open(c_dir)
 		if not dir:
-			push_warning("Catalog directory not found: %s" % c_dir)
+			push_error("Catalogs directory not found: %s" % c_dir)
 			continue
 		# Read files in catalog directory
 		var files := dir.get_files()
@@ -114,32 +50,71 @@ func _load_catalog_array() -> void:
 				if file:
 					var text := file.get_as_text()
 					var data : Variant = JSON.parse_string(text)
-					if data is Array:
-						for catalog in data:
-							catalog["id"] = int(catalog["id"])
-							catalog_array.append(catalog)
+					if data is Dictionary:
+						# First read catalog data
+						catalogs.append({
+							"id":      int(data.get("id", -1)),
+							"title":   str(data.get("title", "Untitled")),
+							"locked": bool(data.get("locked", false)),
+						})
+						# Then encounters under catalog
+						catalogs[-1]["encounters"] = []
+						if data.has("encounters") and data["encounters"] is Array:
+							for encounter in data["encounters"]:
+								var e: Dictionary = {
+									"id":      int(encounter.get("id", -1)),
+									"title":   str(encounter.get("title", "Untitled")),
+									"locked": bool(encounter.get("locked", false)),
+								}
+								catalogs[-1]["encounters"].append(e)
 					else:
-						push_warning("Catalog file %s is corrupt." % path)
+						push_error("Catalog file %s is corrupt." % path)
 					file.close()
 
-func _load_menu() -> void:
-	# Clear old menu buttons
-	for encounter in encounter_list.get_children():
-		encounter.queue_free()
-	# Add catalog data to encounter buttons
-	var filter := EncounterAutoloadSingleton.CURRENT_CATALOG_FILTER
-	for catalog in catalog_array:
-		if filter == catalog.get("catalog") or filter == default_catalog_filter:
-			var button: EncountersMenuItem = MENU_ITEM_SCENE.instantiate()
-			encounter_list.add_child(button)
-			button.name = catalog.get("key", "encounter_key")
-			button.setup_from_data(catalog)
-			button.pressed.connect(_on_encounter_item_pressed.bind(button))
+func _load_catalogs_menu() -> void:
+	_clear_menu()
+	# Add catalogs to menu
+	for catalog in catalogs:
+		var button: CatalogsMenuItem = CATALOGS_ITEM_SCENE.instantiate()
+		items_list.add_child(button)
+		button.setup_from_data(catalog)
+		button.pressed.connect(_on_catalog_item_pressed.bind(button))
 
-func _on_encounter_item_pressed(encounter: EncountersMenuItem) -> void:
-	# Set global variable for all scenes
-	EncounterAutoloadSingleton.CURRENT_ENCOUNTER_ID = encounter.encounter_id
+func _load_encounters_menu() -> void:
+	_clear_menu()
+	# Read current catalog
+	var filter_id := EncounterAutoloadSingleton.CURRENT_CATALOG_ID
+	for catalog in catalogs:
+		# Add encounters that match current catalog or current is "Show All"
+		if filter_id == catalog["id"] or filter_id == SHOW_ALL_ID:
+			for encounter in catalog["encounters"]:
+				var button: EncountersMenuItem = ENCOUNTERS_ITEM_SCENE.instantiate()
+				items_list.add_child(button)
+				button.setup_from_data(encounter)
+				button.pressed.connect(_on_encounter_item_pressed.bind(button))
+
+func _clear_menu() -> void:
+	# Clear old menu buttons
+	for item in items_list.get_children():
+		item.queue_free()
+
+func _on_current_catalog_pressed() -> void:
+	# Current catalog pressed, load catalog menu
+	_load_catalogs_menu()
+
+func _on_catalog_item_pressed(item: CatalogsMenuItem) -> void:
+	# Catalogs menu item pressed, switch catalog
+	EncounterAutoloadSingleton.CURRENT_CATALOG_ID = item.catalog_id
+	# Update catalog label
+	current_catalog.text = item.catalog_title
+	# Load encounters under new catalog
+	_load_encounters_menu()
+
+func _on_encounter_item_pressed(item: EncountersMenuItem) -> void:
+	# Encounters menu item pressed, switch to encounter scene
+	EncounterAutoloadSingleton.CURRENT_ENCOUNTER_ID = item.encounter_id
 	get_tree().change_scene_to_file(ENCOUNTER_SCENE)
 
 func _on_portal_pressed() -> void:
+	# Portal button pressed, switch to discover scene
 	get_tree().change_scene_to_file(DISCOVERY_SCENE)

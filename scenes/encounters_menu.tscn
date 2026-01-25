@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://ckpluolv74iyg"]
+[gd_scene load_steps=14 format=3 uid="uid://ckpluolv74iyg"]
 
 [ext_resource type="Script" uid="uid://5fdhalafptk7" path="res://scripts/encounters_menu.gd" id="1_cpqv7"]
 [ext_resource type="Texture2D" uid="uid://ckyelgn8ykukn" path="res://assets/menu_bg.webp" id="1_di06f"]
@@ -8,28 +8,16 @@ font_size = 48
 font_color = Color(0.8784314, 0.8784314, 0.8784314, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cpqv7"]
-content_margin_left = 24.0
-content_margin_top = 12.0
-content_margin_right = 24.0
-content_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aquf8"]
-content_margin_left = 24.0
-content_margin_top = 12.0
-content_margin_right = 24.0
-content_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_it4ig"]
-content_margin_left = 24.0
-content_margin_top = 12.0
-content_margin_right = 24.0
-content_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qp6r7"]
-content_margin_left = 24.0
-content_margin_top = 12.0
-content_margin_right = 24.0
-content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wirbu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wly6y"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t66i2"]
 content_margin_bottom = 12.0
@@ -80,31 +68,24 @@ label_settings = SubResource("LabelSettings_dp0as")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CatalogFilter" type="HBoxContainer" parent="MainLayout"]
+[node name="CurrentCatalog" type="Button" parent="MainLayout"]
 custom_minimum_size = Vector2(1080, 84)
 layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="Select" type="OptionButton" parent="MainLayout/CatalogFilter"]
-custom_minimum_size = Vector2(1080, 84)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.1254902, 0.1254902, 0.7254902, 1)
-theme_override_colors/font_focus_color = Color(0.1254902, 0.1254902, 0.7254902, 1)
-theme_override_colors/font_pressed_color = Color(0.1254902, 0.1254902, 0.7254902, 1)
-theme_override_colors/font_hover_color = Color(0.1254902, 0.1254902, 0.7254902, 1)
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxEmpty_cpqv7")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_aquf8")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_it4ig")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qp6r7")
-toggle_mode = false
+text = "Show All"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MainLayout"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wirbu")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_wly6y")
 horizontal_scroll_mode = 0
 
-[node name="EncountersList" type="VBoxContainer" parent="MainLayout/ScrollContainer"]
+[node name="ItemsList" type="VBoxContainer" parent="MainLayout/ScrollContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 8
