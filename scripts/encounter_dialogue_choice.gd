@@ -19,4 +19,3 @@ func setup_from_data(data: Dictionary, index: int):
 	choice_offset      = int(data.get("offset", 0))
 	choice_proceed     = str(data.get("proceed", ""))
 	choice_button.text = choice_label
-	choice_button.text = choice_label
