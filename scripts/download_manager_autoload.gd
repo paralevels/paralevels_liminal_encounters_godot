@@ -52,8 +52,8 @@ func queue_package(package: Dictionary) -> void:
 	if _is_package_in_queue(package_id):
 		return
 	if _read_save_file(package_id).get("id") == package_id:
-		# Save file already exists. Delete cache, and retry
-		_delete_cache(package.get("package_file", ""))
+		# Save file already exists. Delete save file, fresh retry
+		_delete_save_file(package_id)
 	downloads_queue.append(package)
 	_set_package_status(package_id, STATUS_QUEUED)
 	if downloads_queue.size() == 1:
@@ -79,15 +79,11 @@ func _download_package() -> void:
 	if get_package_status(pid) != STATUS_QUEUED:
 		_safe_fail(pid, STATUS_RETRY, "Tried to download package that's not on queue.")
 		return
-	if _is_package_cached(package.get("package_file")):
-		# Skip download, extract cached package
-		_extract_package(package)
-	else:
-		_set_package_status(int(package.get("id", -1)), STATUS_DOWNLOADING)
-		# Make HTTP request to download package
-		var err := http_package.request(package.get("package_url"))
-		if err != OK:
-			_safe_fail(pid, STATUS_RETRY, "Invalid package %s" % package.get("package_url"))
+	_set_package_status(int(package.get("id", -1)), STATUS_DOWNLOADING)
+	# Make HTTP request to download package
+	var err := http_package.request(package.get("package_url"))
+	if err != OK:
+		_safe_fail(pid, STATUS_RETRY, "Invalid package %s" % package.get("package_url"))
 
 func _is_package_cached(package_file: String) -> bool:
 	if FileAccess.file_exists(DOWNLOADS_PATH + "/" + package_file):
@@ -220,6 +216,7 @@ func _extract_package(package: Dictionary) -> void:
 	zr.close()
 
 	_set_package_status(pid, STATUS_INSTALLED)
+	_delete_cache(package.get("package_file", ""))
 	_finish_download()
 
 func _safe_fail(package_id: int, status: int, msg: String) -> void:
