@@ -305,7 +305,7 @@ size_flags_horizontal = 3
 theme_override_constants/separation = 0
 alignment = 2
 
-[node name="Next" type="Button" parent="DialogueRow/Margin/VRow/HRow/RightContainer"]
+[node name="Proceed" type="Button" parent="DialogueRow/Margin/VRow/HRow/RightContainer"]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
