@@ -41,8 +41,8 @@ const IMAGE_POS_Y = 0.0          # Image y value stays at 0.0
 var encounter_id: int = EncounterAutoloadSingleton.CURRENT_ENCOUNTER_ID
 var save_key: String = "encounter_%d" % encounter_id
 
+var choices: Array[Dictionary] = [] # Saves choices by user
 var scenes: Array = []       # Saves scenes from JSON
-var choices: Array[int] = [] # Saves choices made by user
 var previous_scene: int = -1 # Previous scene array index
 var current_scene: int = 0   # Current scene array index
 var next_scene: int = 1      # Next scene array index
@@ -150,7 +150,11 @@ func _show_scene():
 	if current_scene < last_scene:
 		proceed_button.text = "Proceed"
 	else:
-		proceed_button.text = "End"
+		proceed_button.text = "The End"
+
+	if scene.has("proceed"):
+		var scene_proceed: String = str(scene["proceed"])
+		proceed_button.text = scene_proceed
 
 	# Reset offset
 	scene_offset = 0
@@ -170,7 +174,7 @@ func _show_scene():
 			choice_wrapper.setup_from_data(choice_data, i)
 			# Connect choice button press to handler
 			choice_wrapper.choice_button.pressed.connect(
-				_on_choice_pressed.bind(i, int(choice_data.get("next_scene"))))
+				_on_choice_pressed.bind(choice_data))
 	else:
 		proceed_button.visible = true
 
@@ -262,14 +266,24 @@ func _delete_choices():
 	for choice_button in choice_container.get_children():
 		choice_button.queue_free()
 
-func _on_choice_pressed(choice: int, choice_offset: int):
-	_delete_choices()               # Delete choices
-	choices[current_scene] = choice # Save choice
-	proceed_button.visible = true   # Show Proceed button
-	# Compute scene offset
+func _on_choice_pressed(choice_data: Dictionary):
+	_delete_choices()
+	choices[current_scene] = choice_data # Save choice
+	proceed_button.visible = true
+
 	# Normally step 1 scene. Offset of 1 means step 2 scenes.
-	scene_offset = choice_offset - current_scene - 1
-	# No scene change after making a choice
+	if int(choice_data.get("offset", 0)):
+		scene_offset = choice_data["offset"]
+
+	# Update dialogue text if choice has dialogue text
+	if str(choice_data.get("text", "")):
+		dialogue_text.text = choice_data["text"]
+
+	# Update proceed button label if choice has proceed label
+	if str(choice_data.get("proceed", "")):
+		proceed_button.text = choice_data["proceed"]
+
+	### No scene change after making a choice ###
 
 func _on_menu_pressed():
 	_go_to_main_menu()
