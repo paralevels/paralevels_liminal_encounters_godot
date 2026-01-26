@@ -26,7 +26,7 @@ func _ready():
 func _ensure_user_downloads_dir() -> void:
 	var dir := DirAccess.open("user://")
 	if dir:
-		dir.make_dir_recursive(CONTENT_PATH + "/catalog")
+		dir.make_dir_recursive(CONTENT_PATH + "/catalogs")
 		dir.make_dir_recursive(CONTENT_PATH + "/encounters")
 		dir.make_dir_recursive(DOWNLOADS_PATH)
 
@@ -272,7 +272,7 @@ func _read_manifest_from_zip(zr: ZIPReader, pid: int) -> Dictionary:
 
 func _map_package_rel_to_install_path(rel: String) -> String:
 	# Only allow these two roots. Everything else aborts.
-	if rel.begins_with("catalog/"):
+	if rel.begins_with("catalogs/"):
 		return CONTENT_PATH + "/" + rel
 	if rel.begins_with("encounters/"):
 		return CONTENT_PATH + "/" + rel
