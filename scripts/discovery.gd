@@ -4,7 +4,7 @@ const MAIN_MENU := "res://scenes/encounters_menu.tscn"
 const CONTENT_PATH := "user://content"
 const PACKAGE_ITEM_SCENE := preload("res://scenes/discovery_package_item.tscn")
 const PACKAGE_LIST_REMOTE_SRC := "https://paralevels.com/resources/data/le/catalogs/list.json"
-const PACKAGE_BUTTON := "MainContainer/Body/PackageList/PackageButton"
+const PACKAGE_LIST := "MainContainer/Body/PackageList"
 
 @onready var status_label: Label = $MainContainer/MarginContainer/Status
 @onready var package_list: VBoxContainer = $MainContainer/Body/PackageList
@@ -63,7 +63,6 @@ func _build_package_list():
 		package["id"] = int(package.get("id", -1))
 		var button: DiscoveryPackageItem = PACKAGE_ITEM_SCENE.instantiate()
 		package_list.add_child(button)
-		button.name = "PackageButton%d" % package["id"]
 		button.setup_from_data(package)
 		button.pressed.connect(_on_package_item_pressed.bind(package))
 		if _is_package_installed(package.get("catalog_file", "")):
@@ -81,6 +80,7 @@ func _is_package_installed(catalog_file: String) -> bool:
 	return false
 
 func _on_package_status_changed(pid: int, status: int):
-	var btn : DiscoveryPackageItem = get_node_or_null(PACKAGE_BUTTON + str(pid))
+	var btn : DiscoveryPackageItem = get_node_or_null(
+		PACKAGE_LIST + "/package_" +str(pid))
 	if btn:
 		btn.set_package_status(status)
