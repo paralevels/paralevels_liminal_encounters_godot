@@ -116,9 +116,14 @@ func _on_catalog_item_pressed(item: CatalogsMenuItem) -> void:
 	_load_encounters_menu()
 
 func _on_encounter_item_pressed(item: EncountersMenuItem) -> void:
-	# Encounters menu item pressed, switch to encounter scene
-	EncounterAutoloadSingleton.CURRENT_ENCOUNTER_ID = item.encounter_id
-	get_tree().change_scene_to_file(ENCOUNTER_SCENE)
+	# Encounters menu item pressed
+	if item.encounter_locked:
+		# Encounter is locked, switch to discovery scene to unlock
+		get_tree().change_scene_to_file(DISCOVERY_SCENE)
+	else:
+		# Switch to encounter scene
+		EncounterAutoloadSingleton.CURRENT_ENCOUNTER_ID = item.encounter_id
+		get_tree().change_scene_to_file(ENCOUNTER_SCENE)
 
 func _on_portal_pressed() -> void:
 	# Portal button pressed, switch to discover scene

@@ -31,7 +31,6 @@ func _decorate_status() -> void:
 			status_label.add_theme_color_override("font_color", Color(0.17, 0.0, 0.70))
 
 func _decorate_locked() -> void:
-	disabled = true # Disable button
 	status_label.text = "LOCKED"
 	status_label.add_theme_color_override("font_color", Color(0.21, 0.21, 0.21))
 	return
