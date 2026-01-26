@@ -269,7 +269,6 @@ func _delete_choices():
 func _on_choice_pressed(choice_data: Dictionary):
 	_delete_choices()
 	choices[current_scene] = choice_data # Save choice
-	proceed_button.visible = true
 
 	# Normally step 1 scene. Offset of 1 means step 2 scenes.
 	if int(choice_data.get("offset", 0)):
@@ -282,6 +281,8 @@ func _on_choice_pressed(choice_data: Dictionary):
 	# Update proceed button label if choice hasq proceed label
 	if str(choice_data.get("proceed", "")):
 		proceed_button.text = choice_data["proceed"]
+
+	proceed_button.visible = true
 
 	### No scene change after making a choice ###
 
