@@ -27,15 +27,15 @@ const IMAGE_POS_Y = 0.0          # Image y value stays at 0.0
 @onready var image_scroll_left: Button = get_node(IMAGE_SCROLL + "/LeftContainer/Left")
 @onready var image_scroll_right: Button = get_node(IMAGE_SCROLL + "/RightContainer/Right")
 @onready var dialogue_text: Label = $DialogueRow/Margin/VRow/DialogueText
-@onready var prev_button: Button = get_node(DIALOGUE_NAV + "/LeftContainer/Previous")
-@onready var next_button: Button = get_node(DIALOGUE_NAV + "/RightContainer/Next")
+@onready var previous_button: Button = get_node(DIALOGUE_NAV + "/LeftContainer/Previous")
+@onready var proceed_button: Button = get_node(DIALOGUE_NAV + "/RightContainer/Proceed")
 @onready var menu_button: Button = get_node(DIALOGUE_NAV + "/MiddleContainer/Menu")
 @onready var choice_container: HBoxContainer = get_node(DIALOGUE_NAV + "/RightContainer/Choices")
 
 # Navigation rules:
 # - current_scene, previous_scene, next_scene are indices into scenes[].
-# - Next normally moves linear (current+1), unless a choice set scene_offset.
-# - Choices do NOT move immediately; they just set scene_offset for Next.
+# - Proceed normally moves linear (current+1), unless a choice sets scene_offset.
+# - Choices do NOT move immediately; they just set scene_offset for Proceed.
 # - Previous returns to the previous_scene index-1 and choice branch origin.
 
 var encounter_id: int = EncounterAutoloadSingleton.CURRENT_ENCOUNTER_ID
@@ -143,14 +143,14 @@ func _show_scene():
 		push_warning("Scene %d dialogue text pushes boundary." % current_scene)
 
 	# Reset Previous button
-	prev_button.visible = current_scene > 0
+	previous_button.visible = current_scene > 0
 
-	# Reset Next button
-	next_button.visible = false
+	# Reset Proceed button
+	proceed_button.visible = false
 	if current_scene < last_scene:
-		next_button.text = "Next"
+		proceed_button.text = "Proceed"
 	else:
-		next_button.text = "End"
+		proceed_button.text = "End"
 
 	# Reset offset
 	scene_offset = 0
@@ -158,7 +158,7 @@ func _show_scene():
 	# Delete old choices
 	_delete_choices()
 
-	# Either show choices or the Next button
+	# Either show choices or the Proceed button
 	if scene.has("choices"):
 		var choices_data: Array = scene.get("choices")
 		for i in range(choices_data.size()):
@@ -172,7 +172,7 @@ func _show_scene():
 			choice_wrapper.choice_button.pressed.connect(
 				_on_choice_pressed.bind(i, int(choice_data.get("next_scene"))))
 	else:
-		next_button.visible = true
+		proceed_button.visible = true
 
 func _load_texture(filename: String) -> Texture2D:
 	var root := "res://" if _source() == 0 else "user://"
@@ -206,13 +206,13 @@ func _load_texture(filename: String) -> Texture2D:
 	return null
 
 func _setup_button_signals():
-	prev_button.pressed.connect(_on_prev_pressed)
-	next_button.pressed.connect(_on_next_pressed)
+	previous_button.pressed.connect(_on_previous_pressed)
+	proceed_button.pressed.connect(_on_proceed_pressed)
 	image_scroll_left.pressed.connect(_on_image_scroll_left_pressed)
 	image_scroll_right.pressed.connect(_on_image_scroll_right_pressed)
 	menu_button.pressed.connect(_on_menu_pressed)
 
-func _on_prev_pressed():
+func _on_previous_pressed():
 	# Compute next, current, previous scene indexes
 	# for the previous scene
 	next_scene = previous_scene + 1
@@ -221,7 +221,7 @@ func _on_prev_pressed():
 	# Show the previous scene
 	_show_scene()
 
-func _on_next_pressed():
+func _on_proceed_pressed():
 	# Compute previous, current, next scene indexes
 	# for the next scene
 	previous_scene = current_scene
@@ -265,7 +265,7 @@ func _delete_choices():
 func _on_choice_pressed(choice: int, choice_offset: int):
 	_delete_choices()               # Delete choices
 	choices[current_scene] = choice # Save choice
-	next_button.visible = true      # Show Next button
+	proceed_button.visible = true   # Show Proceed button
 	# Compute scene offset
 	# Normally step 1 scene. Offset of 1 means step 2 scenes.
 	scene_offset = choice_offset - current_scene - 1
