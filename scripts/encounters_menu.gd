@@ -9,7 +9,7 @@ const SHOW_ALL_ID := 0
 
 @onready var current_catalog: Button = $MainLayout/CurrentCatalog
 @onready var items_list: VBoxContainer = $MainLayout/ScrollContainer/ItemsList
-@onready var portal_button: Button = $MainLayout/Footer/Portal
+@onready var portal_button: Button = $MainLayout/Portal
 
 var catalogs: Array = []
 var encounters: Array = []
