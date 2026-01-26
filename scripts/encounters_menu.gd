@@ -16,6 +16,7 @@ var encounters: Array = []
 
 func _ready():
 	_load_data()
+	_load_catalogs_menu()
 	_load_encounters_menu()
 	current_catalog.pressed.connect(_on_current_catalog_pressed)
 	portal_button.pressed.connect(_on_portal_pressed)
@@ -79,6 +80,10 @@ func _load_catalogs_menu() -> void:
 		items_list.add_child(button)
 		button.setup_from_data(catalog)
 		button.pressed.connect(_on_catalog_item_pressed.bind(button))
+
+		# Update current catalog label
+		if catalog["id"] == EncounterAutoloadSingleton.CURRENT_CATALOG_ID:
+			current_catalog.text = catalog["title"]
 
 func _load_encounters_menu() -> void:
 	_clear_menu()
