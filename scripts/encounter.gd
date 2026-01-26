@@ -279,7 +279,7 @@ func _on_choice_pressed(choice_data: Dictionary):
 	if str(choice_data.get("text", "")):
 		dialogue_text.text = choice_data["text"]
 
-	# Update proceed button label if choice has proceed label
+	# Update proceed button label if choice hasq proceed label
 	if str(choice_data.get("proceed", "")):
 		proceed_button.text = choice_data["proceed"]
 

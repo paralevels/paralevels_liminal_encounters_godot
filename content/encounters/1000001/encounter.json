@@ -6,6 +6,7 @@
       "id": 0,
       "image": "0.webp",
       "text": "You arrive at the threshold of something you can’t yet name.",
+      "proceed": "Drift"
     },
     {
       "id": 1,
@@ -15,24 +16,27 @@
           {
             "id": 1,
             "label": "1",
-            "next_scene": 2
+            "offset": 0
           },
           {
             "id": 2,
             "label": "2",
-            "next_scene": 3
+            "text": "Choice 2 text text",
+            "offset": 1,
+            "proceed": "Fly ahead"
           }
         ]
     },
     {
       "id": 2,
       "image": "2.webp",
-      "text": "Whatever you chose, the moment has already changed you. Whatever you chose, the moment has already changed you. Whatever you chose, the moment has already changed you. Whatever you chose, the moment has already changed you. TTTTTTTTTTTTT",
+      "text": "Whatever you chose, the moment has already changed you.",
+      "proceed": "Enter"
     },
     {
       "id": 3,
       "image": "3.webp",
-      "text": "The End.",
+      "text": "This is not the End.",
     }
   ]
 }
