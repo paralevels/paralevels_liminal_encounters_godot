@@ -124,7 +124,6 @@ func _install_package(
 	file.close()
 
 	_set_package_status(int(package.get("id", -1)), STATUS_INSTALLING)
-
 	_extract_package(package)
 
 func _extract_package(package: Dictionary) -> void:
@@ -144,7 +143,8 @@ func _extract_package(package: Dictionary) -> void:
 
 	# 2) Validate manifest matches package
 	if int(manifest.get("id", -2)) != pid:
-		_safe_fail(pid, STATUS_FAILED, "Manifest id mismatch. expected=%d got=%s" % [pid, str(manifest.get("id"))])
+		_safe_fail(pid, STATUS_FAILED, "Manifest id mismatch. expected=%d got=%s" \
+			% [pid, str(manifest.get("id"))])
 		return
 
 	var root := String(manifest.get("root", ""))
@@ -169,7 +169,6 @@ func _extract_package(package: Dictionary) -> void:
 
 	# 4) Strict validation against zip file list
 	var zip_files := zr.get_files()
-
 	for z in zip_files:
 		var zpath := String(z)
 		if zpath.ends_with("/"):

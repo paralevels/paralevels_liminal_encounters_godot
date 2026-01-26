@@ -44,7 +44,7 @@ func _cache_image():
 func _on_cache_image_request_completed(
 	result:        int,
 	response_code: int,
-	_headers:       PackedStringArray,
+	_headers:      PackedStringArray,
 	body:          PackedByteArray) -> void:
 
 	if result != HTTPRequest.RESULT_SUCCESS or \
@@ -132,7 +132,8 @@ func setup_from_data(pack: Dictionary) -> void:
 	catalog_url  = pack.get("catalog_url", "")
 	package_url  = pack.get("package_url", "")
 	image_url    = pack.get("image_url", "")
-	version      = pack.get("version", "")	
+	version      = pack.get("version", "")
+	name         = "package_%d" % package_id
 	title_label.text = title
 	desc_label.text = description
 	_decorate_status()

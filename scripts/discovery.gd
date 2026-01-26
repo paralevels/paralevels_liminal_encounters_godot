@@ -80,8 +80,7 @@ func _is_package_installed(catalog_file: String) -> bool:
 		return true
 	return false
 
-func _on_package_status_changed(package_id: int, status: int):
-	var btn : DiscoveryPackageItem = \
-		get_node_or_null(PACKAGE_BUTTON + str(package_id))
+func _on_package_status_changed(pid: int, status: int):
+	var btn : DiscoveryPackageItem = get_node_or_null(PACKAGE_BUTTON + str(pid))
 	if btn:
 		btn.set_package_status(status)
