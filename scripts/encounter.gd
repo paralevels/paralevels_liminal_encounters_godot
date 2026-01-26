@@ -41,7 +41,6 @@ const IMAGE_POS_Y = 0.0          # Image y value stays at 0.0
 var encounter_id: int = EncounterAutoloadSingleton.CURRENT_ENCOUNTER_ID
 var save_key: String = "encounter_%d" % encounter_id
 
-var choices: Array[Dictionary] = [] # Saves choices by user
 var scenes: Array = []       # Saves scenes from JSON
 var previous_scene: int = -1 # Previous scene array index
 var current_scene: int = 0   # Current scene array index
@@ -84,7 +83,6 @@ func _load_encounter_data():
 	var data : Variant = JSON.parse_string(text)
 	if data is Dictionary and data.has("scenes"):
 		scenes = data["scenes"]
-		choices.resize(scenes.size())
 		last_scene = scenes.size() - 1
 		var save_data: Dictionary = \
 			EncounterAutoloadSingleton.read_save_file(save_key)
@@ -174,7 +172,7 @@ func _show_scene():
 			choice_wrapper.setup_from_data(choice_data, i)
 			# Connect choice button press to handler
 			choice_wrapper.choice_button.pressed.connect(
-				_on_choice_pressed.bind(choice_data))
+				_on_choice_pressed.bind(choice_wrapper))
 	else:
 		proceed_button.visible = true
 
@@ -266,21 +264,19 @@ func _delete_choices():
 	for choice_button in choice_container.get_children():
 		choice_button.queue_free()
 
-func _on_choice_pressed(choice_data: Dictionary):
+func _on_choice_pressed(choice: EncounterDialogueChoice):
 	_delete_choices()
-	choices[current_scene] = choice_data # Save choice
 
 	# Normally step 1 scene. Offset of 1 means step 2 scenes.
-	if int(choice_data.get("offset", 0)):
-		scene_offset = choice_data["offset"]
+	scene_offset = choice.choice_offset
 
-	# Update dialogue text if choice has dialogue text
-	if str(choice_data.get("text", "")):
-		dialogue_text.text = choice_data["text"]
+	# Update dialogue label text
+	if choice.choice_text:
+		dialogue_text.text = choice.choice_text
 
-	# Update proceed button label if choice hasq proceed label
-	if str(choice_data.get("proceed", "")):
-		proceed_button.text = choice_data["proceed"]
+	# Update proceed button text
+	if choice.choice_proceed:
+		proceed_button.text = choice.choice_proceed
 
 	proceed_button.visible = true
 
