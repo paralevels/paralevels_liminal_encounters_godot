@@ -12,7 +12,7 @@ var catalog_locked: bool
 func _decorate_locked() -> void:
 	status_label.visible = true
 	status_label.text = "LOCKED"
-	status_label.add_theme_color_override("font_color", Color(0.282, 0.282, 0.282))
+	status_label.add_theme_color_override("font_color", Settings.LOCKED_GRAY)
 	return
 
 func setup_from_data(data: Dictionary) -> void:

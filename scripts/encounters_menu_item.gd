@@ -20,19 +20,19 @@ func _decorate_status() -> void:
 		0:
 			# Green label
 			status_label.text = "NEW"
-			status_label.add_theme_color_override("font_color", Color(0.0, 0.375, 0.25))
+			status_label.add_theme_color_override("font_color", Settings.ACTION_GREEN)
 		1:
 			# Orange label
 			status_label.text = "IN PROGRESS"
-			status_label.add_theme_color_override("font_color", Color(1.0, 0.64, 0.25))
+			status_label.add_theme_color_override("font_color", Settings.PROGRESS_ORANGE)
 		2:
 			# Indigo label
 			status_label.text = "COMPLETED"
-			status_label.add_theme_color_override("font_color", Color(0.17, 0.0, 0.64))
+			status_label.add_theme_color_override("font_color", Settings.COMPLETE_PURPLE)
 
 func _decorate_locked() -> void:
 	status_label.text = "LOCKED"
-	status_label.add_theme_color_override("font_color", Color(0.282, 0.282, 0.282))
+	status_label.add_theme_color_override("font_color", Settings.LOCKED_GRAY)
 	return
 
 func setup_from_data(data: Dictionary) -> void:

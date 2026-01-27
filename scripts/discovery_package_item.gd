@@ -78,37 +78,37 @@ func _decorate_status() -> void:
 		-2:
 			# Red label
 			status_label.text = "FAILED"
-			status_label.add_theme_color_override("font_color", Color(0.450, 0.075, 0.075))
+			status_label.add_theme_color_override("font_color", Settings.ALARM_RED)
 			disabled = true
 		-1:
 			# Green label
 			status_label.text = "RETRY"
-			status_label.add_theme_color_override("font_color", Color(0.0, 0.375, 0.25))
+			status_label.add_theme_color_override("font_color", Settings.ACTION_GREEN)
 			disabled = false
 		0:
 			# Green label
 			status_label.text = "NEW"
-			status_label.add_theme_color_override("font_color", Color(0.0, 0.375, 0.25))
+			status_label.add_theme_color_override("font_color", Settings.ACTION_GREEN)
 			disabled = false
 		1:
 			# Orange label
 			status_label.text = "QUEUED"
-			status_label.add_theme_color_override("font_color", Color(1.0, 0.64, 0.25))
+			status_label.add_theme_color_override("font_color", Settings.PROGRESS_ORANGE)
 			disabled = true
 		2:
 			# Orange label
 			status_label.text = "DOWNLOADING"
-			status_label.add_theme_color_override("font_color", Color(1.0, 0.64, 0.25))
+			status_label.add_theme_color_override("font_color", Settings.PROGRESS_ORANGE)
 			disabled = true
 		3:
 			# Orange label
 			status_label.text = "INSTALLING"
-			status_label.add_theme_color_override("font_color", Color(1.0, 0.64, 0.25))
+			status_label.add_theme_color_override("font_color", Settings.PROGRESS_ORANGE)
 			disabled = true
 		4:
 			# Indigo label
 			status_label.text = "INSTALLED"
-			status_label.add_theme_color_override("font_color", Color(0.17, 0.0, 0.64))
+			status_label.add_theme_color_override("font_color", Settings.COMPLETE_PURPLE)
 			disabled = true
 
 func _on_unlock_pressed():
