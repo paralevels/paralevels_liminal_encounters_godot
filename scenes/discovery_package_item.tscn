@@ -13,28 +13,12 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_br1lk"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xphqb"]
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_id1j4"]
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hk7ld"]
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iwqeo"]
-content_margin_left = 12.0
-content_margin_top = 12.0
-content_margin_right = 12.0
-content_margin_bottom = 12.0
 
 [node name="DiscoveryPackageItem" type="Button"]
 custom_minimum_size = Vector2(1080, 360)
@@ -103,12 +87,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 1
 theme_override_font_sizes/font_size = 48
+vertical_alignment = 1
 
 [node name="Unlock" type="Button" parent="MarginContainer/LabelContainer/HRow"]
 visible = false
-custom_minimum_size = Vector2(160, 80)
+custom_minimum_size = Vector2(180, 80)
 layout_mode = 2
-theme_override_font_sizes/font_size = 42
 theme_override_styles/normal = SubResource("StyleBoxEmpty_xphqb")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_id1j4")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_hk7ld")
@@ -121,8 +105,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0, 0.3764706, 0.2509804, 1)
-theme_override_font_sizes/font_size = 42
+theme_override_colors/font_color = Color(0, 0.47058824, 0.2509804, 1)
+theme_override_font_sizes/font_size = 48
 text = "Unlock"
 horizontal_alignment = 1
 vertical_alignment = 1
