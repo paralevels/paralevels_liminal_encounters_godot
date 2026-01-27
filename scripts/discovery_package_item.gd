@@ -83,12 +83,12 @@ func _decorate_status() -> void:
 		-1:
 			# Green label
 			status_label.text = "RETRY"
-			status_label.add_theme_color_override("font_color", Color(0.0, 0.58, 0.30))
+			status_label.add_theme_color_override("font_color", Color(0.0, 0.375, 0.25))
 			disabled = false
 		0:
 			# Green label
 			status_label.text = "NEW"
-			status_label.add_theme_color_override("font_color", Color(0.0, 0.58, 0.30))
+			status_label.add_theme_color_override("font_color", Color(0.0, 0.375, 0.25))
 			disabled = false
 		1:
 			# Orange label
@@ -108,7 +108,7 @@ func _decorate_status() -> void:
 		4:
 			# Indigo label
 			status_label.text = "INSTALLED"
-			status_label.add_theme_color_override("font_color", Color(0.17, 0.0, 0.70))
+			status_label.add_theme_color_override("font_color", Color(0.17, 0.0, 0.64))
 			disabled = true
 
 func _on_unlock_pressed():

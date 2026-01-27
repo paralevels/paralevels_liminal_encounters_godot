@@ -20,7 +20,7 @@ func _decorate_status() -> void:
 		0:
 			# Green label
 			status_label.text = "NEW"
-			status_label.add_theme_color_override("font_color", Color(0.0, 0.58, 0.30))
+			status_label.add_theme_color_override("font_color", Color(0.0, 0.375, 0.25))
 		1:
 			# Orange label
 			status_label.text = "IN PROGRESS"
@@ -28,7 +28,7 @@ func _decorate_status() -> void:
 		2:
 			# Indigo label
 			status_label.text = "COMPLETED"
-			status_label.add_theme_color_override("font_color", Color(0.17, 0.0, 0.70))
+			status_label.add_theme_color_override("font_color", Color(0.17, 0.0, 0.64))
 
 func _decorate_locked() -> void:
 	status_label.text = "LOCKED"
