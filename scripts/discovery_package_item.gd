@@ -4,7 +4,7 @@ class_name DiscoveryPackageItem
 
 const CACHE_PATH := "user://cache/packages/images"
 
-@onready var thumbnail: TextureRect = $MarginContainer/ImageContainer/Thumbnail
+@onready var thumbnail: TextureRect = $MarginContainer/Thumbnail
 @onready var title_label: Label = $MarginContainer/LabelContainer/TitleLabel
 @onready var desc_label: Label = $MarginContainer/LabelContainer/DescLabel
 @onready var status_label: Label = $MarginContainer/LabelContainer/HRow/StatusLabel
