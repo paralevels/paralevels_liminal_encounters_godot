@@ -47,6 +47,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("1_di06f")
 expand_mode = 4
 stretch_mode = 6
@@ -58,6 +59,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="MenuTitle" type="Label" parent="MainLayout"]
 custom_minimum_size = Vector2(0, 128)
@@ -88,6 +90,7 @@ horizontal_scroll_mode = 0
 [node name="ItemsList" type="VBoxContainer" parent="MainLayout/ScrollContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+mouse_filter = 2
 theme_override_constants/separation = 8
 
 [node name="Portal" type="Button" parent="MainLayout"]
