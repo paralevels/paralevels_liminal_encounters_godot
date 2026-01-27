@@ -32,7 +32,7 @@ func _decorate_status() -> void:
 
 func _decorate_locked() -> void:
 	status_label.text = "LOCKED"
-	status_label.add_theme_color_override("font_color", Color(0.21, 0.21, 0.21))
+	status_label.add_theme_color_override("font_color", Color(0.282, 0.282, 0.282))
 	return
 
 func setup_from_data(data: Dictionary) -> void:
