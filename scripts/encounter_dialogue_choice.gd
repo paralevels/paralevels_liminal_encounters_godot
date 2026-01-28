@@ -15,7 +15,7 @@ func setup_from_data(data: Dictionary, index: int):
 	choice_index       = index
 	choice_id          = int(data.get("id"))
 	choice_label       = str(data.get("label", ""))
-	choice_text        = str(data.get("text", ""))
+	choice_text        = str(data.get("dialogue", ""))
 	choice_offset      = int(data.get("offset", 0))
 	choice_proceed     = str(data.get("proceed", ""))
 	choice_button.text = choice_label
