@@ -1,12 +1,12 @@
 {
     "id": 1000,
-    "title": "Entering Purple Dusk",
+    "title": "A Way In The Twilight",
     "locked": false,
     "encounters": [
         {
             "id": 1000000,
             "catalog_id": 1000,
-            "title": "Splintered Work",
+            "title": "Another Beginning",
             "locked": false
         },
         {
