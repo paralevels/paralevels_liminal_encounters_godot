@@ -128,7 +128,7 @@ func _show_scene():
 	var scene: Dictionary = scenes[current_scene]
 
 	# Set image
-	image.texture = _load_texture(scene["image"])
+	image.texture = _load_texture(scene["background"])
 
 	# Reset image scroll and position
 	image_scroll_state = IMAGE_SCROLL_CENTER_STATE
@@ -136,7 +136,7 @@ func _show_scene():
 	_update_scroll_button_states()
 
 	# Set dialogue text
-	dialogue_text.text = scene.get("text", "")
+	dialogue_text.text = scene.get("dialogue", "")
 	if dialogue_text.text.length() > 280:
 		push_warning("Scene %d dialogue text pushes boundary." % current_scene)
 
@@ -161,7 +161,7 @@ func _show_scene():
 	_delete_choices()
 
 	# Either show choices or the Proceed button
-	if scene.has("choices"):
+	if scene.get("choices", []).size() > 0:
 		var choices_data: Array = scene.get("choices")
 		for i in range(choices_data.size()):
 			var choice_data: Dictionary = choices_data[i]
