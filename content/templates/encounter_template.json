@@ -1,0 +1,132 @@
+{
+    "id": 1000000,
+    "title": "",
+    "scenes": [
+        {
+            "id": 0,
+            "background": "0_background.webp",
+            "character": "0_character.webp",
+            "dialogue": "",
+            "choices": [
+                {
+                    "id": 1,
+                    "label": "1",
+                    "dialogue": "",
+                    "proceed": "",
+                    "offset": 0
+                },
+                {
+                    "id": 2,
+                    "label": "2",
+                    "dialogue": "",
+                    "proceed": "",
+                    "offset": 0
+                }
+            ],
+            "proceed": "",
+            "_outfit": "",
+            "_setting": ""
+        },
+        {
+            "id": 1,
+            "background": "1_background.webp",
+            "character": "1_character.webp",
+            "dialogue": "",
+            "proceed": "",
+            "_outfit": "",
+            "_setting": ""
+            
+        },
+        {
+            "id": 2,
+            "background": "2_background.webp",
+            "character": "2_character.webp",
+            "dialogue": "",
+            "proceed": "",
+            "_outfit": "",
+            "_setting": ""
+        },
+        {
+            "id": 3,
+            "background": "3_background.webp",
+            "character": "3_character.webp",
+            "dialogue": "",
+            "proceed": "",
+            "_outfit": "",
+            "_setting": ""
+        },
+        {
+            "id": 4,
+            "background": "4_background.webp",
+            "character": "4_character.webp",
+            "dialogue": "",
+            "proceed": "",
+            "_outfit": "",
+            "_setting": ""
+           
+        },
+        {
+            "id": 5,
+            "background": "5_background.webp",
+            "character": "5_character.webp",
+            "dialogue": "",
+            "proceed": "",
+            "_outfit": "",
+            "_setting": ""
+        },
+        {
+            "id": 6,
+            "background": "6_background.webp",
+            "character": "6_character.webp",
+            "dialogue": "",
+            "proceed": "",
+            "_outfit": "",
+            "_setting": ""
+        },
+        {
+            "id": 7,
+            "background": "7_background.webp",
+            "character": "7_character.webp",
+            "dialogue": "",
+            "proceed": "",
+            "_outfit": "",
+            "_setting": ""
+        },
+        {
+            "id": 8,
+            "background": "8_background.webp",
+            "character": "8_character.webp",
+            "dialogue": "",
+            "proceed": "",
+            "_outfit": "",
+            "_setting": ""
+        },
+        {
+            "id": 9,
+            "background": "9_background.webp",
+            "character": "9_character.webp",
+            "dialogue": "",
+            "proceed": "",
+            "_outfit": "",
+            "_setting": ""
+        },
+        {
+            "id": 10,
+            "background": "10_background.webp",
+            "character": "10_character.webp",
+            "dialogue": "",
+            "proceed": "",
+            "_outfit": "",
+            "_setting": ""
+        },
+        {
+            "id": 11,
+            "background": "11_background.webp",
+            "character": "11_character.webp",
+            "dialogue": "",
+            "proceed": "",
+            "_outfit": "",
+            "_setting": ""
+        }
+    ]
+}
