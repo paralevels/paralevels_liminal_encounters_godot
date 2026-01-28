@@ -26,7 +26,7 @@ const IMAGE_POS_Y = 0.0          # Image y value stays at 0.0
 @onready var image: TextureRect = $ImageRow/Image
 @onready var image_scroll_left: Button = get_node(IMAGE_SCROLL + "/LeftContainer/Left")
 @onready var image_scroll_right: Button = get_node(IMAGE_SCROLL + "/RightContainer/Right")
-@onready var dialogue_text: Label = $DialogueRow/Margin/VRow/DialogueText
+@onready var dialogue: Label = $DialogueRow/Margin/VRow/Dialogue
 @onready var previous_button: Button = get_node(DIALOGUE_NAV + "/LeftContainer/Previous")
 @onready var proceed_button: Button = get_node(DIALOGUE_NAV + "/RightContainer/Proceed")
 @onready var menu_button: Button = get_node(DIALOGUE_NAV + "/MiddleContainer/Menu")
@@ -136,8 +136,8 @@ func _show_scene():
 	_update_scroll_button_states()
 
 	# Set dialogue text
-	dialogue_text.text = scene.get("dialogue", "")
-	if dialogue_text.text.length() > 280:
+	dialogue.text = scene.get("dialogue", "")
+	if dialogue.text.length() > 280:
 		push_warning("Scene %d dialogue text pushes boundary." % current_scene)
 
 	# Reset Previous button
@@ -272,7 +272,7 @@ func _on_choice_pressed(choice: EncounterDialogueChoice):
 
 	# Update dialogue label text
 	if choice.choice_text:
-		dialogue_text.text = choice.choice_text
+		dialogue.text = choice.choice_dialogue
 
 	# Update proceed button text
 	if choice.choice_proceed:

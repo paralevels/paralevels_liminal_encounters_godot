@@ -256,7 +256,7 @@ theme_override_constants/margin_bottom = 24
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="DialogueText" type="Label" parent="DialogueRow/Margin/VRow"]
+[node name="Dialogue" type="Label" parent="DialogueRow/Margin/VRow"]
 custom_minimum_size = Vector2(0, 280)
 layout_mode = 2
 size_flags_vertical = 1
