@@ -8,7 +8,6 @@ const ENCOUNTER_JSON := [
 	"user://content/encounters/%s/encounter.json",
 ]
 const ENCOUNTER_IMAGE_PATH := "content/encounters/%d/images"
-const DIALOGUE_NAV := "DialogueRow/Margin/VRow/HRow"
 const CHOICE_WRAPPER := preload("res://scenes/encounter_dialogue_choice.tscn")
 
 # Image scroll control numbers
@@ -28,11 +27,11 @@ const IMAGE_BG_POS_Y = 0.0            # Image y value stays at 0.0
 @onready var image_fg_right: TextureRect = $ImageFgRight
 @onready var image_bg_scroll_left: Button = $ScrollContainer/HRow/Left
 @onready var image_bg_scroll_right: Button = $ScrollContainer/HRow/Right
-@onready var dialogue: Label = $DialogueRow/Margin/VRow/Dialogue
-@onready var previous_button: Button = get_node(DIALOGUE_NAV + "/LeftContainer/Previous")
-@onready var proceed_button: Button = get_node(DIALOGUE_NAV + "/RightContainer/Proceed")
-@onready var menu_button: Button = get_node(DIALOGUE_NAV + "/MiddleContainer/Menu")
-@onready var choice_container: HBoxContainer = get_node(DIALOGUE_NAV + "/RightContainer/Choices")
+@onready var dialogue: Label = $DialogueContainer/VRow/Dialogue
+@onready var previous_button: Button = $DialogueContainer/VRow/HRow/Left/Previous
+@onready var proceed_button: Button = $DialogueContainer/VRow/HRow/Right/Proceed
+@onready var menu_button: Button = $DialogueContainer/VRow/HRow/Center/Menu
+@onready var choice_container: HBoxContainer = $DialogueContainer/VRow/HRow/Right/Choices
 
 # Navigation rules:
 # - current_scene, previous_scene, next_scene are indices into scenes[].

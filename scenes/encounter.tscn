@@ -236,30 +236,21 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_x7m0v")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_4v40o")
 text = ">>"
 
-[node name="DialogueRow" type="VBoxContainer" parent="."]
-custom_minimum_size = Vector2(1080, 400)
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -400.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_constants/separation = 0
-
-[node name="Margin" type="MarginContainer" parent="DialogueRow"]
-layout_mode = 2
+[node name="DialogueContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_top = 2000.0
+offset_right = 1080.0
+offset_bottom = 2400.0
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="VRow" type="VBoxContainer" parent="DialogueRow/Margin"]
+[node name="VRow" type="VBoxContainer" parent="DialogueContainer"]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="Dialogue" type="Label" parent="DialogueRow/Margin/VRow"]
+[node name="Dialogue" type="Label" parent="DialogueContainer/VRow"]
 custom_minimum_size = Vector2(0, 280)
 layout_mode = 2
 size_flags_vertical = 1
@@ -267,17 +258,17 @@ theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxEmpty_aw8b7")
 autowrap_mode = 3
 
-[node name="HRow" type="HBoxContainer" parent="DialogueRow/Margin/VRow"]
+[node name="HRow" type="HBoxContainer" parent="DialogueContainer/VRow"]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="LeftContainer" type="HBoxContainer" parent="DialogueRow/Margin/VRow/HRow"]
+[node name="Left" type="HBoxContainer" parent="DialogueContainer/VRow/HRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 0
 
-[node name="Previous" type="Button" parent="DialogueRow/Margin/VRow/HRow/LeftContainer"]
+[node name="Previous" type="Button" parent="DialogueContainer/VRow/HRow/Left"]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
@@ -287,12 +278,12 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_ensgf")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_kb58x")
 text = "Previous"
 
-[node name="MiddleContainer" type="HBoxContainer" parent="DialogueRow/Margin/VRow/HRow"]
+[node name="Center" type="HBoxContainer" parent="DialogueContainer/VRow/HRow"]
 layout_mode = 2
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="Menu" type="Button" parent="DialogueRow/Margin/VRow/HRow/MiddleContainer"]
+[node name="Menu" type="Button" parent="DialogueContainer/VRow/HRow/Center"]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
@@ -302,13 +293,13 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_2kmb0")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_owrdj")
 text = "Menu"
 
-[node name="RightContainer" type="HBoxContainer" parent="DialogueRow/Margin/VRow/HRow"]
+[node name="Right" type="HBoxContainer" parent="DialogueContainer/VRow/HRow"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 0
 alignment = 2
 
-[node name="Proceed" type="Button" parent="DialogueRow/Margin/VRow/HRow/RightContainer"]
+[node name="Proceed" type="Button" parent="DialogueContainer/VRow/HRow/Right"]
 custom_minimum_size = Vector2(0, 72)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
@@ -316,7 +307,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_eu4s7")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_woaxd")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_2dnca")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_3l52i")
-text = "Next"
+text = "Proceed"
 
-[node name="Choices" type="HBoxContainer" parent="DialogueRow/Margin/VRow/HRow/RightContainer"]
+[node name="Choices" type="HBoxContainer" parent="DialogueContainer/VRow/HRow/Right"]
 layout_mode = 2
