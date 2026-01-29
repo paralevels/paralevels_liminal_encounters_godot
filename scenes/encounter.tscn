@@ -197,37 +197,21 @@ offset_bottom = 2000.0
 mouse_filter = 2
 stretch_mode = 2
 
-[node name="ScrollRow" type="VBoxContainer" parent="."]
-custom_minimum_size = Vector2(1080, 114)
-layout_mode = 1
-anchors_preset = 14
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = 686.0
-offset_bottom = 800.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 0
-
-[node name="Margin" type="MarginContainer" parent="ScrollRow"]
-layout_mode = 2
+[node name="ScrollContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_top = 1880.0
+offset_right = 1080.0
+offset_bottom = 2000.0
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 16
 
-[node name="HRow" type="HBoxContainer" parent="ScrollRow/Margin"]
+[node name="HRow" type="HBoxContainer" parent="ScrollContainer"]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="LeftContainer" type="HBoxContainer" parent="ScrollRow/Margin/HRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 0
-
-[node name="Left" type="Button" parent="ScrollRow/Margin/HRow/LeftContainer"]
-custom_minimum_size = Vector2(80, 82)
+[node name="Left" type="Button" parent="ScrollContainer/HRow"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 42
 theme_override_styles/normal = SubResource("StyleBoxEmpty_0kgoe")
@@ -237,13 +221,12 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_uu60v")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_ip0ee")
 text = "<<"
 
-[node name="RightContainer" type="HBoxContainer" parent="ScrollRow/Margin/HRow"]
+[node name="Center" type="HBoxContainer" parent="ScrollContainer/HRow"]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 0
-alignment = 2
 
-[node name="Right" type="Button" parent="ScrollRow/Margin/HRow/RightContainer"]
-custom_minimum_size = Vector2(80, 82)
+[node name="Right" type="Button" parent="ScrollContainer/HRow"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 42
 theme_override_styles/normal = SubResource("StyleBoxEmpty_se0eo")

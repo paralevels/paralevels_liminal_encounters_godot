@@ -12,7 +12,6 @@ const DIALOGUE_NAV := "DialogueRow/Margin/VRow/HRow"
 const CHOICE_WRAPPER := preload("res://scenes/encounter_dialogue_choice.tscn")
 
 # Image scroll control numbers
-const IMAGE_BG_SCROLL := "ScrollRow/Margin/HRow"
 const IMAGE_BG_SCROLL_LEFT_STATE = -1
 const IMAGE_BG_SCROLL_CENTER_STATE = 0
 const IMAGE_BG_SCROLL_RIGHT_STATE = 1
@@ -27,8 +26,8 @@ const IMAGE_BG_POS_Y = 0.0            # Image y value stays at 0.0
 @onready var image_fg_left: TextureRect = $ImageFgLeft
 @onready var image_fg_center: TextureRect = $ImageFgCenter
 @onready var image_fg_right: TextureRect = $ImageFgRight
-@onready var image_bg_scroll_left: Button = get_node(IMAGE_BG_SCROLL + "/LeftContainer/Left")
-@onready var image_bg_scroll_right: Button = get_node(IMAGE_BG_SCROLL + "/RightContainer/Right")
+@onready var image_bg_scroll_left: Button = $ScrollContainer/HRow/Left
+@onready var image_bg_scroll_right: Button = $ScrollContainer/HRow/Right
 @onready var dialogue: Label = $DialogueRow/Margin/VRow/Dialogue
 @onready var previous_button: Button = get_node(DIALOGUE_NAV + "/LeftContainer/Previous")
 @onready var proceed_button: Button = get_node(DIALOGUE_NAV + "/RightContainer/Proceed")
