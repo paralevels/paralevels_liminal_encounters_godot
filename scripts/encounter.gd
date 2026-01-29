@@ -130,29 +130,38 @@ func _show_scene():
 	# Get scene
 	var scene: Dictionary = scenes[current_scene]
 
-	# Set image
-	image_bg.texture = _load_texture(scene["image_bg"])
+	# A scene must have a background image
+	if not scene.get("image_bg", ""):
+		push_error("Required background image is missing.")
+		return
 
-	# Reset image scroll and position
+	# Reset background image
+	image_bg.texture = _load_texture(scene["image_bg"])
+	# Reset background image scroll and position
 	image_bg_scroll_state = IMAGE_BG_SCROLL_CENTER_STATE
 	image_bg.set_position(Vector2(IMAGE_BG_CENTER_POS_X, IMAGE_BG_POS_Y))
 	_update_scroll_button_states()
 
+	# Reset left, center, right foreground images
 	image_fg_left.visible = false
-	image_fg_center.visible = false
-	image_fg_right.visible = false
-	if scene.get("character", ""):
-		image_fg_left.texture = _load_texture(scene["character"])
-		image_fg_center.texture = _load_texture(scene["character"])
-		image_fg_right.texture = _load_texture(scene["character"])
+	if scene.get("image_fg_left", ""):
+		image_fg_left.texture = _load_texture(scene["image_fg_left"])
 		image_fg_left.visible = true
+
+	image_fg_center.visible = false
+	if scene.get("image_fg_center", ""):
+		image_fg_center.texture = _load_texture(scene["image_fg_center"])
 		image_fg_center.visible = true
+
+	image_fg_right.visible = false
+	if scene.get("image_fg_right", ""):
+		image_fg_right.texture = _load_texture(scene["image_fg_right"])
 		image_fg_right.visible = true
 
 	# Set dialogue text
 	dialogue.text = scene.get("dialogue", "")
 	if dialogue.text.length() > 280:
-		push_warning("Scene %d dialogue text pushes boundary." % current_scene)
+		push_error("Scene %d dialogue text length exceeds limit." % current_scene)
 
 	# Reset Previous button
 	previous_button.visible = current_scene > 0
