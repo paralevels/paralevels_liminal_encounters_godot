@@ -262,36 +262,31 @@ func _get_image_bg_scroll_position(scroll_direction: int):
 			return Vector2(IMAGE_BG_RIGHT_POS_X, IMAGE_BG_POS_Y)
 
 func _get_image_fg_left_visible():
-	if image_bg_scroll_state == IMAGE_BG_SCROLL_LEFT_STATE:
-		return true
-	return false
+	return image_bg_scroll_state == IMAGE_BG_SCROLL_LEFT_STATE
 
 func _get_image_fg_center_visible():
-	if image_bg_scroll_state == IMAGE_BG_SCROLL_CENTER_STATE:
-		return true
-	return false
+	return image_bg_scroll_state == IMAGE_BG_SCROLL_CENTER_STATE
 
 func _get_image_fg_right_visible():
-	if image_bg_scroll_state == IMAGE_BG_SCROLL_RIGHT_STATE:
-		return true
-	return false
+	return image_bg_scroll_state == IMAGE_BG_SCROLL_RIGHT_STATE
 
 func _update_scroll_button_states():
 	image_bg_scroll_left.disabled = (image_bg_scroll_state == IMAGE_BG_SCROLL_LEFT_STATE)
 	image_bg_scroll_right.disabled = (image_bg_scroll_state == IMAGE_BG_SCROLL_RIGHT_STATE)
 
-func _on_image_bg_scroll_left_pressed():
-	image_bg.set_position(_get_image_bg_scroll_position(IMAGE_BG_SCROLL_LEFT))
+func _update_image_fg_visible():
 	image_fg_left.visible = _get_image_fg_left_visible()
 	image_fg_center.visible = _get_image_fg_center_visible()
 	image_fg_right.visible = _get_image_fg_right_visible()
+
+func _on_image_bg_scroll_left_pressed():
+	image_bg.set_position(_get_image_bg_scroll_position(IMAGE_BG_SCROLL_LEFT))
+	_update_image_fg_visible()
 	_update_scroll_button_states()
 
 func _on_image_bg_scroll_right_pressed():
 	image_bg.set_position(_get_image_bg_scroll_position(IMAGE_BG_SCROLL_RIGHT))
-	image_fg_left.visible = _get_image_fg_left_visible()
-	image_fg_center.visible = _get_image_fg_center_visible()
-	image_fg_right.visible = _get_image_fg_right_visible()
+	_update_image_fg_visible()
 	_update_scroll_button_states()
 
 func _delete_choices():

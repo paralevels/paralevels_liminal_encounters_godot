@@ -4,8 +4,10 @@
     "scenes": [
         {
             "id": 0,
-            "background": "0_background.webp",
-            "character": "0_character.webp",
+            "image_bg": "0_bg.webp",
+            "image_fg_left": "0_fg_left.webp",
+            "image_fg_center": "0_fg_center.webp",
+            "image_fg_right": "0_fg_right.webp",
             "dialogue": "Starting a new job feels like exploring a new dream. I keep walking into soft corridors filled with hazy smoke.",
             "_outfit": "Dark blue skirt suit",
             "_setting": "In front of a restaurant during week day happy hour in the evening."
