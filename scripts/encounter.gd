@@ -12,23 +12,23 @@ const DIALOGUE_NAV := "DialogueRow/Margin/VRow/HRow"
 const CHOICE_WRAPPER := preload("res://scenes/encounter_dialogue_choice.tscn")
 
 # Image scroll control numbers
-const IMAGE_SCROLL := "ScrollRow/Margin/HRow"
-const IMAGE_SCROLL_LEFT_STATE = -1
-const IMAGE_SCROLL_CENTER_STATE = 0
-const IMAGE_SCROLL_RIGHT_STATE = 1
-const IMAGE_SCROLL_LEFT = -1       # Image is 3000x2000. Viewport is 1080x2000.
-const IMAGE_SCROLL_RIGHT = 1       # 3 even cuts of 0-1080, 960-1920, 1920-3000.
-const IMAGE_LEFT_POS_X = 0.0       # Image viewport is centered at x = -960.
-const IMAGE_CENTER_POS_X = -960.0  # Add / subtract 960 each way to scroll.
-const IMAGE_RIGHT_POS_X = -1920.0
-const IMAGE_POS_Y = 0.0          # Image y value stays at 0.0
+const IMAGE_BG_SCROLL := "ScrollRow/Margin/HRow"
+const IMAGE_BG_SCROLL_LEFT_STATE = -1
+const IMAGE_BG_SCROLL_CENTER_STATE = 0
+const IMAGE_BG_SCROLL_RIGHT_STATE = 1
+const IMAGE_BG_SCROLL_LEFT = -1       # Image is 3000x2000. Viewport is 1080x2000.
+const IMAGE_BG_SCROLL_RIGHT = 1       # 3 even cuts of 0-1080, 960-1920, 1920-3000.
+const IMAGE_BG_LEFT_POS_X = 0.0       # Image viewport is centered at x = -960.
+const IMAGE_BG_CENTER_POS_X = -960.0  # Add / subtract 960 each way to scroll.
+const IMAGE_BG_RIGHT_POS_X = -1920.0
+const IMAGE_BG_POS_Y = 0.0            # Image y value stays at 0.0
 
-@onready var image: TextureRect = $ImageBg
+@onready var image_bg: TextureRect = $ImageBg
 @onready var image_fg_left: TextureRect = $ImageFgLeft
 @onready var image_fg_center: TextureRect = $ImageFgCenter
 @onready var image_fg_right: TextureRect = $ImageFgRight
-@onready var image_scroll_left: Button = get_node(IMAGE_SCROLL + "/LeftContainer/Left")
-@onready var image_scroll_right: Button = get_node(IMAGE_SCROLL + "/RightContainer/Right")
+@onready var image_bg_scroll_left: Button = get_node(IMAGE_BG_SCROLL + "/LeftContainer/Left")
+@onready var image_bg_scroll_right: Button = get_node(IMAGE_BG_SCROLL + "/RightContainer/Right")
 @onready var dialogue: Label = $DialogueRow/Margin/VRow/Dialogue
 @onready var previous_button: Button = get_node(DIALOGUE_NAV + "/LeftContainer/Previous")
 @onready var proceed_button: Button = get_node(DIALOGUE_NAV + "/RightContainer/Proceed")
@@ -51,7 +51,7 @@ var next_scene: int = 1      # Next scene array index
 var last_scene: int = -1     # Last scene array index
 var scene_offset: int = 0    # Scene array index offset
 
-var image_scroll_state: int = IMAGE_SCROLL_CENTER_STATE
+var image_bg_scroll_state: int = IMAGE_BG_SCROLL_CENTER_STATE
 
 func _ready():
 	_ensure_user_content()
@@ -131,11 +131,11 @@ func _show_scene():
 	var scene: Dictionary = scenes[current_scene]
 
 	# Set image
-	image.texture = _load_texture(scene["background"])
+	image_bg.texture = _load_texture(scene["image_bg"])
 
 	# Reset image scroll and position
-	image_scroll_state = IMAGE_SCROLL_CENTER_STATE
-	image.set_position(Vector2(IMAGE_CENTER_POS_X, IMAGE_POS_Y))
+	image_bg_scroll_state = IMAGE_BG_SCROLL_CENTER_STATE
+	image_bg.set_position(Vector2(IMAGE_BG_CENTER_POS_X, IMAGE_BG_POS_Y))
 	_update_scroll_button_states()
 
 	image_fg_left.visible = false
@@ -224,8 +224,8 @@ func _load_texture(filename: String) -> Texture2D:
 func _setup_button_signals():
 	previous_button.pressed.connect(_on_previous_pressed)
 	proceed_button.pressed.connect(_on_proceed_pressed)
-	image_scroll_left.pressed.connect(_on_image_scroll_left_pressed)
-	image_scroll_right.pressed.connect(_on_image_scroll_right_pressed)
+	image_bg_scroll_left.pressed.connect(_on_image_bg_scroll_left_pressed)
+	image_bg_scroll_right.pressed.connect(_on_image_bg_scroll_right_pressed)
 	menu_button.pressed.connect(_on_menu_pressed)
 
 func _on_previous_pressed():
@@ -246,49 +246,49 @@ func _on_proceed_pressed():
 	# Show to next scene
 	_show_scene()
 
-func _get_image_scroll_position(scroll_direction: int):
+func _get_image_bg_scroll_position(scroll_direction: int):
 	# Get new scroll state while staying inbounds
-	image_scroll_state = clamp(
-		image_scroll_state + scroll_direction, # New scroll state
-		IMAGE_SCROLL_LEFT_STATE,               # Left state minimum
-		IMAGE_SCROLL_RIGHT_STATE)              # Right state maximum
+	image_bg_scroll_state = clamp(
+		image_bg_scroll_state + scroll_direction, # New scroll state
+		IMAGE_BG_SCROLL_LEFT_STATE,               # Left state minimum
+		IMAGE_BG_SCROLL_RIGHT_STATE)              # Right state maximum
 	# Match new scroll state to image positions
-	match image_scroll_state:
-		IMAGE_SCROLL_LEFT_STATE:
-			return Vector2(IMAGE_LEFT_POS_X, IMAGE_POS_Y)
-		IMAGE_SCROLL_CENTER_STATE:
-			return Vector2(IMAGE_CENTER_POS_X, IMAGE_POS_Y)
-		IMAGE_SCROLL_RIGHT_STATE:
-			return Vector2(IMAGE_RIGHT_POS_X, IMAGE_POS_Y)
+	match image_bg_scroll_state:
+		IMAGE_BG_SCROLL_LEFT_STATE:
+			return Vector2(IMAGE_BG_LEFT_POS_X, IMAGE_BG_POS_Y)
+		IMAGE_BG_SCROLL_CENTER_STATE:
+			return Vector2(IMAGE_BG_CENTER_POS_X, IMAGE_BG_POS_Y)
+		IMAGE_BG_SCROLL_RIGHT_STATE:
+			return Vector2(IMAGE_BG_RIGHT_POS_X, IMAGE_BG_POS_Y)
 
 func _get_image_fg_left_visible():
-	if image_scroll_state == IMAGE_SCROLL_LEFT_STATE:
+	if image_bg_scroll_state == IMAGE_BG_SCROLL_LEFT_STATE:
 		return true
 	return false
 
 func _get_image_fg_center_visible():
-	if image_scroll_state == IMAGE_SCROLL_CENTER_STATE:
+	if image_bg_scroll_state == IMAGE_BG_SCROLL_CENTER_STATE:
 		return true
 	return false
 
 func _get_image_fg_right_visible():
-	if image_scroll_state == IMAGE_SCROLL_RIGHT_STATE:
+	if image_bg_scroll_state == IMAGE_BG_SCROLL_RIGHT_STATE:
 		return true
 	return false
 
 func _update_scroll_button_states():
-	image_scroll_left.disabled = (image_scroll_state == IMAGE_SCROLL_LEFT_STATE)
-	image_scroll_right.disabled = (image_scroll_state == IMAGE_SCROLL_RIGHT_STATE)
+	image_bg_scroll_left.disabled = (image_bg_scroll_state == IMAGE_BG_SCROLL_LEFT_STATE)
+	image_bg_scroll_right.disabled = (image_bg_scroll_state == IMAGE_BG_SCROLL_RIGHT_STATE)
 
-func _on_image_scroll_left_pressed():
-	image.set_position(_get_image_scroll_position(IMAGE_SCROLL_LEFT))
+func _on_image_bg_scroll_left_pressed():
+	image_bg.set_position(_get_image_bg_scroll_position(IMAGE_BG_SCROLL_LEFT))
 	image_fg_left.visible = _get_image_fg_left_visible()
 	image_fg_center.visible = _get_image_fg_center_visible()
 	image_fg_right.visible = _get_image_fg_right_visible()
 	_update_scroll_button_states()
 
-func _on_image_scroll_right_pressed():
-	image.set_position(_get_image_scroll_position(IMAGE_SCROLL_RIGHT))
+func _on_image_bg_scroll_right_pressed():
+	image_bg.set_position(_get_image_bg_scroll_position(IMAGE_BG_SCROLL_RIGHT))
 	image_fg_left.visible = _get_image_fg_left_visible()
 	image_fg_center.visible = _get_image_fg_center_visible()
 	image_fg_right.visible = _get_image_fg_right_visible()
