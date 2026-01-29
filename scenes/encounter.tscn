@@ -161,6 +161,42 @@ offset_bottom = 2000.0
 mouse_filter = 2
 stretch_mode = 2
 
+[node name="ImageFgTopLeft" type="TextureRect" parent="."]
+visible = false
+z_index = 1
+custom_minimum_size = Vector2(270, 270)
+layout_mode = 0
+offset_left = 280.0
+offset_top = 200.0
+offset_right = 550.0
+offset_bottom = 470.0
+mouse_filter = 2
+stretch_mode = 2
+
+[node name="ImageFgTopCenter" type="TextureRect" parent="."]
+visible = false
+z_index = 1
+custom_minimum_size = Vector2(270, 270)
+layout_mode = 0
+offset_left = 320.0
+offset_top = 200.0
+offset_right = 590.0
+offset_bottom = 470.0
+mouse_filter = 2
+stretch_mode = 2
+
+[node name="ImageFgTopRight" type="TextureRect" parent="."]
+visible = false
+z_index = 1
+custom_minimum_size = Vector2(270, 270)
+layout_mode = 0
+offset_left = 530.0
+offset_top = 200.0
+offset_right = 800.0
+offset_bottom = 470.0
+mouse_filter = 2
+stretch_mode = 2
+
 [node name="ImageFgLeft" type="TextureRect" parent="."]
 visible = false
 z_index = 1
@@ -175,7 +211,7 @@ stretch_mode = 2
 
 [node name="ImageFgCenter" type="TextureRect" parent="."]
 visible = false
-z_index = 3
+z_index = 1
 custom_minimum_size = Vector2(800, 1400)
 layout_mode = 0
 offset_left = 140.0
@@ -187,7 +223,7 @@ stretch_mode = 2
 
 [node name="ImageFgRight" type="TextureRect" parent="."]
 visible = false
-z_index = 2
+z_index = 1
 custom_minimum_size = Vector2(800, 1400)
 layout_mode = 0
 offset_left = 180.0

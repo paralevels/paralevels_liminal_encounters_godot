@@ -22,6 +22,9 @@ const IMAGE_BG_RIGHT_POS_X = -1920.0
 const IMAGE_BG_POS_Y = 0.0            # Image y value stays at 0.0
 
 @onready var image_bg: TextureRect = $ImageBg
+@onready var image_fg_top_left: TextureRect = $ImageFgTopLeft
+@onready var image_fg_top_center: TextureRect = $ImageFgTopCenter
+@onready var image_fg_top_right: TextureRect = $ImageFgTopRight
 @onready var image_fg_left: TextureRect = $ImageFgLeft
 @onready var image_fg_center: TextureRect = $ImageFgCenter
 @onready var image_fg_right: TextureRect = $ImageFgRight
@@ -141,10 +144,22 @@ func _show_scene():
 	_update_scroll_button_states()
 
 	# Reset left, center, right foreground images
+	image_fg_top_left.visible = false
+	if scene.get("image_fg_top_left", ""):
+		image_fg_top_left.texture = _load_texture(scene["image_fg_top_left"])
+
+	image_fg_top_center.visible = false
+	if scene.get("image_fg_top_center", ""):
+		image_fg_top_center.texture = _load_texture(scene["image_fg_top_center"])
+		image_fg_top_center.visible = true
+
+	image_fg_top_right.visible = false
+	if scene.get("image_fg_top_right", ""):
+		image_fg_top_right.texture = _load_texture(scene["image_fg_top_right"])
+
 	image_fg_left.visible = false
 	if scene.get("image_fg_left", ""):
 		image_fg_left.texture = _load_texture(scene["image_fg_left"])
-		image_fg_left.visible = true
 
 	image_fg_center.visible = false
 	if scene.get("image_fg_center", ""):
@@ -154,7 +169,6 @@ func _show_scene():
 	image_fg_right.visible = false
 	if scene.get("image_fg_right", ""):
 		image_fg_right.texture = _load_texture(scene["image_fg_right"])
-		image_fg_right.visible = true
 
 	# Set dialogue text
 	dialogue.text = scene.get("dialogue", "")
@@ -282,6 +296,9 @@ func _update_scroll_button_states():
 	image_bg_scroll_right.disabled = (image_bg_scroll_state == IMAGE_BG_SCROLL_RIGHT_STATE)
 
 func _update_image_fg_visible():
+	image_fg_top_left.visible = _get_image_fg_left_visible()
+	image_fg_top_center.visible = _get_image_fg_center_visible()
+	image_fg_top_right.visible = _get_image_fg_right_visible()
 	image_fg_left.visible = _get_image_fg_left_visible()
 	image_fg_center.visible = _get_image_fg_center_visible()
 	image_fg_right.visible = _get_image_fg_right_visible()

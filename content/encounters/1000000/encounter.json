@@ -5,6 +5,9 @@
         {
             "id": 0,
             "image_bg": "0_bg.webp",
+            "image_fg_top_left": "0_fg_top_left.webp",
+            "image_fg_top_center": "0_fg_top_center.webp",
+            "image_fg_top_right": "0_fg_top_right.webp",
             "image_fg_left": "0_fg_left.webp",
             "image_fg_center": "0_fg_center.webp",
             "image_fg_right": "0_fg_right.webp",
