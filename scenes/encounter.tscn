@@ -153,29 +153,49 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lp88p")
 
-[node name="ImageRow" type="VBoxContainer" parent="."]
-clip_contents = true
+[node name="ImageBg" type="TextureRect" parent="."]
 custom_minimum_size = Vector2(3000, 2000)
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_left = -960.0
-offset_right = 960.0
+layout_mode = 0
+offset_right = 3000.0
 offset_bottom = 2000.0
-grow_horizontal = 2
-theme_override_constants/separation = 0
-alignment = 1
-
-[node name="Image" type="TextureRect" parent="ImageRow"]
-custom_minimum_size = Vector2(3000, 2000)
-layout_mode = 2
+mouse_filter = 2
 stretch_mode = 2
 
-[node name="Character" type="TextureRect" parent="ImageRow"]
-layout_mode = 2
+[node name="ImageFgLeft" type="TextureRect" parent="."]
+visible = false
+z_index = 1
+custom_minimum_size = Vector2(800, 1400)
+layout_mode = 0
+offset_left = -960.0
+offset_top = 600.0
+offset_right = -160.0
+offset_bottom = 2000.0
+mouse_filter = 2
+stretch_mode = 2
 
-[node name="SymbolLayer" type="Control" parent="ImageRow"]
-layout_mode = 2
+[node name="ImageFgCenter" type="TextureRect" parent="."]
+visible = false
+z_index = 1
+custom_minimum_size = Vector2(800, 1400)
+layout_mode = 0
+offset_left = 120.0
+offset_top = 600.0
+offset_right = 920.0
+offset_bottom = 2000.0
+mouse_filter = 2
+stretch_mode = 2
+
+[node name="ImageFgRight" type="TextureRect" parent="."]
+visible = false
+z_index = 1
+custom_minimum_size = Vector2(800, 1400)
+layout_mode = 0
+offset_left = 1240.0
+offset_top = 600.0
+offset_right = 2040.0
+offset_bottom = 2000.0
+mouse_filter = 2
+stretch_mode = 2
 
 [node name="ScrollRow" type="VBoxContainer" parent="."]
 custom_minimum_size = Vector2(1080, 114)

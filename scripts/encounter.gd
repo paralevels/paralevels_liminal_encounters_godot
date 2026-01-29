@@ -16,14 +16,17 @@ const IMAGE_SCROLL := "ScrollRow/Margin/HRow"
 const IMAGE_SCROLL_LEFT_STATE = -1
 const IMAGE_SCROLL_CENTER_STATE = 0
 const IMAGE_SCROLL_RIGHT_STATE = 1
-const IMAGE_SCROLL_LEFT = -1     # Image is 3000x2000, viewport is 1080x2000.
-const IMAGE_SCROLL_RIGHT = 1     # 3 even cuts of 0-1080, 960-1920, 1920-3000.
-const IMAGE_LEFT_POS_X = 960.0   # Image viewport is centered at x = -960.
-const IMAGE_CENTER_POS_X = 0.0   # Add / subtract 960 each way to scroll.
-const IMAGE_RIGHT_POS_X = -960.0
+const IMAGE_SCROLL_LEFT = -1       # Image is 3000x2000. Viewport is 1080x2000.
+const IMAGE_SCROLL_RIGHT = 1       # 3 even cuts of 0-1080, 960-1920, 1920-3000.
+const IMAGE_LEFT_POS_X = 0.0       # Image viewport is centered at x = -960.
+const IMAGE_CENTER_POS_X = -960.0  # Add / subtract 960 each way to scroll.
+const IMAGE_RIGHT_POS_X = -1920.0
 const IMAGE_POS_Y = 0.0          # Image y value stays at 0.0
 
-@onready var image: TextureRect = $ImageRow/Image
+@onready var image: TextureRect = $ImageBg
+@onready var image_fg_left: TextureRect = $ImageFgLeft
+@onready var image_fg_center: TextureRect = $ImageFgCenter
+@onready var image_fg_right: TextureRect = $ImageFgRight
 @onready var image_scroll_left: Button = get_node(IMAGE_SCROLL + "/LeftContainer/Left")
 @onready var image_scroll_right: Button = get_node(IMAGE_SCROLL + "/RightContainer/Right")
 @onready var dialogue: Label = $DialogueRow/Margin/VRow/Dialogue
@@ -134,6 +137,17 @@ func _show_scene():
 	image_scroll_state = IMAGE_SCROLL_CENTER_STATE
 	image.set_position(Vector2(IMAGE_CENTER_POS_X, IMAGE_POS_Y))
 	_update_scroll_button_states()
+
+	image_fg_left.visible = false
+	image_fg_center.visible = false
+	image_fg_right.visible = false
+	if scene.get("character", ""):
+		image_fg_left.texture = _load_texture(scene["character"])
+		image_fg_center.texture = _load_texture(scene["character"])
+		image_fg_right.texture = _load_texture(scene["character"])
+		image_fg_left.visible = true
+		image_fg_center.visible = true
+		image_fg_right.visible = true
 
 	# Set dialogue text
 	dialogue.text = scene.get("dialogue", "")
@@ -247,16 +261,37 @@ func _get_image_scroll_position(scroll_direction: int):
 		IMAGE_SCROLL_RIGHT_STATE:
 			return Vector2(IMAGE_RIGHT_POS_X, IMAGE_POS_Y)
 
+func _get_image_fg_left_visible():
+	if image_scroll_state == IMAGE_SCROLL_LEFT_STATE:
+		return true
+	return false
+
+func _get_image_fg_center_visible():
+	if image_scroll_state == IMAGE_SCROLL_CENTER_STATE:
+		return true
+	return false
+
+func _get_image_fg_right_visible():
+	if image_scroll_state == IMAGE_SCROLL_RIGHT_STATE:
+		return true
+	return false
+
 func _update_scroll_button_states():
 	image_scroll_left.disabled = (image_scroll_state == IMAGE_SCROLL_LEFT_STATE)
 	image_scroll_right.disabled = (image_scroll_state == IMAGE_SCROLL_RIGHT_STATE)
 
 func _on_image_scroll_left_pressed():
 	image.set_position(_get_image_scroll_position(IMAGE_SCROLL_LEFT))
+	image_fg_left.visible = _get_image_fg_left_visible()
+	image_fg_center.visible = _get_image_fg_center_visible()
+	image_fg_right.visible = _get_image_fg_right_visible()
 	_update_scroll_button_states()
 
 func _on_image_scroll_right_pressed():
 	image.set_position(_get_image_scroll_position(IMAGE_SCROLL_RIGHT))
+	image_fg_left.visible = _get_image_fg_left_visible()
+	image_fg_center.visible = _get_image_fg_center_visible()
+	image_fg_right.visible = _get_image_fg_right_visible()
 	_update_scroll_button_states()
 
 func _delete_choices():
