@@ -48,43 +48,19 @@ def validate_scene(scene, scene_index, total_scenes):
     if scene['image_bg'] != expected_bg:
         return False, f"Scene {scene_index}: 'image_bg' must be '{expected_bg}', got '{scene['image_bg']}'"
 
-    # Rule 2-1: image_fg_top_left may be absent, but if present must match pattern and not be empty
-    if 'image_fg_top_left' in scene:
-        if not isinstance(scene['image_fg_top_left'], str):
-            return False, f"Scene {scene_index}: 'image_fg_top_left' must be a string"
+    # Rule 2-1: image_fg_left_top may be absent, but if present must match pattern and not be empty
+    if 'image_fg_left_top' in scene:
+        if not isinstance(scene['image_fg_left_top'], str):
+            return False, f"Scene {scene_index}: 'image_fg_left_top' must be a string"
 
-        if scene['image_fg_top_left'] == '':
-            return False, f"Scene {scene_index}: 'image_fg_top_left' cannot be an empty string"
+        if scene['image_fg_left_top'] == '':
+            return False, f"Scene {scene_index}: 'image_fg_left_top' cannot be an empty string"
 
-        expected_char = f"{scene_id}_image_fg_top_left.webp"
-        if scene['image_fg_top_left'] != expected_char:
-            return False, f"Scene {scene_index}: 'image_fg_top_left' must be '{expected_char}', got '{scene['image_fg_top_left']}'"
+        expected_char = f"{scene_id}_image_fg_left_top.webp"
+        if scene['image_fg_left_top'] != expected_char:
+            return False, f"Scene {scene_index}: 'image_fg_left_top' must be '{expected_char}', got '{scene['image_fg_left_top']}'"
 
-    # Rule 2-2: image_fg_top_center may be absent, but if present must match pattern and not be empty
-    if 'image_fg_top_center' in scene:
-        if not isinstance(scene['image_fg_top_center'], str):
-            return False, f"Scene {scene_index}: 'image_fg_top_center' must be a string"
-
-        if scene['image_fg_top_center'] == '':
-            return False, f"Scene {scene_index}: 'image_fg_top_center' cannot be an empty string"
-
-        expected_char = f"{scene_id}_image_fg_top_center.webp"
-        if scene['image_fg_top_center'] != expected_char:
-            return False, f"Scene {scene_index}: 'image_fg_top_center' must be '{expected_char}', got '{scene['image_fg_top_center']}'"
-
-    # Rule 2-3: image_fg_top_right may be absent, but if present must match pattern and not be empty
-    if 'image_fg_top_right' in scene:
-        if not isinstance(scene['image_fg_top_right'], str):
-            return False, f"Scene {scene_index}: 'image_fg_top_right' must be a string"
-
-        if scene['image_fg_top_right'] == '':
-            return False, f"Scene {scene_index}: 'image_fg_top_right' cannot be an empty string"
-
-        expected_char = f"{scene_id}_image_fg_top_right.webp"
-        if scene['image_fg_top_right'] != expected_char:
-            return False, f"Scene {scene_index}: 'image_fg_top_right' must be '{expected_char}', got '{scene['image_fg_top_right']}'"
-
-    # Rule 2-4: image_fg_top_ may be absent, but if present must match pattern and not be empty
+    # Rule 2-2: image_fg_left may be absent, but if present must match pattern and not be empty
     if 'image_fg_left' in scene:
         if not isinstance(scene['image_fg_left'], str):
             return False, f"Scene {scene_index}: 'image_fg_left' must be a string"
@@ -96,7 +72,19 @@ def validate_scene(scene, scene_index, total_scenes):
         if scene['image_fg_left'] != expected_char:
             return False, f"Scene {scene_index}: 'image_fg_left' must be '{expected_char}', got '{scene['image_fg_left']}'"
 
-    # Rule 2-5: image_fg_top_ may be absent, but if present must match pattern and not be empty
+    # Rule 2-3: image_fg_center_top may be absent, but if present must match pattern and not be empty
+    if 'image_fg_center_top' in scene:
+        if not isinstance(scene['image_fg_center_top'], str):
+            return False, f"Scene {scene_index}: 'image_fg_center_top' must be a string"
+
+        if scene['image_fg_center_top'] == '':
+            return False, f"Scene {scene_index}: 'image_fg_center_top' cannot be an empty string"
+
+        expected_char = f"{scene_id}_image_fg_center_top.webp"
+        if scene['image_fg_center_top'] != expected_char:
+            return False, f"Scene {scene_index}: 'image_fg_center_top' must be '{expected_char}', got '{scene['image_fg_center_top']}'"
+
+    # Rule 2-4: image_fg_center may be absent, but if present must match pattern and not be empty
     if 'image_fg_center' in scene:
         if not isinstance(scene['image_fg_center'], str):
             return False, f"Scene {scene_index}: 'image_fg_center' must be a string"
@@ -107,6 +95,18 @@ def validate_scene(scene, scene_index, total_scenes):
         expected_char = f"{scene_id}_image_fg_center.webp"
         if scene['image_fg_center'] != expected_char:
             return False, f"Scene {scene_index}: 'image_fg_center' must be '{expected_char}', got '{scene['image_fg_center']}'"
+
+    # Rule 2-5: image_fg_right_top may be absent, but if present must match pattern and not be empty
+    if 'image_fg_right_top' in scene:
+        if not isinstance(scene['image_fg_right_top'], str):
+            return False, f"Scene {scene_index}: 'image_fg_right_top' must be a string"
+
+        if scene['image_fg_right_top'] == '':
+            return False, f"Scene {scene_index}: 'image_fg_right_top' cannot be an empty string"
+
+        expected_char = f"{scene_id}_image_fg_right_top.webp"
+        if scene['image_fg_right_top'] != expected_char:
+            return False, f"Scene {scene_index}: 'image_fg_right_top' must be '{expected_char}', got '{scene['image_fg_right_top']}'"
 
     # Rule 2-6: image_fg_right may be absent, but if present must match pattern and not be empty
     if 'image_fg_right' in scene:
