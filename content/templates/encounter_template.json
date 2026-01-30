@@ -4,8 +4,8 @@
     "scenes": [
         {
             "id": 0,
-            "background": "0_background.webp",
-            "character": "0_character.webp",
+            "image_bg": "0_image_bg.webp",
+            "image_fg_center": "0_image_fg_center.webp",
             "dialogue": "",
             "choices": [
                 {
@@ -29,8 +29,8 @@
         },
         {
             "id": 1,
-            "background": "1_background.webp",
-            "character": "1_character.webp",
+            "image_bg": "1_image_bg.webp",
+            "image_fg_center": "1_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
             "_outfit": "",
@@ -39,8 +39,8 @@
         },
         {
             "id": 2,
-            "background": "2_background.webp",
-            "character": "2_character.webp",
+            "image_bg": "2_image_bg.webp",
+            "image_fg_center": "2_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
             "_outfit": "",
@@ -48,8 +48,8 @@
         },
         {
             "id": 3,
-            "background": "3_background.webp",
-            "character": "3_character.webp",
+            "image_bg": "3_image_bg.webp",
+            "image_fg_center": "3_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
             "_outfit": "",
@@ -57,8 +57,8 @@
         },
         {
             "id": 4,
-            "background": "4_background.webp",
-            "character": "4_character.webp",
+            "image_bg": "4_image_bg.webp",
+            "image_fg_center": "4_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
             "_outfit": "",
@@ -67,8 +67,8 @@
         },
         {
             "id": 5,
-            "background": "5_background.webp",
-            "character": "5_character.webp",
+            "image_bg": "5_image_bg.webp",
+            "image_fg_center": "5_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
             "_outfit": "",
@@ -76,8 +76,8 @@
         },
         {
             "id": 6,
-            "background": "6_background.webp",
-            "character": "6_character.webp",
+            "image_bg": "6_image_bg.webp",
+            "image_fg_center": "6_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
             "_outfit": "",
@@ -85,8 +85,8 @@
         },
         {
             "id": 7,
-            "background": "7_background.webp",
-            "character": "7_character.webp",
+            "image_bg": "7_image_bg.webp",
+            "image_fg_center": "7_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
             "_outfit": "",
@@ -94,8 +94,8 @@
         },
         {
             "id": 8,
-            "background": "8_background.webp",
-            "character": "8_character.webp",
+            "image_bg": "8_image_bg.webp",
+            "image_fg_center": "8_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
             "_outfit": "",
@@ -103,8 +103,8 @@
         },
         {
             "id": 9,
-            "background": "9_background.webp",
-            "character": "9_character.webp",
+            "image_bg": "9_image_bg.webp",
+            "image_fg_center": "9_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
             "_outfit": "",
@@ -112,8 +112,8 @@
         },
         {
             "id": 10,
-            "background": "10_background.webp",
-            "character": "10_character.webp",
+            "image_bg": "10_image_bg.webp",
+            "image_fg_center": "10_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
             "_outfit": "",
@@ -121,8 +121,8 @@
         },
         {
             "id": 11,
-            "background": "11_background.webp",
-            "character": "11_character.webp",
+            "image_bg": "11_image_bg.webp",
+            "image_fg_center": "11_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
             "_outfit": "",
