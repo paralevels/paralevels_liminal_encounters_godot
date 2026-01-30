@@ -33,32 +33,92 @@ def validate_scene(scene, scene_index, total_scenes):
     if scene['id'] != scene_index:
         return False, f"Scene {scene_index}: 'id' must be the same as scene index"
 
-    # Rule 1: background is always present and must match pattern
-    if 'background' not in scene:
-        return False, f"Scene {scene_index}: Missing required field 'background'"
+    # Rule 1: image_bg is always present and must match pattern
+    if 'image_bg' not in scene:
+        return False, f"Scene {scene_index}: Missing required field 'image_bg'"
 
-    if not isinstance(scene['background'], str):
-        return False, f"Scene {scene_index}: 'background' must be a string"
+    if not isinstance(scene['image_bg'], str):
+        return False, f"Scene {scene_index}: 'image_bg' must be a string"
 
-    if scene['background'] == '':
-        return False, f"Scene {scene_index}: 'background' cannot be an empty string"
+    if scene['image_bg'] == '':
+        return False, f"Scene {scene_index}: 'image_bg' cannot be an empty string"
 
     scene_id = scene['id']
-    expected_bg = f"{scene_id}_background.webp"
-    if scene['background'] != expected_bg:
-        return False, f"Scene {scene_index}: 'background' must be '{expected_bg}', got '{scene['background']}'"
+    expected_bg = f"{scene_id}_image_bg.webp"
+    if scene['image_bg'] != expected_bg:
+        return False, f"Scene {scene_index}: 'image_bg' must be '{expected_bg}', got '{scene['image_bg']}'"
 
-    # Rule 2: character may be absent, but if present must match pattern and not be empty
-    if 'character' in scene:
-        if not isinstance(scene['character'], str):
-            return False, f"Scene {scene_index}: 'character' must be a string"
+    # Rule 2-1: image_fg_top_left may be absent, but if present must match pattern and not be empty
+    if 'image_fg_top_left' in scene:
+        if not isinstance(scene['image_fg_top_left'], str):
+            return False, f"Scene {scene_index}: 'image_fg_top_left' must be a string"
 
-        if scene['character'] == '':
-            return False, f"Scene {scene_index}: 'character' cannot be an empty string"
+        if scene['image_fg_top_left'] == '':
+            return False, f"Scene {scene_index}: 'image_fg_top_left' cannot be an empty string"
 
-        expected_char = f"{scene_id}_character.webp"
-        if scene['character'] != expected_char:
-            return False, f"Scene {scene_index}: 'character' must be '{expected_char}', got '{scene['character']}'"
+        expected_char = f"{scene_id}_image_fg_top_left.webp"
+        if scene['image_fg_top_left'] != expected_char:
+            return False, f"Scene {scene_index}: 'image_fg_top_left' must be '{expected_char}', got '{scene['image_fg_top_left']}'"
+
+    # Rule 2-2: image_fg_top_center may be absent, but if present must match pattern and not be empty
+    if 'image_fg_top_center' in scene:
+        if not isinstance(scene['image_fg_top_center'], str):
+            return False, f"Scene {scene_index}: 'image_fg_top_center' must be a string"
+
+        if scene['image_fg_top_center'] == '':
+            return False, f"Scene {scene_index}: 'image_fg_top_center' cannot be an empty string"
+
+        expected_char = f"{scene_id}_image_fg_top_center.webp"
+        if scene['image_fg_top_center'] != expected_char:
+            return False, f"Scene {scene_index}: 'image_fg_top_center' must be '{expected_char}', got '{scene['image_fg_top_center']}'"
+
+    # Rule 2-3: image_fg_top_right may be absent, but if present must match pattern and not be empty
+    if 'image_fg_top_right' in scene:
+        if not isinstance(scene['image_fg_top_right'], str):
+            return False, f"Scene {scene_index}: 'image_fg_top_right' must be a string"
+
+        if scene['image_fg_top_right'] == '':
+            return False, f"Scene {scene_index}: 'image_fg_top_right' cannot be an empty string"
+
+        expected_char = f"{scene_id}_image_fg_top_right.webp"
+        if scene['image_fg_top_right'] != expected_char:
+            return False, f"Scene {scene_index}: 'image_fg_top_right' must be '{expected_char}', got '{scene['image_fg_top_right']}'"
+
+    # Rule 2-4: image_fg_top_ may be absent, but if present must match pattern and not be empty
+    if 'image_fg_left' in scene:
+        if not isinstance(scene['image_fg_left'], str):
+            return False, f"Scene {scene_index}: 'image_fg_left' must be a string"
+
+        if scene['image_fg_left'] == '':
+            return False, f"Scene {scene_index}: 'image_fg_left' cannot be an empty string"
+
+        expected_char = f"{scene_id}_image_fg_left.webp"
+        if scene['image_fg_left'] != expected_char:
+            return False, f"Scene {scene_index}: 'image_fg_left' must be '{expected_char}', got '{scene['image_fg_left']}'"
+
+    # Rule 2-5: image_fg_top_ may be absent, but if present must match pattern and not be empty
+    if 'image_fg_center' in scene:
+        if not isinstance(scene['image_fg_center'], str):
+            return False, f"Scene {scene_index}: 'image_fg_center' must be a string"
+
+        if scene['image_fg_center'] == '':
+            return False, f"Scene {scene_index}: 'image_fg_center' cannot be an empty string"
+
+        expected_char = f"{scene_id}_image_fg_center.webp"
+        if scene['image_fg_center'] != expected_char:
+            return False, f"Scene {scene_index}: 'image_fg_center' must be '{expected_char}', got '{scene['image_fg_center']}'"
+
+    # Rule 2-6: image_fg_right may be absent, but if present must match pattern and not be empty
+    if 'image_fg_right' in scene:
+        if not isinstance(scene['image_fg_right'], str):
+            return False, f"Scene {scene_index}: 'image_fg_right' must be a string"
+
+        if scene['image_fg_right'] == '':
+            return False, f"Scene {scene_index}: 'image_fg_right' cannot be an empty string"
+
+        expected_char = f"{scene_id}_image_fg_right.webp"
+        if scene['image_fg_right'] != expected_char:
+            return False, f"Scene {scene_index}: 'image_fg_right' must be '{expected_char}', got '{scene['image_fg_right']}'"
 
     # Rule 3: dialogue may be absent, max length 280, cannot be empty if present
     if 'dialogue' in scene:

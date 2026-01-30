@@ -4,21 +4,16 @@
     "scenes": [
         {
             "id": 0,
-            "image_bg": "0_bg.webp",
-            "image_fg_top_left": "0_fg_top_left.webp",
-            "image_fg_top_center": "0_fg_top_center.webp",
-            "image_fg_top_right": "0_fg_top_right.webp",
-            "image_fg_left": "0_fg_left.webp",
-            "image_fg_center": "0_fg_center.webp",
-            "image_fg_right": "0_fg_right.webp",
+            "image_bg": "0_image_bg.webp",
+            "image_fg_center": "0_image_fg_center.webp",
             "dialogue": "Starting a new job feels like exploring a new dream. I keep walking into soft corridors filled with hazy smoke.",
             "_outfit": "Dark blue skirt suit",
             "_setting": "In front of a restaurant during week day happy hour in the evening."
         },
         {
             "id": 1,
-            "background": "1_background.webp",
-            "character": "1_character.webp",
+            "image_bg": "1_image_bg.webp",
+            "image_fg_center": "1_image_fg_center.webp",
             "dialogue": "When the place empties, it feels like a different place. I can feel the difference between being watched by people … and by the room. Have you ever been alone in a room and felt watched?\n  1. Yes\n  2. No",
             "choices": [
                 {
@@ -40,24 +35,24 @@
         },
         {
             "id": 2,
-            "background": "2_background.webp",
-            "character": "2_character.webp",
+            "image_bg": "2_image_bg.webp",
+            "image_fg_center": "2_image_fg_center.webp",
             "dialogue": "Sometimes, when I’m alone in the bathroom at work, I feel in between worlds. For a brief moment no one’s watching … except me.",
             "_outfit": "Black pant suit",
             "_setting": "An large empty bathroom at the office. One light on the celing is off."
         },
         {
             "id": 3,
-            "background": "3_background.webp",
-            "character": "3_character.webp",
+            "image_bg": "3_image_bg.webp",
+            "image_fg_center": "3_image_fg_center.webp",
             "dialogue": "When the office has fewer people, the room becomes quieter. Words echo farther than you expect.",
             "_outfit": "Dark gray pant suit",
             "_setting": "Rows of desks in the office. Some people are at their desks. Raindrops are on the window glass."
         },
         {
             "id": 4,
-            "background": "4_background.webp",
-            "character": "4_character.webp",
+            "image_bg": "4_image_bg.webp",
+            "image_fg_center": "4_image_fg_center.webp",
             "dialogue": "This city has been growing on me. I can walk the streets now and think of the city as my companion.",
             "_outfit": "Dark blue skirt suit",
             "_setting": "In front of another restaurant during week day happy hour in the evening."
@@ -65,51 +60,51 @@
         },
         {
             "id": 5,
-            "background": "5_background.webp",
-            "character": "5_character.webp",
+            "image_bg": "5_image_bg.webp",
+            "image_fg_center": "5_image_fg_center.webp",
             "dialogue": "The streets stay where they are, yet living moments move through them.",
             "_outfit": "Dark green dress",
             "_setting": "Wide view of the middle of of a street cutting through two rows of half busy shops, one on each side."
         },
         {
             "id": 6,
-            "background": "6_background.webp",
-            "character": "6_character.webp",
+            "image_bg": "6_image_bg.webp",
+            "image_fg_center": "6_image_fg_center.webp",
             "dialogue": "Different groups in a place can be close in proximity, but each is in their own universe.",
             "_outfit": "Dark green dress",
             "_setting": "In front of a casual eatery. Some people are standing around."
         },
         {
             "id": 7,
-            "background": "7_background.webp",
+            "image_bg": "7_image_bg.webp",
             "dialogue": "When a shop closes, the mood changes.",
             "_setting": "Late evening. In front of a closed shop. Nobody around."
         },
         {
             "id": 8,
-            "background": "8_background.webp",
+            "image_bg": "8_image_bg.webp",
             "dialogue": "When the streets close, another world arrives.",
             "_setting": "Late evening. Wide view of the middle of a dark street cutting through two rows of closed shops."
         },
         {
             "id": 9,
-            "background": "9_background.webp",
-            "character": "9_character.webp",
+            "image_bg": "9_image_bg.webp",
+            "image_fg_center": "9_image_fg_center.webp",
             "dialogue": "Sometimes I'm tempted to go down new paths, when the world feels different. They can lead to new beginnings.",
             "_outfit": "Dark green dress",
             "_setting": "Late evening. In front of a door that is hard to define."
         },
         {
             "id": 10,
-            "background": "10_background.webp",
-            "character": "10_character.webp",
+            "image_bg": "10_image_bg.webp",
+            "image_fg_center": "10_image_fg_center.webp",
             "dialogue": "Every day brings different possibilities. A different world is only a choice away.",
             "_outfit": "Dark blue skirt",
             "_setting": "In front of another restaurant. More quiet scene."
         },
         {
             "id": 11,
-            "background": "11_background.webp",
+            "image_bg": "11_image_bg.webp",
             "_setting": "Wide view of the streets tilted toward the sky."
         }
     ]
