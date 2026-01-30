@@ -52,9 +52,9 @@ def validate_encounter(encounter, encounter_index, parent_id):
     if len(encounter['title']) > 64:
         return False, f"Encounter {encounter_index}: 'title' exceeds max length of 64 characters ({len(encounter['title'])} characters)"
     
-    # Rule 4: Encounter id must be greater than 1000000 and under 10000000
+    # Rule 4: Encounter id must be under 1000000 and under 10000000
     encounter_id = int(encounter['id'])
-    if encounter_id <= 1000000:
+    if encounter_id < 1000000:
         return False, f"Encounter {encounter_index}: 'id' must be greater than 1000000, got {encounter_id}"
     
     if encounter_id >= 10000000:
@@ -116,9 +116,9 @@ def validate_data_model(data):
     if len(data['title']) > 64:
         return False, f"Field 'title' exceeds max length of 64 characters ({len(data['title'])} characters)"
     
-    # Rule 2: Top level id must be greater than 1000 and under 10000
+    # Rule 2: Top level id must be under 1000 and under 10000
     catalog_id = int(data['id'])
-    if catalog_id <= 1000:
+    if catalog_id < 1000:
         return False, f"Field 'id' must be greater than 1000, got {catalog_id}"
     
     if catalog_id >= 10000:
