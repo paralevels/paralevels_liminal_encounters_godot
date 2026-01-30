@@ -1,42 +1,89 @@
 {
-  "id": 1000001,
-  "title": "Splintered Work",
-  "scenes": [
-    {
-      "id": 0,
-      "image": "0.webp",
-      "text": "You arrive at the threshold of something you can’t yet name.",
-      "proceed": "Drift"
-    },
-    {
-      "id": 1,
-      "image": "1.webp",
-      "text": "Do you move closer, or do you hold back and watch?\n\n  1. Yes\n  2. No",
-      "choices": [
-          {
+    "id": 1000001,
+    "title": "Between Steps",
+    "scenes": [
+        {
+            "id": 0,
+            "image_bg": "0_image_bg.webp",
+            "image_fg_center": "0_image_fg_center.webp",
+            "dialogue": "Waiting for a train is the worst part of a commute. It’s the only stable part. Everything else is a blur.",
+            "_outfit": "Black suit, gray shirt, black stripe tie",
+            "_setting": "Dark train station platform."
+        },
+        {
             "id": 1,
-            "label": "1",
-            "offset": 0
-          },
-          {
+            "image_bg": "1_image_bg.webp",
+            "dialogue": "When the train arrives, people move without thinking. It’s hard to put words to it. They act on instinct.",
+            "_setting": "Same platform as scene 0. A train is stopped, and people are on the move."
+        },
+        {
             "id": 2,
-            "label": "2",
-            "text": "Choice 2 text text",
-            "offset": 1,
-            "proceed": "Fly ahead"
-          }
-        ]
-    },
-    {
-      "id": 2,
-      "image": "2.webp",
-      "text": "Whatever you chose, the moment has already changed you.",
-      "proceed": "Enter"
-    },
-    {
-      "id": 3,
-      "image": "3.webp",
-      "text": "This is not the End."
-    }
-  ]
+            "image_bg": "2_image_bg.webp",
+            "image_fg_center": "2_image_fg_center.webp",
+            "dialogue": "When the body sits still on the train, the mind rides with it. Maybe three thoughts a minute. Twelve between stops.",
+            "_outfit": "Blue suit, white shirt, green tie",
+            "_setting": "Surreal scene of a train seat inside a store with shelves of items and dark purple lighting."
+        },
+        {
+            "id": 3,
+            "image_bg": "3_image_bg.webp",
+            "image_fg_center": "3_image_fg_center.webp",
+            "dialogue": "I think people think differently in motion than in stillness. Do you think we are in motion or stillness right now?\n  1. In Motion\n  2. In Between",
+            "choices": [
+                {
+                    "id": 1,
+                    "label": "1",
+                    "dialogue": "Are you counting the stops?",
+                    "proceed": "Let's Ride",
+                    "offset": 2
+                },
+                {
+                    "id": 2,
+                    "label": "2",
+                    "dialogue": "We are in a special place.",
+                    "proceed": "Proceed",
+                    "offset": 0
+                }
+            ],
+            "_outfit": "Black suit, gray shirt, black tie",
+            "_setting": "Train seat inside a normal train car."
+        },
+        {
+            "id": 4,
+            "image_bg": "4_image_bg.webp",
+            "dialogue": "We’re sitting still, but we’re not anywhere with an address. We're between places that do.",
+            "proceed": "Dive Deeper",
+            "_setting": "Inside of the train car centered on the glass window with a scene of the outside."
+        },
+        {
+            "id": 5,
+            "image_bg": "5_image_bg.webp",
+            "dialogue": "What if the places with addresses aren't anywhere either? What if we’re not anywhere, at any time?",
+            "proceed": "Drift Away",
+            "_setting": "Close-up, blurry view of the reflection inside the train car glass window"
+        },
+        {
+            "id": 6,
+            "image_bg": "6_image_bg.webp",
+            "image_fg_center": "6_image_fg_center.webp",
+            "dialogue": "How many thoughts and stops do you think people go through each day that others never see?",
+            "_outfit": "Black suit, gray shirt, black tie",
+            "_setting": "Another train station where a train is leaving."
+        },
+        {
+            "id": 7,
+            "image_bg": "7_image_bg.webp",
+            "image_fg_center": "7_image_fg_center.webp",
+            "dialogue": "Sometimes a few steps is all the difference between places.",
+            "_outfit": "Dark blue sweater, dark blue jeans",
+            "_setting": "In front of a house"
+        },
+        {
+            "id": 8,
+            "image_bg": "8_image_bg.webp",
+            "image_fg_center": "8_image_fg_center.webp",
+            "dialogue": "Sometimes, those steps carry special moments, too.",
+            "_setting": "Inside of a living room centered on the windows covered with curtains."
+        }
+    ]
 }
