@@ -237,6 +237,7 @@ def validate_data_model(data):
     {
         "id": <number>,
         "title": <string>,
+        "_character": <string>,
         "scenes": <array>
     }
 
@@ -251,7 +252,7 @@ def validate_data_model(data):
         return False, "Root element must be an object, not an array or primitive"
 
     # Check for required fields
-    required_fields = ['id', 'title', 'scenes']
+    required_fields = ['id', 'title', '_character', 'scenes']
     missing_fields = [field for field in required_fields if field not in data]
 
     if missing_fields:
@@ -263,6 +264,9 @@ def validate_data_model(data):
 
     if not isinstance(data['title'], str):
         return False, f"Field 'title' must be a string, got {type(data['title']).__name__}"
+
+    if not isinstance(data['_character'], str):
+        return False, f"Field '_character' must be a string, got {type(data['_character']).__name__}"
 
     if not isinstance(data['scenes'], list):
         return False, f"Field 'scenes' must be an array, got {type(data['scenes']).__name__}"
