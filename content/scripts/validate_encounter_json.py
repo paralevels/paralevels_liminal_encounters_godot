@@ -265,8 +265,14 @@ def validate_data_model(data):
     if not isinstance(data['title'], str):
         return False, f"Field 'title' must be a string, got {type(data['title']).__name__}"
 
+    if data['title'] == '':
+        return False, f"Field 'title' cannot be an empty string"
+
     if not isinstance(data['_character'], str):
         return False, f"Field '_character' must be a string, got {type(data['_character']).__name__}"
+
+    if data['_character'] == '':
+        return False, f"Field '_character' cannot be an empty string"
 
     if not isinstance(data['scenes'], list):
         return False, f"Field 'scenes' must be an array, got {type(data['scenes']).__name__}"
