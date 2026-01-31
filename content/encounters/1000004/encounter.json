@@ -1,0 +1,101 @@
+{
+    "id": 1000004,
+    "title": "Evening Wake",
+    "_character": "A woman who has awakened in the evening to start her day.",
+    "scenes": [
+        {
+            "id": 0,
+            "image_bg": "0_image_bg.webp",
+            "image_fg_center": "0_image_fg_center.webp",
+            "dialogue": "A day starts when light from outside shines through the house.",
+            "_outfit": "Underwear",
+            "_setting": "A dark bedroom that's lighted by moon light through the window. She's turned away as if getting ready."
+        },
+        {
+            "id": 1,
+            "image_bg": "1_image_bg.webp",
+            "image_fg_center": "1_image_fg_center.webp",
+            "dialogue": "Food and coffee provide nourishment for the day, while light provides clarity.",
+            "_outfit": "Home outfit",
+            "_setting": "Dark kitchen with breakfast and coffee on the counter. Refrigerator door is open, giving light."
+            
+        },
+        {
+            "id": 2,
+            "image_bg": "2_image_bg.webp",
+            "dialogue": "When I wake up, I wake the world with me. Let me see what news it has for me.",
+            "_setting": "Character at her desk at home in the dark, her back to the viewer. Laptop screen light brightens the edges of her silhouette. Moon light comes through the window."
+        },
+        {
+            "id": 3,
+            "image_bg": "3_image_bg.webp",
+            "dialogue": "There is a world out there and a world in here. I feel most alive at the boundary.",
+            "_setting": "A screen of news with headlined by, 'Confidence Collapse: Consumer Sentiment Plunges to Lowest Level Since 2014'"
+        },
+        {
+            "id": 4,
+            "image_bg": "4_image_bg.webp",
+            "image_fg_center": "4_image_fg_center.webp",
+            "dialogue": "Where do you think ideas go when they come inside?\n  1. They explore\n2.  They hide",
+            "choices": [
+                {
+                    "id": 1,
+                    "label": "1",
+                    "dialogue": "They follow paths.",
+                    "proceed": "Follow",
+                    "offset": 0
+                },
+                {
+                    "id": 2,
+                    "label": "2",
+                    "dialogue": "The hide from the light.",
+                    "proceed": "Uncover",
+                    "offset": 2
+                }
+            ],
+            "_outfit": "Dark blue dress",
+            "_setting": "The inside of a mall."
+           
+        },
+        {
+            "id": 5,
+            "image_bg": "5_image_bg.webp",
+            "image_fg_center": "5_image_fg_center.webp",
+            "dialogue": "I first noticed this brand when my best friend wore one of their dresses.",
+            "_outfit": "Dark blue dress",
+            "_setting": "Storefront of a clothing store inside a mall"
+        },
+        {
+            "id": 6,
+            "image_bg": "6_image_bg.webp",
+            "image_fg_center": "6_image_fg_center.webp",
+            "dialogue": "Now I will never buy that same dress.",
+            "_outfit": "Home outfit",
+            "_setting": "Inside her bedroom under dim lighting. She's holding and viewing a dress."
+        },
+        {
+            "id": 7,
+            "image_bg": "7_image_bg.webp",
+            "image_fg_center": "7_image_fg_center.webp",
+            "dialogue": "I have forgotten how coffee came inside. It is just there. Achieving presence without origin is something magical.",
+            "_outfit": "Home outfit",
+            "_setting": "The kitchen with a coffee mug at the counter."
+        },
+        {
+            "id": 8,
+            "image_bg": "8_image_bg.webp",
+            "image_fg_center": "8_image_fg_center.webp",
+            "dialogue": "I wonder if the world notices when I come outside. Does it remember me when I explore?",
+            "_outfit": "Leather jacket leather pants",
+            "_setting": "Outside in front of a restaurant."
+        },
+        {
+            "id": 9,
+            "image_bg": "9_image_bg.webp",
+            "image_fg_center": "9_image_fg_center.webp",
+            "dialogue": "I can't be the only one asking this question.",
+            "_outfit": "Leather jacket leather pants",
+            "_setting": "A wall of street graffiti"
+        }
+    ]
+}
