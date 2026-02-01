@@ -1,3 +1,4 @@
+
 {
     "id": 1000007,
     "title": "Hollow Whisper",
@@ -7,126 +8,81 @@
             "id": 0,
             "image_bg": "0_image_bg.webp",
             "image_fg_center": "0_image_fg_center.webp",
-            "dialogue": "",
-            "choices": [
-                {
-                    "id": 1,
-                    "label": "1",
-                    "dialogue": "",
-                    "proceed": "",
-                    "offset": 0
-                },
-                {
-                    "id": 2,
-                    "label": "2",
-                    "dialogue": "",
-                    "proceed": "",
-                    "offset": 0
-                }
-            ],
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "I want to see consistent progress, and deliverables by the end of the spring. Let's talk about the next steps offline.",
+            "_outfit": "Black suit, white shirt, green tie",
+            "_setting": "Business meeting at sunset"
         },
         {
             "id": 1,
             "image_bg": "1_image_bg.webp",
             "image_fg_center": "1_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "When I feel pressured, words spring forward to release steam; however, I rarely adjust the valve or change the fluid.",
+            "_outfit": "Black suit, white shirt, green tie",
+            "_setting": "Dark private office"
             
         },
         {
             "id": 2,
             "image_bg": "2_image_bg.webp",
             "image_fg_center": "2_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "When the line comes off, I whisper through the hallways. The steam clouds visibility, blurs the path to progress.",
+            "_outfit": "Black suit, white shirt, green tie",
+            "_setting": "Corporate office lobby"
         },
         {
             "id": 3,
             "image_bg": "3_image_bg.webp",
-            "image_fg_center": "3_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "When the path is unclear, I tell myself surviving yesterday is progress. Every step leads to the next anyway.",
+            "_setting": "Empty office, lights off"
         },
         {
             "id": 4,
             "image_bg": "4_image_bg.webp",
-            "image_fg_center": "4_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "What do measuring days and counting steps really do?\n  1. They reflect clarity\n  2. They shadow complexity",
+            "choices": [
+                {
+                    "id": 1,
+                    "label": "1",
+                    "dialogue": "Reflections are close enough.",
+                    "proceed": "Stand Back",
+                    "offset": 0
+                },
+                {
+                    "id": 2,
+                    "label": "2",
+                    "dialogue": "All systems must hide details.",
+                    "proceed": "Creep In",
+                    "offset": 1
+                }
+            ],
+            "_setting": "City street near office buildings at dusk"
         },
         {
             "id": 5,
             "image_bg": "5_image_bg.webp",
-            "image_fg_center": "5_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "What meanings do words reflect when they bounce through loud traffic?",
+            "offset": 1,
+            "_setting": "Inside a train car centered on a window showing a reflection."
         },
         {
             "id": 6,
             "image_bg": "6_image_bg.webp",
-            "image_fg_center": "6_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "What shapes are the shadows when whispers creep through narrow streets?",
+            "_setting": "Dark shadowy street with lighted windows"
         },
         {
             "id": 7,
             "image_bg": "7_image_bg.webp",
-            "image_fg_center": "7_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "When no one is watching, does the air cast meaningful shapes from the end of spring to early summer?",
+            "_setting": "A dark room centered on a lighted window showing the moon."
         },
         {
             "id": 8,
             "image_bg": "8_image_bg.webp",
             "image_fg_center": "8_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
-        },
-        {
-            "id": 9,
-            "image_bg": "9_image_bg.webp",
-            "image_fg_center": "9_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
-        },
-        {
-            "id": 10,
-            "image_bg": "10_image_bg.webp",
-            "image_fg_center": "10_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
-        },
-        {
-            "id": 11,
-            "image_bg": "11_image_bg.webp",
-            "image_fg_center": "11_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "The arrival of deliverables is never early or late. It's up to me to relate meanings on the screens -— cloudy or precipitate.",
+            "_outfit": "Dark gray suit, white shirt, black tie",
+            "_setting": "Office floor with windows showing dark rainy day outside"
         }
     ]
 }
