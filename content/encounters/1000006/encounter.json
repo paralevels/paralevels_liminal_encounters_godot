@@ -1,133 +1,68 @@
 {
     "id": 1000006,
     "title": "Glass in the Reflection",
-    "_character": "",
+    "_character": "A woman wearing a wine dress hanging out at a resort",
     "scenes": [
         {
             "id": 0,
             "image_bg": "0_image_bg.webp",
-            "image_fg_center": "0_image_fg_center.webp",
-            "dialogue": "",
-            "choices": [
-                {
-                    "id": 1,
-                    "label": "1",
-                    "dialogue": "",
-                    "proceed": "",
-                    "offset": 0
-                },
-                {
-                    "id": 2,
-                    "label": "2",
-                    "dialogue": "",
-                    "proceed": "",
-                    "offset": 0
-                }
-            ],
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "When one stands naked, there’s no shame if no one can see — not even me.",
+            "_setting": "Large pane of mirror in a steamy room."
         },
         {
             "id": 1,
             "image_bg": "1_image_bg.webp",
             "image_fg_center": "1_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
-            
+            "dialogue": "When I stand majestic, there's no glory if there's only me.",
+            "_outfit": "Wine dress",
+            "_setting": "Fitting room with mirror"
         },
         {
             "id": 2,
             "image_bg": "2_image_bg.webp",
-            "image_fg_center": "2_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "I must find lighting, polish mirrors, and pivot angles.",
+            "_setting": "An elevator with reflective metal walls, opening into a large space in a resort."
         },
         {
             "id": 3,
             "image_bg": "3_image_bg.webp",
             "image_fg_center": "3_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "When there are people, moving eyes, and fast feet, there's no control - only rhythm.",
+            "_outfit": "Wine dress",
+            "_setting": "The interior of a resort with people"
         },
         {
             "id": 4,
             "image_bg": "4_image_bg.webp",
-            "image_fg_center": "4_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
-           
+            "dialogue": "The eyes receive. The mind reflects. Do the reflections ever match the paintings? What gets in the way?",
+            "_setting": "Art gallery"
         },
         {
             "id": 5,
             "image_bg": "5_image_bg.webp",
-            "image_fg_center": "5_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "Up close, blue reveals purple. Reflections have reflections.",
+            "_setting": "Up close on a blue abstract painting."
         },
         {
             "id": 6,
             "image_bg": "6_image_bg.webp",
-            "image_fg_center": "6_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "I think purple mixes nicely into blue - but why? Has the painting shifted me, or is there color on my glass?",
+            "_setting": "Up close on a glass of wine"
         },
         {
             "id": 7,
             "image_bg": "7_image_bg.webp",
             "image_fg_center": "7_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "Sitting still among people holding glasses, there are countless reflections and no angle to pivot. There is no way.",
+            "_outfit": "Wine dress",
+            "_setting": "Wide view of the inside of a busy restaurant"
         },
         {
             "id": 8,
             "image_bg": "8_image_bg.webp",
-            "image_fg_center": "8_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
-        },
-        {
-            "id": 9,
-            "image_bg": "9_image_bg.webp",
-            "image_fg_center": "9_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
-        },
-        {
-            "id": 10,
-            "image_bg": "10_image_bg.webp",
-            "image_fg_center": "10_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
-        },
-        {
-            "id": 11,
-            "image_bg": "11_image_bg.webp",
-            "image_fg_center": "11_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "Presence without effort arrives all the same.",
+            "proceed": "Dissolve",
+            "_setting": "Up close on a colorful chandelier."
         }
     ]
 }
