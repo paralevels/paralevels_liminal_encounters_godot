@@ -1,0 +1,71 @@
+{
+    "id": 1000009,
+    "title": "Jane, Joe, and Jester",
+    "_character": "A man goes to a theater and then a bar",
+    "scenes": [
+        {
+            "id": 0,
+            "image_bg": "0_image_bg.webp",
+            "image_fg_center": "0_image_fg_center.webp",
+            "dialogue": "“Under the bright lights, behind the dresses, a new identity comes through briefly.”",
+            "_outfit": "A dark gray suit",
+            "_setting": "In front of a stage theater"
+        },
+        {
+            "id": 1,
+            "image_bg": "1_image_bg.webp",
+            "dialogue": "In a room full of people, if nobody objects to the performance, it becomes real in the moment.",
+            "_setting": "A wide view centered on an actress on the theater stage"
+        },
+        {
+            "id": 2,
+            "image_bg": "2_image_bg.webp",
+            "dialogue": "The silence gives the space for Jane to become Joe. Absence of obstruction is the secret.",
+            "_setting": "A wide view center on the actress dressed as a man in a suit on the theater stage"
+        },
+        {
+            "id": 3,
+            "image_bg": "3_image_bg.webp",
+            "image_fg_center": "3_image_fg_center.webp",
+            "dialogue": "Are there agents behind the stage, turning the spotlight for effect? Are there jesters in the crowd, shaking the show for laughter?",
+            "_outfit": "Black denim jacket and jeans",
+            "_setting": "A street protest at night"
+        },
+        {
+            "id": 4,
+            "image_bg": "4_image_bg.webp",
+            "image_fg_center": "4_image_fg_center.webp",
+            "dialogue": "Can you see the strings on the curtains, the violins beneath the stage? They play for the company, but the people create their own rainbows.",
+            "_outfit": "Black denim jacket and jeans",
+            "_setting": "A protest planning event in a large room"
+        },
+        {
+            "id": 5,
+            "image_bg": "5_image_bg.webp",
+            "image_fg_center": "5_image_fg_center.webp",
+            "dialogue": "When the music ends, the light still shines inside. The colors that stay are why most choose silence over shakes.",
+            "_outfit": "A dark gray suit",
+            "_setting": "Outside a bar with people"
+        },
+        {
+            "id": 6,
+            "image_bg": "6_image_bg.webp",
+            "image_fg_center": "6_image_fg_center.webp",
+            "dialogue": "When the players are not playing, do they forget the performance -- or carry scripts for life?",
+            "_outfit": "A dark gray suit",
+            "_setting": "Inside a busy bar"
+        },
+        {
+            "id": 7,
+            "image_bg": "7_image_bg.webp",
+            "dialogue": "There are lines for a moment, and spells for a lifetime.",
+            "_setting": "In front of the door into an apartment building"
+        },
+        {
+            "id": 8,
+            "image_bg": "8_image_bg.webp",
+            "dialogue": "The key is whether the players can find their way when dreams become deep.",
+            "_setting": "The side of a city apartment building with lighted windows."
+        }
+    ]
+}
