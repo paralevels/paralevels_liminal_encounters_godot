@@ -1,132 +1,77 @@
 {
     "id": 1000008,
     "title": "Invisible Shadows",
-    "_character": "A woman sitting in places ruminating shadows cast by past, present, and the imaginary",
+    "_character": "A woman standing in places ruminating shadows cast by past, present, and the imaginary",
     "scenes": [
         {
             "id": 0,
             "image_bg": "0_image_bg.webp",
             "image_fg_center": "0_image_fg_center.webp",
-            "dialogue": "",
-            "choices": [
-                {
-                    "id": 1,
-                    "label": "1",
-                    "dialogue": "",
-                    "proceed": "",
-                    "offset": 0
-                },
-                {
-                    "id": 2,
-                    "label": "2",
-                    "dialogue": "",
-                    "proceed": "",
-                    "offset": 0
-                }
-            ],
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "The champions have gone away. The trophies cast shadows over my spirit. When I pass this place, I breathe more than air.",
+            "_outfit": "Dark blue exercise outfit",
+            "_setting": "Wide view of a trophy case built into a hallway"
         },
         {
             "id": 1,
             "image_bg": "1_image_bg.webp",
-            "image_fg_center": "1_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "I feel the pressure as my body is cutting water. The edge of relief comes closer as the burn grows bright.",
+            "_setting": "Top-down high level view of a swimming pool, overlaping the glass case from scene 1"
             
         },
         {
             "id": 2,
             "image_bg": "2_image_bg.webp",
             "image_fg_center": "2_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "Relief is temporary. Each lane comes with its own specter, and tunnel of light.",
+            "_outfit": "Black jacket, black pants",
+            "_setting": "Bus stop that is showing a sports performance ad"
         },
         {
             "id": 3,
             "image_bg": "3_image_bg.webp",
-            "image_fg_center": "3_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "There are places that escape the tunnels, with no dotted lines to follow. Being alone, hidden, and silent is the key.",
+            "_setting": "A steaming bathroom with smoky air"
         },
         {
             "id": 4,
             "image_bg": "4_image_bg.webp",
             "image_fg_center": "4_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "Sometimes, when I think I'm alone, I still follow marks and signs. Murmuring shadows create imaginary whispers in silence.",
+            "_outfit": "Black shirt, black jeans", 
+            "_setting": "An empty parking lot at night"
         },
         {
             "id": 5,
             "image_bg": "5_image_bg.webp",
             "image_fg_center": "5_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "At the soft edges, expectations fall away as a new road escapes the old city.",
+            "_outfit": "Black shirt, black jeans",
+            "_setting": "An empty parking lot at night before a ramp leading down to a level below"
         },
         {
             "id": 6,
             "image_bg": "6_image_bg.webp",
             "image_fg_center": "6_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "Another beginning brings fresh rules. Running forward cuts down cold sweat and pressure.",
+            "_outfit": "Black shirt, black jeans",
+            "_setting": "In front of a city hotel"
         },
         {
             "id": 7,
             "image_bg": "7_image_bg.webp",
             "image_fg_center": "7_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "Specters may linger behind the doors in these hallways. Opening one and entering can shift the space.",
+            "_outfit": "Black shirt, black jeans",
+            "_setting": "Hotel hallway with many doors"
         },
         {
             "id": 8,
             "image_bg": "8_image_bg.webp",
             "image_fg_center": "8_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
-        },
-        {
-            "id": 9,
-            "image_bg": "9_image_bg.webp",
-            "image_fg_center": "9_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
-        },
-        {
-            "id": 10,
-            "image_bg": "10_image_bg.webp",
-            "image_fg_center": "10_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
-        },
-        {
-            "id": 11,
-            "image_bg": "11_image_bg.webp",
-            "image_fg_center": "11_image_fg_center.webp",
-            "dialogue": "",
-            "proceed": "",
-            "_outfit": "",
-            "_setting": ""
+            "dialogue": "Being alone with new light in a new room unlocks new scenery.",
+            "proceed": "Sleep",
+            "_outfit": "Sleepwear",
+            "_setting": "Inside a hotel room"
         }
     ]
 }
