@@ -172,7 +172,7 @@ def validate_scene(scene, scene_index, total_scenes):
                 if len(choice['dialogue']) > 280:
                     return False, f"Scene {scene_index}, choice {choice_index}: 'dialogue' exceeds max length of 280 characters ({len(choice['dialogue'])} characters)"
 
-            # proceed may be absent, max length 12, cannot be empty if present
+            # proceed may be absent, max length 16, cannot be empty if present
             if 'proceed' in choice:
                 if not isinstance(choice['proceed'], str):
                     return False, f"Scene {scene_index}, choice {choice_index}: 'proceed' must be a string"
@@ -180,8 +180,8 @@ def validate_scene(scene, scene_index, total_scenes):
                 if choice['proceed'] == '':
                     return False, f"Scene {scene_index}, choice {choice_index}: 'proceed' cannot be an empty string"
 
-                if len(choice['proceed']) > 12:
-                    return False, f"Scene {scene_index}, choice {choice_index}: 'proceed' exceeds max length of 12 characters ({len(choice['proceed'])} characters)"
+                if len(choice['proceed']) > 16:
+                    return False, f"Scene {scene_index}, choice {choice_index}: 'proceed' exceeds max length of 16 characters ({len(choice['proceed'])} characters)"
 
             # offset may be absent, must be valid based on remaining scenes
             if 'offset' in choice:
@@ -198,7 +198,7 @@ def validate_scene(scene, scene_index, total_scenes):
                 if choice['offset'] < 0:
                     return False, f"Scene {scene_index}, choice {choice_index}: 'offset' cannot be negative"
 
-    # Rule 5: proceed may be absent, max length 12, cannot be empty if present
+    # Rule 5: proceed may be absent, max length 16, cannot be empty if present
     if 'proceed' in scene:
         if not isinstance(scene['proceed'], str):
             return False, f"Scene {scene_index}, scene {scene_index}: 'proceed' must be a string"
@@ -206,8 +206,8 @@ def validate_scene(scene, scene_index, total_scenes):
         if scene['proceed'] == '':
             return False, f"Scene {scene_index}, scene {scene_index}: 'proceed' cannot be an empty string"
 
-        if len(scene['proceed']) > 12:
-            return False, f"Scene {scene_index}, scene {scene_index}: 'proceed' exceeds max length of 12 characters ({len(scene['proceed'])} characters)"
+        if len(scene['proceed']) > 16:
+            return False, f"Scene {scene_index}, scene {scene_index}: 'proceed' exceeds max length of 16 characters ({len(scene['proceed'])} characters)"
  
 
     # Rule 6: _outfit may be absent, but cannot be empty if present
