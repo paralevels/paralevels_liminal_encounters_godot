@@ -1,0 +1,73 @@
+{
+    "id": 1000011,
+    "title": "Lucid Under the Rainbow",
+    "_character": "A man sightseeing around the city",
+    "scenes": [
+        {
+            "id": 0,
+            "image_bg": "0_image_bg.webp",
+            "image_fg_center": "0_image_fg_center.webp",
+            "dialogue": "This bridge is a monumental work of imagination. The arch stretches to another place while the streets appear gray.",
+            "_outfit": "Dark trench coat.",
+            "_setting": "Under a bridge on an overcast day."
+        },
+        {
+            "id": 1,
+            "image_bg": "1_image_bg.webp",
+            "dialogue": "I can sense the pressure in the sky. The air feels ready for new colors on the canvas.",
+            "_setting": "Overcast sky over the city"
+        },
+        {
+            "id": 2,
+            "image_bg": "2_image_bg.webp",
+            "image_fg_center": "2_image_fg_center.webp",
+            "dialogue": "When the clouds touch the ground through falling rain, perspectives shift with tingles and scent.",
+            "_outfit": "Dark trench coat",
+            "_setting": "A bridge in the background in the rain"
+        },
+        {
+            "id": 3,
+            "image_bg": "3_image_bg.webp",
+            "image_fg_center": "3_image_fg_center.webp",
+            "dialogue": "As misty moisture fills the breath, splashing sounds wash away old news.",
+            "_setting": "A dark office with a silhouette"
+        },
+        {
+            "id": 4,
+            "image_bg": "4_image_bg.webp",
+            "image_fg_center": "4_image_fg_center.webp",
+            "dialogue": "As yesterday’s twilight disperses like dust, new water fills the glass, bending present light.",
+            "_outfit": "Dark trench coat",
+            "_setting": "A restaurant"
+        },
+        {
+            "id": 5,
+            "image_bg": "5_image_bg.webp",
+            "image_fg_center": "5_image_fg_center.webp",
+            "dialogue": "Thinking of a rainbow provides red through purple, while the drips outside stream new flows inside.",
+            "_outfit": "Dark trench coat",
+            "_setting": "Raining street scene"
+        },
+        {
+            "id": 6,
+            "image_bg": "6_image_bg.webp",
+            "image_fg_center": "6_image_fg_center.webp",
+            "dialogue": "When the sky opens and the stars mirror street lights, an internal arch links them, delivering ethereal air.",
+            "_setting": "City night street tilted toward the sky"
+        },
+        {
+            "id": 7,
+            "image_bg": "7_image_bg.webp",
+            "dialogue": "When the midnight moon sits high, it shines quiet insights.",
+            "_setting": "A moon over a bridge"
+        },
+        {
+            "id": 8,
+            "image_bg": "8_image_bg.webp",
+            "image_fg_center": "8_image_fg_center.webp",
+            "dialogue": "Crossing a bridge in a new dream carries liminal delight.",
+            "_outfit": "Purple coat",
+            "_setting": "Up close on a bridge"
+        }
+    ]
+}
