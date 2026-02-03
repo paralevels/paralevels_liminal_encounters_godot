@@ -1,0 +1,102 @@
+{
+    "id": 1000010,
+    "title": "Kindness In the Machine",
+    "_character": "A woman with black hair, green suit, navigating a path from the city to the airport",
+    "scenes": [
+        {
+            "id": 0,
+            "image_bg": "0_image_bg.webp",
+            "image_fg_center": "0_image_fg_center.webp",
+            "dialogue": "The broad lanes carry large packets, while the narrow ways allow convenience.",
+            "_outfit": "Green suit",
+            "_setting": "A street view showing a broad street and a bicycle lane"
+        },
+        {
+            "id": 1,
+            "image_bg": "1_image_bg.webp",
+            "image_fg_center": "1_image_fg_center.webp",
+            "dialogue": "Signals and signs direct energy near and far. Rain and cloud in the moonlight give events beads on glass.",
+            "_outfit": "Green suit",
+            "_setting": "A view of cars in the mist"
+        },
+        {
+            "id": 2,
+            "image_bg": "2_image_bg.webp",
+            "dialogue": "The greens and yellows guide the body, while the cabin radio dances with thoughts.",
+            "_setting": "The inside of a car with misty windshields"
+        },
+        {
+            "id": 3,
+            "image_bg": "3_image_bg.webp",
+            "dialogue": "On the bridge, toward the stars, there are views beyond the grid. Briefly in the clouds, the nose picks up cool fresh memories.",
+            "_setting": "A bridge towering over the surrounding"
+        },
+        {
+            "id": 4,
+            "image_bg": "4_image_bg.webp",
+            "dialogue": "From high up, the street lamps speak code that illuminates the unknown. When the vehicle approaches, the shadows smile, wave, and make way.",
+            "_setting": "A car going down a highway"
+        },
+        {
+            "id": 5,
+            "image_bg": "5_image_bg.webp",
+            "dialogue": "The mirrors show relative movement, as do the dots on the GPS map. The truth sits between the information that crosses through the journey.",
+            "_setting": "A close-up of a rearview mirror"
+        },
+        {
+            "id": 6,
+            "image_bg": "6_image_bg.webp",
+            "dialogue": "Do the passengers in airplanes flying above sense my presence? Is there connection when one notices another —- or just pure fantasy?",
+            "_setting": "An airplane flying in the night sky"
+        },
+        {
+            "id": 7,
+            "image_bg": "7_image_bg.webp",
+            "image_fg_center": "7_image_fg_center.webp",
+            "dialogue": "When the seats are switched, I try to relate past thoughts to the present.",
+            "_outfit": "Green suit",
+            "_setting": "A seat on an airplane in a dark cabin"
+        },
+        {
+            "id": 8,
+            "image_bg": "8_image_bg.webp",
+            "image_fg_center": "8_image_fg_center.webp",
+            "dialogue": "There are no precise answers in motion, just wandering vibes.",
+            "_outfit": "Black suit",
+            "_setting": "The street"
+        },
+        {
+            "id": 9,
+            "image_bg": "9_image_bg.webp",
+            "dialogue": "There is coldness in the machine, but a passenger can still carry passion. How fast do you want to close in on the twilight?\n  1. Like breeze by the pool \n  2. Like wind in the tunnel",
+            "choices": [
+                {
+                    "id": 1,
+                    "label": "1",
+                    "dialogue": "A dream of a hot summer evening can heal the past.",
+                    "proceed": "Breeze Through",
+                    "offset": 0
+                },
+                {
+                    "id": 2,
+                    "label": "2",
+                    "dialogue": "A weeknight getaway to the casino can twist fate.",
+                    "proceed": "Spin the Wheel",
+                    "offset": 1
+                }
+            ],
+            "_setting": "A view of a night city from high up"
+        },
+        {
+            "id": 10,
+            "image_bg": "10_image_bg.webp",
+            "offset": 1,
+            "_setting": "A dreamy hot summer evening"
+        },
+        {
+            "id": 11,
+            "image_bg": "11_image_bg.webp",
+            "_setting": "An entrance to a casino"
+        }
+    ]
+}
