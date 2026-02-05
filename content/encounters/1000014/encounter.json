@@ -1,0 +1,83 @@
+{
+    "id": 1000014,
+    "title": "One Way Stairs",
+    "_character": "A woman exiting a building via emergency exit",
+    "scenes": [
+        {
+            "id": 0,
+            "image_bg": "0_image_bg.webp",
+            "image_fg_center": "0_image_fg_center.webp",
+            "dialogue": "A place where everything is calm is perfect for escape.",
+            "_outfit": "Blue suit",
+            "_setting": "In front of a door under an exit sign"
+        },
+        {
+            "id": 1,
+            "image_bg": "1_image_bg.webp",
+            "dialogue": "The past, sweet and sour, contrasts with the stale air in the stairway.",
+            "_setting": "Dark stairway with orange light"
+        },
+        {
+            "id": 2,
+            "image_bg": "2_image_bg.webp",
+            "image_fg_center": "2_image_fg_center.webp",
+            "dialogue": "As I step forward in the tunnel, lights and shadows wash the senses, like clicking refresh on repeat.",
+            "_outfit": "Blue suit",
+            "_setting": "Dark stairway with white light"
+        },
+        {
+            "id": 3,
+            "image_bg": "3_image_bg.webp",
+            "dialogue": "Somewhere in the stream of falling steps, the view from hindsight blurs into a portal to a two-way street.",
+            "_setting": "A street"
+        },
+        {
+            "id": 4,
+            "image_bg": "4_image_bg.webp",
+            "image_fg_center": "4_image_fg_center.webp",
+            "dialogue": "The landing on each floor offers a path to an unopened door. Opportunities are roots of troubles that make memories rare.",
+            "_outfit": "Blue suit",
+            "_setting": "In front of a stairway door"
+        },
+        {
+            "id": 5,
+            "image_bg": "5_image_bg.webp",
+            "image_fg_center": "5_image_fg_center.webp",
+            "dialogue": "On the ground, the door opens to a common space. The streets outside lead to every way under mellow pace. ",
+            "_outfit": "Blue suit",
+            "_setting": "Building lobby with the streets in view"
+        },
+        {
+            "id": 6,
+            "image_bg": "6_image_bg.webp",
+            "dialogue": "Is the next move a right turn north for an open sky, or a left turn south for the dark blue sea?\n  1. The Sky\n  2. The Sea",
+            "choices": [
+                {
+                    "id": 1,
+                    "label": "1",
+                    "dialogue": "Under bright Polaris, the field seems stable.",
+                    "proceed": "Fly",
+                    "offset": 0
+                },
+                {
+                    "id": 2,
+                    "label": "2",
+                    "dialogue": "Above the dark blue, waves distort the horizon.",
+                    "proceed": "Sail",
+                    "offset": 1
+                }
+            ],
+            "_setting": "Traffic light"
+        },
+        {
+            "id": 7,
+            "image_bg": "7_image_bg.webp",
+            "_setting": "A baseball field"
+        },
+        {
+            "id": 8,
+            "image_bg": "8_image_bg.webp",
+            "_setting": "A beach"
+        }
+    ]
+}
