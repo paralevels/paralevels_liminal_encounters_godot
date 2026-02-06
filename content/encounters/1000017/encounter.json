@@ -1,0 +1,71 @@
+{
+    "id": 1000017,
+    "title": "Racing Through the Rain",
+    "_character": "A man running in the rain",
+    "scenes": [
+        {
+            "id": 0,
+            "image_bg": "0_image_bg.webp",
+            "image_fg_center": "0_image_fg_center.webp",
+            "dialogue": "Sudden needles from the sky end calmness for the rush.",
+            "_outfit": "Gray suit",
+            "_setting": "Rainy street"
+        },
+        {
+            "id": 1,
+            "image_bg": "1_image_bg.webp",
+            "dialogue": "A white sheet of splashes pours over high roofs and broad streets.",
+            "_setting": "Rainy street"
+        },
+        {
+            "id": 2,
+            "image_bg": "2_image_bg.webp",
+            "dialogue": "Bodies wade through the pressure like intoxicated phantoms in joy.",
+            "_setting": "Rainy street"
+        },
+        {
+            "id": 3,
+            "image_bg": "3_image_bg.webp",
+            "image_fg_center": "3_image_fg_center.webp",
+            "dialogue": "Beads strike the face and the skin touches ice.",
+            "_outfit": "Gray suit",
+            "_setting": "Rainy street"
+        },
+        {
+            "id": 4,
+            "image_bg": "4_image_bg.webp",
+            "image_fg_center": "4_image_fg_center.webp",
+            "dialogue": "The walk home feels slow while the eyes stay mesmerized.",
+            "_outfit": "Gray suit",
+            "_setting": "Rainy street"
+        },
+        {
+            "id": 5,
+            "image_bg": "5_image_bg.webp",
+            "image_fg_center": "5_image_fg_center.webp",
+            "dialogue": "There’s no expression for this feeling to offer an outside friend.",
+            "_outfit": "Gray suit",
+            "_setting": "Rainy street"
+        },
+        {
+            "id": 6,
+            "image_bg": "6_image_bg.webp",
+            "image_fg_center": "6_image_fg_center.webp",
+            "dialogue": "There's no one dancing in the rain, and no cries of pain.",
+            "_outfit": "Gray suit",
+            "_setting": "Rainy street"
+        },
+        {
+            "id": 7,
+            "image_bg": "7_image_bg.webp",
+            "dialogue": "We're all under the same sky sensing the same coldness.",
+            "_setting": "Rainy street"
+        },
+        {
+            "id": 8,
+            "image_bg": "8_image_bg.webp",
+            "dialogue": "It is a state that connects us in a way no other does.",
+            "_setting": "Rainy street"
+        }
+    ]
+}
