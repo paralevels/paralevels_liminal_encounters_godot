@@ -1,0 +1,113 @@
+{
+    "id": 1000019,
+    "title": "View Over the Rooftop",
+    "_character": "A man on a rooftop",
+    "scenes": [
+        {
+            "id": 0,
+            "image_bg": "0_image_bg.webp",
+            "image_fg_center": "0_image_fg_center.webp",
+            "dialogue": "The city opens wide from above. Lights scatter without forming a message.",
+            "_outfit": "Blue suit",
+            "_setting": "Rooftop bar"
+        },
+        {
+            "id": 1,
+            "image_bg": "1_image_bg.webp",
+            "image_fg_center": "1_image_fg_center.webp",
+            "dialogue": "The edges of buildings soften at this height. What felt heavy below becomes part of a larger shape.",
+            "_outfit": "Blue suit",
+            "_setting": "View of city from the rooftop"
+        },
+        {
+            "id": 2,
+            "image_bg": "2_image_bg.webp",
+            "dialogue": "Traffic moves like distant currents. Sound arrives late and diluted.",
+            "_setting": "View of cars moving on the street"
+        },
+        {
+            "id": 3,
+            "image_bg": "3_image_bg.webp",
+            "image_fg_center": "3_image_fg_center.webp",
+            "dialogue": "From here, streets are suggestions. Choices look gentle when they are small enough.",
+            "_outfit": "Blue suit",
+            "_setting": "View of the streets from the rooftop"
+        },
+        {
+            "id": 4,
+            "image_bg": "4_image_bg.webp",
+            "dialogue": "The sky holds more space than expected. Even the clouds seem unburdened.",
+            "_setting": "View of the night sky"
+        },
+        {
+            "id": 5,
+            "image_bg": "5_image_bg.webp",
+            "dialogue": "Windows glow with lives continuing unseen. None ask to be understood.",
+            "_setting": "View of windows from the outside"
+        },
+        {
+            "id": 6,
+            "image_bg": "6_image_bg.webp",
+            "image_fg_center": "6_image_fg_center.webp",
+            "dialogue": "Standing still up here does not feel like stopping. It feels like allowing things to pass.",
+            "_outfit": "Blue suit",
+            "_setting": "Rooftop bar"
+        },
+        {
+            "id": 7,
+            "image_bg": "7_image_bg.webp",
+            "dialogue": "The horizon does not promise anything. Options remain open.\n  1. Wait to receive\n  2. Step into the unknown",
+            "choices": [
+                {
+                    "id": 1,
+                    "label": "1",
+                    "dialogue": "Patience can create calmness.",
+                    "proceed": "Be Patient",
+                    "offset": 0
+                },
+                {
+                    "id": 2,
+                    "label": "2",
+                    "dialogue": "Exploration can absorb uncertainty.",
+                    "proceed": "Explore",
+                    "offset": 1
+                }
+            ],
+            "_setting": "City horizon"
+        },
+        {
+            "id": 8,
+            "image_bg": "8_image_bg.webp",
+            "image_fg_center": "8_image_fg_center.webp",
+            "dialogue": "Stillness inside and outside crystalizes space.",
+            "offset": 1,
+            "_outfit": "Green sweatsuit",
+            "_setting": "Meditation room"
+        },
+        {
+            "id": 9,
+            "image_bg": "9_image_bg.webp",
+            "image_fg_center": "9_image_fg_center.webp",
+            "dialogue": "Movement can be delayed but not avoided.",
+            "_outfit": "Gray sweatsuit",
+            "_setting": "View of people jogging on the street"
+        },
+        {
+            "id": 10,
+            "image_bg": "10_image_bg.webp",
+            "image_fg_center": "10_image_fg_center.webp",
+            "dialogue": "Nothing ends at this height. The view simply widens.",
+            "_outfit": "Blue suit",
+            "_setting": "Rooftop bar"
+        },
+        {
+            "id": 11,
+            "image_bg": "11_image_bg.webp",
+            "image_fg_center": "11_image_fg_center.webp",
+            "dialogue": "The twilight is borderless. The way is endless.",
+            "proceed": "Continue",
+            "_outfit": "Blue suit",
+            "_setting": "View from the top of the rooftop bar"
+        }
+    ]
+}
