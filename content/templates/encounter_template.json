@@ -25,6 +25,7 @@
                 }
             ],
             "proceed": "",
+            "offset": 0,
             "_outfit": "",
             "_setting": ""
         },
@@ -34,6 +35,7 @@
             "image_fg_center": "1_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
+            "offset": 0,
             "_outfit": "",
             "_setting": ""
         },
@@ -43,6 +45,7 @@
             "image_fg_center": "2_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
+            "offset": 0,
             "_outfit": "",
             "_setting": ""
         },
@@ -52,6 +55,7 @@
             "image_fg_center": "3_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
+            "offset": 0,
             "_outfit": "",
             "_setting": ""
         },
@@ -61,6 +65,7 @@
             "image_fg_center": "4_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
+            "offset": 0,
             "_outfit": "",
             "_setting": ""
         },
@@ -70,6 +75,7 @@
             "image_fg_center": "5_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
+            "offset": 0,
             "_outfit": "",
             "_setting": ""
         },
@@ -79,6 +85,7 @@
             "image_fg_center": "6_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
+            "offset": 0,
             "_outfit": "",
             "_setting": ""
         },
@@ -88,6 +95,7 @@
             "image_fg_center": "7_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
+            "offset": 0,
             "_outfit": "",
             "_setting": ""
         },
@@ -97,6 +105,7 @@
             "image_fg_center": "8_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
+            "offset": 0,
             "_outfit": "",
             "_setting": ""
         },
@@ -106,6 +115,7 @@
             "image_fg_center": "9_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
+            "offset": 0,
             "_outfit": "",
             "_setting": ""
         },
@@ -115,6 +125,7 @@
             "image_fg_center": "10_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
+            "offset": 0,
             "_outfit": "",
             "_setting": ""
         },
@@ -124,6 +135,7 @@
             "image_fg_center": "11_image_fg_center.webp",
             "dialogue": "",
             "proceed": "",
+            "offset": 0,
             "_outfit": "",
             "_setting": ""
         }
