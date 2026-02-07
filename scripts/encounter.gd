@@ -191,6 +191,8 @@ func _show_scene():
 
 	# Reset offset
 	scene_offset = 0
+	if scene.get("offset", 0):
+		scene_offset = scene.get("offset")
 
 	# Delete old choices
 	_delete_choices()
