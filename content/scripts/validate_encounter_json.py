@@ -209,8 +209,22 @@ def validate_scene(scene, scene_index, total_scenes):
         if len(scene['proceed']) > 16:
             return False, f"Scene {scene_index}, scene {scene_index}: 'proceed' exceeds max length of 16 characters ({len(scene['proceed'])} characters)"
  
+    # Rule 6: offset may be absent, must be valid based on remaining scenes
+    if 'offset' in scene:
+        if not isinstance(scene['offset'], (int, float)):
+            return False, f"Scene {scene_index}: 'offset' must be a number"
 
-    # Rule 6: _outfit may be absent, but cannot be empty if present
+        # offset must be 1 less than number of scenes remaining
+        scenes_remaining = total_scenes - scene_index - 1
+        max_offset = max(0, scenes_remaining - 1)
+
+        if scene['offset'] > max_offset:
+            return False, f"Scene {scene_index}: 'offset' is {scene['offset']} but max allowed is {max_offset} (scenes remaining: {scenes_remaining})"
+
+        if scene['offset'] < 0:
+            return False, f"Scene {scene_index}: 'offset' cannot be negative"
+
+    # Rule 7: _outfit may be absent, but cannot be empty if present
     if '_outfit' in scene:
         if not isinstance(scene['_outfit'], str):
             return False, f"Scene {scene_index}: '_outfit' must be a string"
@@ -218,7 +232,7 @@ def validate_scene(scene, scene_index, total_scenes):
         if scene['_outfit'] == '':
             return False, f"Scene {scene_index}: '_outfit' cannot be an empty string"
 
-    # Rule 7: _setting is always present
+    # Rule 8: _setting is always present
     if '_setting' not in scene:
         return False, f"Scene {scene_index}: Missing required field '_setting'"
 
