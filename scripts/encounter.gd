@@ -327,7 +327,7 @@ func _on_choice_pressed(choice: EncounterDialogueChoice):
 	scene_offset = choice.choice_offset
 
 	# Update dialogue label text
-	if choice.choice_text:
+	if choice.choice_dialogue:
 		dialogue.text = choice.choice_dialogue
 
 	# Update proceed button text
