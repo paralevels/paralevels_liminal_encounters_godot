@@ -36,7 +36,7 @@
             "id": 4,
             "image_bg": "4_image_bg.webp",
             "image_fg_center": "4_image_fg_center.webp",
-            "dialogue": "Where do you think ideas go when they come inside?\n  1. They explore\n2.  They hide",
+            "dialogue": "Where do you think ideas go when they come inside?\n  1. They explore\n  2. They hide",
             "choices": [
                 {
                     "id": 1,
