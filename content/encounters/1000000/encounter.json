@@ -9,7 +9,7 @@
             "image_fg_center": "0_image_fg_center.webp",
             "dialogue": "Starting a new job feels like exploring a new dream. I keep walking into soft corridors filled with hazy smoke.",
             "_outfit": "Dark blue skirt suit",
-            "_setting": "In front of a restaurant during week day happy hour in the evening."
+            "_setting": "Office lobby near elevators"
         },
         {
             "id": 1,
@@ -56,7 +56,7 @@
             "image_fg_center": "4_image_fg_center.webp",
             "dialogue": "This city has been growing on me. I can walk the streets now and think of the city as my companion.",
             "_outfit": "Dark blue skirt suit",
-            "_setting": "In front of another restaurant during week day happy hour in the evening."
+            "_setting": "In front of a restaurant during week day happy hour in the evening."
            
         },
         {
