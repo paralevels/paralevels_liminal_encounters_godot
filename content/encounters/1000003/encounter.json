@@ -65,21 +65,6 @@
         {
             "id": 8,
             "image_bg": "8_image_bg.webp",
-            "_setting": "The inside of an empty bus in black and white."
-        },
-        {
-            "id": 9,
-            "image_bg": "9_image_bg.webp",
-            "_setting": "The previous bus stop in black and white."
-        },
-        {
-            "id": 10,
-            "image_bg": "10_image_bg.webp",
-            "_setting": "Under the previous the overhanging store sign in black and white."
-        },
-        {
-            "id": 11,
-            "image_bg": "11_image_bg.webp",
             "dialogue": "Eventually, all fragments are forgotten. The flow is all that lives on.",
             "_setting": "A close-up of a street lamp at night."
         }
