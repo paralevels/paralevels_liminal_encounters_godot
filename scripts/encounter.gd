@@ -265,7 +265,7 @@ func _on_proceed_pressed():
 	# for the next scene
 	previous_scene = current_scene
 	current_scene = next_scene + scene_offset
-	next_scene = next_scene + scene_offset + 1
+	next_scene = current_scene + 1
 	# Show to next scene
 	_show_scene()
 
