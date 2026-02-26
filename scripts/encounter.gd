@@ -83,6 +83,7 @@ func _load_encounter_data():
 	if file == null:
 		push_error("Failed to open encounter json: %s" % filename)
 		_go_to_main_menu()
+		return
 	var text := file.get_as_text()
 	var data : Variant = JSON.parse_string(text)
 	if data is Dictionary and data.has("scenes"):
@@ -98,6 +99,7 @@ func _load_encounter_data():
 	else:
 		push_error("Failed to load encounter data.")
 		_go_to_main_menu()
+		return
 
 func _save_data():
 	var save_data: Dictionary = \
