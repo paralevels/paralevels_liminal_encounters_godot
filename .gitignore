@@ -2,6 +2,6 @@
 .godot/
 /android/
 
-.DS_STORE
+.DS_Store
 *.uid
 *~
