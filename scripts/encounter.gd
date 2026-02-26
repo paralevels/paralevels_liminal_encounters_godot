@@ -53,6 +53,12 @@ var last_scene: int = -1     # Last scene array index
 var scene_offset: int = 0    # Scene array index offset
 
 var image_bg_scroll_state: int = IMAGE_BG_SCROLL_CENTER_STATE
+var has_image_fg_left_top: bool = false
+var has_image_fg_left: bool = false
+var has_image_fg_center_top: bool = false
+var has_image_fg_center: bool = false
+var has_image_fg_right_top: bool = false
+var has_image_fg_right: bool = false
 
 func _ready():
 	_ensure_user_content()
@@ -146,31 +152,50 @@ func _show_scene():
 	_update_scroll_button_states()
 
 	# Reset left, center, right foreground images
+	has_image_fg_left_top = false
+	has_image_fg_left = false
+	has_image_fg_center_top = false
+	has_image_fg_center = false
+	has_image_fg_right_top = false
+	has_image_fg_right = false
+
+	image_fg_left_top.texture = null
 	image_fg_left_top.visible = false
 	if scene.get("image_fg_left_top", ""):
 		image_fg_left_top.texture = _load_texture(scene["image_fg_left_top"])
+		has_image_fg_left_top = image_fg_left_top.texture != null
 
+	image_fg_center_top.texture = null
 	image_fg_center_top.visible = false
 	if scene.get("image_fg_center_top", ""):
 		image_fg_center_top.texture = _load_texture(scene["image_fg_center_top"])
-		image_fg_center_top.visible = true
+		has_image_fg_center_top = image_fg_center_top.texture != null
 
+	image_fg_right_top.texture = null
 	image_fg_right_top.visible = false
 	if scene.get("image_fg_right_top", ""):
 		image_fg_right_top.texture = _load_texture(scene["image_fg_right_top"])
+		has_image_fg_right_top = image_fg_right_top.texture != null
 
+	image_fg_left.texture = null
 	image_fg_left.visible = false
 	if scene.get("image_fg_left", ""):
 		image_fg_left.texture = _load_texture(scene["image_fg_left"])
+		has_image_fg_left = image_fg_left.texture != null
 
+	image_fg_center.texture = null
 	image_fg_center.visible = false
 	if scene.get("image_fg_center", ""):
 		image_fg_center.texture = _load_texture(scene["image_fg_center"])
-		image_fg_center.visible = true
+		has_image_fg_center = image_fg_center.texture != null
 
+	image_fg_right.texture = null
 	image_fg_right.visible = false
 	if scene.get("image_fg_right", ""):
 		image_fg_right.texture = _load_texture(scene["image_fg_right"])
+		has_image_fg_right = image_fg_right.texture != null
+
+	_update_image_fg_visible()
 
 	# Set dialogue text
 	dialogue.text = scene.get("dialogue", "")
@@ -300,12 +325,12 @@ func _update_scroll_button_states():
 	image_bg_scroll_right.disabled = (image_bg_scroll_state == IMAGE_BG_SCROLL_RIGHT_STATE)
 
 func _update_image_fg_visible():
-	image_fg_left_top.visible =   _get_image_fg_left_visible()
-	image_fg_left.visible =       _get_image_fg_left_visible()
-	image_fg_center_top.visible = _get_image_fg_center_visible()
-	image_fg_center.visible =     _get_image_fg_center_visible()
-	image_fg_right_top.visible =  _get_image_fg_right_visible()
-	image_fg_right.visible =      _get_image_fg_right_visible()
+	image_fg_left_top.visible =   _get_image_fg_left_visible() and has_image_fg_left_top
+	image_fg_left.visible =       _get_image_fg_left_visible() and has_image_fg_left
+	image_fg_center_top.visible = _get_image_fg_center_visible() and has_image_fg_center_top
+	image_fg_center.visible =     _get_image_fg_center_visible() and has_image_fg_center
+	image_fg_right_top.visible =  _get_image_fg_right_visible() and has_image_fg_right_top
+	image_fg_right.visible =      _get_image_fg_right_visible() and has_image_fg_right
 
 func _on_image_bg_scroll_left_pressed():
 	image_bg.set_position(_get_image_bg_scroll_position(IMAGE_BG_SCROLL_LEFT))
