@@ -188,9 +188,9 @@ def validate_scene(scene, scene_index, total_scenes):
                 if not isinstance(choice['offset'], (int, float)):
                     return False, f"Scene {scene_index}, choice {choice_index}: 'offset' must be a number"
 
-                # offset must be 1 less than number of scenes remaining
+                # offset must be <= number of scenes remaining
                 scenes_remaining = total_scenes - scene_index - 1
-                max_offset = max(0, scenes_remaining - 1)
+                max_offset = max(0, scenes_remaining)
 
                 if choice['offset'] > max_offset:
                     return False, f"Scene {scene_index}, choice {choice_index}: 'offset' is {choice['offset']} but max allowed is {max_offset} (scenes remaining: {scenes_remaining})"
@@ -214,9 +214,9 @@ def validate_scene(scene, scene_index, total_scenes):
         if not isinstance(scene['offset'], (int, float)):
             return False, f"Scene {scene_index}: 'offset' must be a number"
 
-        # offset must be 1 less than number of scenes remaining
+        # offset must be <= number of scenes remaining
         scenes_remaining = total_scenes - scene_index - 1
-        max_offset = max(0, scenes_remaining - 1)
+        max_offset = max(0, scenes_remaining)
 
         if scene['offset'] > max_offset:
             return False, f"Scene {scene_index}: 'offset' is {scene['offset']} but max allowed is {max_offset} (scenes remaining: {scenes_remaining})"
