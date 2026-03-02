@@ -31,13 +31,13 @@
             "image_fg_center": "3_image_fg_center.webp",
             "dialogue": "There are unreal places that resemble Neverland. Tasting salt beneath reflective bubbles can swap the never for the now.",
             "_outfit": "Blue suit",
-            "_setting": "A park with bubbles in the air"
+            "_setting": "Seaside with a rainbow"
         },
         {
             "id": 4,
             "image_bg": "4_image_bg.webp",
             "dialogue": "Is what I'm sensing fundamental, or downstream signals selling stories to readers? Between refills and new scenes, the answer fades before the stories do.",
-            "_setting": "A tray of oysters"
+            "_setting": "Ceiling lights"
         },
         {
             "id": 5,
@@ -64,7 +64,7 @@
         {
             "id": 8,
             "image_bg": "8_image_bg.webp",
-            "dialogue": "As light breaks through the window before time arrives, is this an awakening or another dream?",
+            "dialogue": "As light breaks through before time arrives, is this an awakening or another dream?",
             "_setting": "A large window with light coming through"
         }
     ]
