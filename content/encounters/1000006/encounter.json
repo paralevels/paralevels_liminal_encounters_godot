@@ -27,7 +27,7 @@
             "id": 3,
             "image_bg": "3_image_bg.webp",
             "image_fg_center": "3_image_fg_center.webp",
-            "dialogue": "When there are people, moving eyes, and fast feet, there's no control -- only rhythm.",
+            "dialogue": "When there are people, moving eyes, and fast feet, there's no control, only rhythm.",
             "_outfit": "Wine dress",
             "_setting": "The interior of a shopping mall with people"
         },
@@ -46,7 +46,7 @@
         {
             "id": 6,
             "image_bg": "6_image_bg.webp",
-            "dialogue": "I think purple mixes nicely into blue -- but why? Has the painting shifted me, or is there color on my glass?",
+            "dialogue": "I think purple mixes nicely into blue, but why? Has the painting shifted me, or is there color on my glass?",
             "_setting": "Up close on a glass of wine"
         },
         {
