@@ -82,7 +82,7 @@
             "dialogue": "Stillness inside and outside crystalizes space.",
             "offset": 1,
             "_outfit": "Green sweatsuit",
-            "_setting": "Meditation room"
+            "_setting": "Lounge"
         },
         {
             "id": 9,
@@ -90,7 +90,7 @@
             "image_fg_center": "9_image_fg_center.webp",
             "dialogue": "Movement can be delayed but not avoided.",
             "_outfit": "Gray sweatsuit",
-            "_setting": "View of people jogging on the street"
+            "_setting": "View of people on the street"
         },
         {
             "id": 10,
