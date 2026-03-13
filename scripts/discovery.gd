@@ -1,7 +1,6 @@
 extends Control
 
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
-const CONTENT_PATH := "user://content"
 const PACKAGE_ITEM_SCENE := preload("res://scenes/discovery_package_item.tscn")
 const PACKAGE_LIST_REMOTE_SRC := "https://paralevels.com/resources/data/le/catalogs/list.json"
 const PACKAGE_LIST := "MainContainer/Body/PackageList"
@@ -75,9 +74,8 @@ func _on_package_item_pressed(package: Dictionary) -> void:
 	DownloadManagerAutoload.queue_package(package)
 
 func _is_package_installed(catalog_file: String) -> bool:
-	if FileAccess.file_exists(CONTENT_PATH + "/catalogs/" + catalog_file):
-		return true
-	return false
+	return FileAccess.file_exists(
+		"{}/{}".format([Settings.USER_CONTENT_CATALOGS, catalog_file]))
 
 func _on_package_status_changed(pid: int, status: int):
 	var btn : DiscoveryPackageItem = get_node_or_null(
