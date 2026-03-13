@@ -3,11 +3,6 @@ extends Control
 class_name Encounter
 
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
-const ENCOUNTER_JSON := [
-	"res://content/encounters/%s/encounter.json",
-	"user://content/encounters/%s/encounter.json",
-]
-const ENCOUNTER_IMAGE_PATH := "content/encounters/%d/images"
 const CHOICE_WRAPPER := preload("res://scenes/encounter_dialogue_choice.tscn")
 const BUILT_IN_MAX_ID = 1000003
 
@@ -67,24 +62,27 @@ func _ready():
 	_setup_button_signals()
 	_show_scene()
 
-func _source() -> int:
-	# 4 encounters are built-in at source 0
-	# Others are downloaded to source 1
-	if encounter_id <= BUILT_IN_MAX_ID:
-		return 0
-	return 1
+func _is_built_in_encounter() -> bool:
+	return encounter_id <= BUILT_IN_MAX_ID
+
+func _encounter_dir() -> String:
+	if _is_built_in_encounter():
+		return Settings.RES_CONTENT_ENCOUNTERS
+	return Settings.USER_CONTENT_ENCOUNTERS
+
+func _encounter_json() -> String:
+	return "{}/{}/encounter.json".format([_encounter_dir(), encounter_id])
 
 func _ensure_user_content():
-	var path := "user://content/encounters"
 	var dir := DirAccess.open("user://")
 	if dir:
-		dir.make_dir_recursive(path)
+		dir.make_dir_recursive(Settings.USER_CONTENT_ENCOUNTERS)
 
 func _encounter_completed():
 	return current_scene > last_scene
 
 func _load_encounter_data():
-	var filename: String = ENCOUNTER_JSON[_source()] % encounter_id
+	var filename: String = _encounter_json()
 	var file := FileAccess.open(filename, FileAccess.READ)
 	if file == null:
 		push_error("Failed to open encounter json: %s" % filename)
@@ -241,16 +239,14 @@ func _show_scene():
 		proceed_button.visible = true
 
 func _load_texture(filename: String) -> Texture2D:
-	var root := "res://" if _source() == 0 else "user://"
-	var path := "{0}{1}/{2}".format(
-		[root, ENCOUNTER_IMAGE_PATH % encounter_id, filename])
+	var path := "{}/{}/images/{}".format([_encounter_dir(), encounter_id, filename])
 
-	if root == "res://":
+	if _is_built_in_encounter():
 		# Imported resource, safe to load
 		var tex := load(path)
 		return tex if tex is Texture2D else null
 
-	if root == "user://":
+	if not _is_built_in_encounter():
 		# Raw file on disk, load via Image
 		if not FileAccess.file_exists(path):
 			push_error("Image missing on disk: %s" % path)
