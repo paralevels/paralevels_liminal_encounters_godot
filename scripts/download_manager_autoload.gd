@@ -1,8 +1,5 @@
 extends Node
 
-const CONTENT_PATH := "user://content"
-const DOWNLOADS_PATH := "user://cache/downloads/packages"
-
 @onready var http_package: HTTPRequest = $HttpPackage
 
 signal package_status_changed(package_id: int, status: int)
@@ -26,9 +23,9 @@ func _ready():
 func _ensure_user_downloads_dir() -> void:
 	var dir := DirAccess.open("user://")
 	if dir:
-		dir.make_dir_recursive(CONTENT_PATH + "/catalogs")
-		dir.make_dir_recursive(CONTENT_PATH + "/encounters")
-		dir.make_dir_recursive(DOWNLOADS_PATH)
+		dir.make_dir_recursive(Settings.USER_CONTENT + "/catalogs")
+		dir.make_dir_recursive(Settings.USER_CONTENT + "/encounters")
+		dir.make_dir_recursive(Settings.USER_CACHE_DOWNLOADS_PACKAGES)
 
 func get_package_status(package_id: int) -> int:
 	if package_status.has(package_id):
@@ -66,7 +63,7 @@ func _is_package_in_queue(package_id: int) -> bool:
 	return false
 
 func _delete_cache(package_file: String) -> void:
-	var parent_dir := DirAccess.open(DOWNLOADS_PATH)
+	var parent_dir := DirAccess.open(Settings.USER_CACHE_DOWNLOADS_PACKAGES)
 	if parent_dir:
 		parent_dir.remove(package_file)
 
@@ -86,9 +83,8 @@ func _download_package() -> void:
 		_safe_fail(pid, STATUS_RETRY, "Invalid package %s" % package.get("package_url"))
 
 func _is_package_cached(package_file: String) -> bool:
-	if FileAccess.file_exists(DOWNLOADS_PATH + "/" + package_file):
-		return true
-	return false
+	return FileAccess.file_exists("{}/{}".format(
+		[Settings.USER_CACHE_DOWNLOADS_PACKAGES, package_file]))
 
 func _install_package(
 	res:      int,
@@ -104,7 +100,8 @@ func _install_package(
 	var package: Dictionary = downloads_queue[0]
 	var pid: int = int(package.get("id", -1))
 	var package_file: String = package.get("package_file")
-	var filepath: String = DOWNLOADS_PATH + "/" + package_file
+	var filepath: String = "{}/{}".format(
+		[Settings.USER_CACHE_DOWNLOADS_PACKAGES, package_file])
 	var file := FileAccess.open(filepath, FileAccess.WRITE)
 
 	if res != HTTPRequest.RESULT_SUCCESS or res_code < 200 or res_code >= 300:
@@ -124,7 +121,8 @@ func _install_package(
 
 func _extract_package(package: Dictionary) -> void:
 	var pid := int(package.get("id", -1))
-	var zip_path: String = DOWNLOADS_PATH + "/" + package.get("package_file", "")
+	var zip_path: String = "{}/{}".format(
+		[Settings.USER_CACHE_DOWNLOADS_PACKAGES, package.get("package_file", "")])
 	var zr := ZIPReader.new()
 	var err := zr.open(zip_path)
 	if err != OK:
@@ -268,10 +266,8 @@ func _read_manifest_from_zip(zr: ZIPReader, pid: int) -> Dictionary:
 
 func _map_package_rel_to_install_path(rel: String) -> String:
 	# Only allow these two roots. Everything else aborts.
-	if rel.begins_with("catalogs/"):
-		return CONTENT_PATH + "/" + rel
-	if rel.begins_with("encounters/"):
-		return CONTENT_PATH + "/" + rel
+	if rel.begins_with("catalogs/") or rel.begins_with("encounters/"):
+		return "{}/{}".format([Settings.USER_CONTENT, rel])
 	return ""
 
 func _ensure_parent_dir(full_path: String) -> void:
@@ -280,7 +276,8 @@ func _ensure_parent_dir(full_path: String) -> void:
 		dir.make_dir_recursive(full_path.get_base_dir())
 
 func _save_file_path(package_id: int) -> String:
-	return DOWNLOADS_PATH + "/download_%d.json" % package_id
+	return "{}/download_{}.json".format(
+		[Settings.USER_CACHE_DOWNLOADS_PACKAGES, package_id])
 
 func _write_save_file(package_id: int, status: int) -> void:
 	var file := FileAccess.open(_save_file_path(package_id), FileAccess.WRITE)

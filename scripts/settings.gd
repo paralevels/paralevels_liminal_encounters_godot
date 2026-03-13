@@ -15,6 +15,8 @@ const USER_DATA_SAVE := "user://data/save"
 const USER_CACHE := "user://cache"
 const USER_CACHE_PACKAGES := "user://cache/packages"
 const USER_CACHE_PACKAGES_IMAGES := "user://cache/packages/images"
+const USER_CACHE_DOWNLOADS := "user://cache/downloads"
+const USER_CACHE_DOWNLOADS_PACKAGES := "user://cache/downloads/packages"
 
 # Access Codes
 const CODE_NULL = 0
