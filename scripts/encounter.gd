@@ -9,6 +9,7 @@ const ENCOUNTER_JSON := [
 ]
 const ENCOUNTER_IMAGE_PATH := "content/encounters/%d/images"
 const CHOICE_WRAPPER := preload("res://scenes/encounter_dialogue_choice.tscn")
+const BUILT_IN_MAX_ID = 1000003
 
 # Image scroll control numbers
 const IMAGE_BG_SCROLL_LEFT_STATE = -1
@@ -69,7 +70,7 @@ func _ready():
 func _source() -> int:
 	# 4 encounters are built-in at source 0
 	# Others are downloaded to source 1
-	if encounter_id < 1000004:
+	if encounter_id <= BUILT_IN_MAX_ID:
 		return 0
 	return 1
 
