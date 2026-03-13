@@ -41,7 +41,7 @@ func _decorate_locked() -> void:
 	return
 
 func _is_encounter_installed() -> bool:
-	return FileAccess.file_exists("user://content/encounters/%d" % encounter_id)
+	return FileAccess.file_exists("user://content/encounters/%d/encounter.json" % encounter_id)
 
 func setup_from_data(data: Dictionary) -> void:
 	encounter_id     = data.get("id", -1)
@@ -50,7 +50,7 @@ func setup_from_data(data: Dictionary) -> void:
 	name = "encounter_%d" % encounter_id
 	title_label.text = encounter_title
 
-	if  not _is_encounter_installed() and encounter_code == Settings.CODE_DOWNLOAD_PAID:
+	if not _is_encounter_installed() and encounter_code == Settings.CODE_DOWNLOAD_PAID:
 		# Show locked status if payment required
 		_decorate_locked()
 	elif not _is_encounter_installed() and encounter_code == Settings.CODE_DOWNLOAD_FREE:
