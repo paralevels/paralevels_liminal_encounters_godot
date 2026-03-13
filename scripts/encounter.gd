@@ -67,10 +67,9 @@ func _ready():
 	_show_scene()
 
 func _source() -> int:
-	# Encounter contents are divided by ID number range
-	# 1000000 to 2000000 for built-in
-	# Over 2000000 for extension packets
-	if encounter_id < 2000000:
+	# 4 encounters are built-in at source 0
+	# Others are downloaded to source 1
+	if encounter_id < 1000004:
 		return 0
 	return 1
 
