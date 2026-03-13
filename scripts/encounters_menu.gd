@@ -33,7 +33,7 @@ func _load_data() -> void:
 	catalogs.append({
 		"id"    : SHOW_ALL_ID,
 		"title" : "Show All",
-		"locked": false,
+		"code"  : 0,
 		"encounters": [],
 	})
 	# Load catalogs directory
@@ -56,7 +56,7 @@ func _load_data() -> void:
 						catalogs.append({
 							"id":      int(data.get("id", -1)),
 							"title":   str(data.get("title", "Untitled")),
-							"locked": bool(data.get("locked", false)),
+							"code":    int(data.get("code", Settings.CODE_DOWNLOAD_FREE)),
 						})
 						# Then encounters under catalog
 						catalogs[-1]["encounters"] = []
@@ -65,7 +65,7 @@ func _load_data() -> void:
 								var e: Dictionary = {
 									"id":      int(encounter.get("id", -1)),
 									"title":   str(encounter.get("title", "Untitled")),
-									"locked": bool(encounter.get("locked", false)),
+									"code":    int(encounter.get("code", Settings.CODE_DOWNLOAD_FREE)),
 								}
 								catalogs[-1]["encounters"].append(e)
 					else:
@@ -117,7 +117,7 @@ func _on_catalog_item_pressed(item: CatalogsMenuItem) -> void:
 
 func _on_encounter_item_pressed(item: EncountersMenuItem) -> void:
 	# Encounters menu item pressed
-	if item.encounter_locked:
+	if item.encounter_code == Settings.CODE_DOWNLOAD_PAID:
 		# Encounter is locked, switch to discovery scene to unlock
 		get_tree().change_scene_to_file(DISCOVERY_SCENE)
 	else:

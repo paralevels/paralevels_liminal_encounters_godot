@@ -12,7 +12,7 @@ const CACHE_PATH := "user://cache/packages/images"
 @onready var http_image: HTTPRequest = $HttpImage
 
 var package_id    : int = -1
-var locked        : bool = false
+var code          : int = -1
 var title         : String = ""
 var description   : String = ""
 var catalog_file  : String = ""
@@ -111,19 +111,22 @@ func _decorate_status() -> void:
 			status_label.add_theme_color_override("font_color", Settings.COMPLETE_PURPLE)
 			disabled = true
 
+func _is_locked():
+	return code == Settings.CODE_DOWNLOAD_PAID
+
 func _on_unlock_pressed():
 	push_warning("Unlocked pressed")
 
 func set_package_status(status: int) -> void:
 	package_status = status
-	if package_status == 4 and locked:
+	if package_status == 4 and _is_locked():
 		# Visible if INSTALLED and locked
 		unlock_button.visible = true
 	_decorate_status()
 
 func setup_from_data(pack: Dictionary) -> void:
 	package_id   = int(pack.get("id", -1))
-	locked       = pack.get("locked", false)
+	code         = pack.get("code", Settings.CODE_DOWNLOAD_FREE)
 	title        = pack.get("title", "Untitled")
 	description  = pack.get("description", "")
 	catalog_file = pack.get("catalog_file", "")
