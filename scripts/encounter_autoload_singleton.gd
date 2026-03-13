@@ -7,13 +7,12 @@ var CURRENT_CATALOG_ID : int = 0
 var CURRENT_ENCOUNTER_ID: int = -1
 
 func _ensure_save_dir():
-	var path := "user://data/save"
 	var dir := DirAccess.open("user://")
 	if dir:
-		dir.make_dir_recursive(path)
+		dir.make_dir_recursive(Settings.USER_DATA_SAVE)
 
 func _save_file_path(key: String) -> String:
-	return "user://data/save/%s.json" % key
+	return "{}/{}.json".format([Settings.USER_DATA_SAVE, key])
 
 func _create_save_file(key: String) -> void:
 	_ensure_save_dir()
