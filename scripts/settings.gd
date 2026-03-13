@@ -11,6 +11,11 @@ const USER_CONTENT_ENCOUNTERS := "user://content/encounters"
 # Save directory
 const USER_DATA_SAVE := "user://data/save"
 
+# Cache directory
+const USER_CACHE := "user://cache"
+const USER_CACHE_PACKAGES := "user://cache/packages"
+const USER_CACHE_PACKAGES_IMAGES := "user://cache/packages/images"
+
 # Access Codes
 const CODE_NULL = 0
 const CODE_INCLUDED_FREE = 100

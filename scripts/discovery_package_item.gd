@@ -2,8 +2,6 @@ extends Button
 
 class_name DiscoveryPackageItem
 
-const CACHE_PATH := "user://cache/packages/images"
-
 @onready var thumbnail: TextureRect = $MarginContainer/Thumbnail
 @onready var title_label: Label = $MarginContainer/LabelContainer/TitleLabel
 @onready var desc_label: Label = $MarginContainer/LabelContainer/DescLabel
@@ -21,6 +19,7 @@ var image_file    : String = ""
 var catalog_url   : String = ""
 var package_url   : String = ""
 var image_url     : String = ""
+var cached_image  : String = ""
 var version       : String = ""
 var package_status: int = 0 # See _decorate_status()
 
@@ -32,7 +31,7 @@ func _ready():
 func _ensure_user_cache_dir() -> void:
 	var dir := DirAccess.open("user://")
 	if dir:
-		dir.make_dir_recursive(CACHE_PATH)
+		dir.make_dir_recursive(Settings.USER_CACHE_PACKAGES_IMAGES)
 
 func _cache_image():
 	if image_url == "":
@@ -51,14 +50,12 @@ func _on_cache_image_request_completed(
 		response_code < 200 or response_code >= 300:
 		return
 
-	var cached_image = CACHE_PATH + "/" + image_file
 	var file := FileAccess.open(cached_image, FileAccess.WRITE)
 	file.store_buffer(body)
 	file.close()
 	_place_thumbnail()
 
 func _place_thumbnail():
-	var cached_image = CACHE_PATH + "/" + image_file
 	var bytes: PackedByteArray = FileAccess.get_file_as_bytes(cached_image)
 	var image = Image.new()
 	# Try webp, png, and jpg formats
@@ -142,7 +139,7 @@ func setup_from_data(pack: Dictionary) -> void:
 	_decorate_status()
 	
 	# Download, cache thumbnail if file does not exist
-	var cached_image = CACHE_PATH + "/" + image_file
+	cached_image = "{}/{}".format([Settings.USER_CACHE_PACKAGES_IMAGES, image_file])
 	if not FileAccess.file_exists(cached_image):
 		_cache_image()
 	else:
