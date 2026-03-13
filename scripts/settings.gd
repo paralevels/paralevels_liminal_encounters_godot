@@ -8,6 +8,9 @@ const USER_CONTENT_CATALOGS := "user://content/catalogs"
 const RES_CONTENT_ENCOUNTERS := "res://content/encounters"
 const USER_CONTENT_ENCOUNTERS := "user://content/encounters"
 
+# Save directory
+const USER_DATA_SAVE := "user://data/save"
+
 # Access Codes
 const CODE_NULL = 0
 const CODE_INCLUDED_FREE = 100
