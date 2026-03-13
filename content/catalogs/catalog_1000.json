@@ -1,127 +1,127 @@
 {
     "id": 1000,
     "title": "A Way In The Twilight",
-    "locked": false,
+    "code": 100,
     "encounters": [
         {
             "id": 1000000,
             "catalog_id": 1000,
             "title": "Another Beginning",
-            "locked": false
+            "code": 100
         },
         {
             "id": 1000001,
             "catalog_id": 1000,
             "title": "Between Steps",
-            "locked": false
+            "code": 100
         },
         {
             "id": 1000002,
             "catalog_id": 1000,
             "title": "Change of Pace",
-            "locked": false
+            "code": 100
         },
         {
             "id": 1000003,
             "catalog_id": 1000,
             "title": "Drifting With Smoke",
-            "locked": false
+            "code": 100
         },
         {
             "id": 1000004,
             "catalog_id": 1000,
             "title": "Evening Wake",
-            "locked": false
+            "code": 101
         },
         {
             "id": 1000005,
             "catalog_id": 1000,
             "title": "Forgetting Dreams",
-            "locked": false
+            "code": 101
         },
         {
             "id": 1000006,
             "catalog_id": 1000,
             "title": "Glass in the Reflection",
-            "locked": false
+            "code": 101
         },
         {
             "id": 1000007,
             "catalog_id": 1000,
             "title": "Hollow Whisper",
-            "locked": false
+            "code": 101
         },
         {
             "id": 1000008,
             "catalog_id": 1000,
             "title": "Invisible Shadows",
-            "locked": false
+            "code": 101
         },
         {
             "id": 1000009,
             "catalog_id": 1000,
             "title": "Jane, Joe, and Jester",
-            "locked": false
+            "code": 101
         },
         {
             "id": 1000010,
             "catalog_id": 1000,
             "title": "Kindness In the Machine",
-            "locked": false
+            "code": 101
         },
         {
             "id": 1000011,
             "catalog_id": 1000,
             "title": "Lucid Under the Rainbow",
-            "locked": false
+            "code": 101
         },
         {
             "id": 1000012,
             "catalog_id": 1000,
             "title": "Monastic Drunk",
-            "locked": false
+            "code": 101
         },
         {
             "id": 1000013,
             "catalog_id": 1000,
             "title": "Neverland on Broadway",
-            "locked": false
+            "code": 101
         },
         {
             "id": 1000014,
             "catalog_id": 1000,
             "title": "One Way Stairs",
-            "locked": false
+            "code": 101
         },
         {
             "id": 1000015,
             "catalog_id": 1000,
             "title": "Passing Perfume",
-            "locked": false
+            "code": 101
         },
         {
             "id": 1000016,
             "catalog_id": 1000,
             "title": "Quarter to Crying",
-            "locked": false
+            "code": 102
         },
         {
             "id": 1000017,
             "catalog_id": 1000,
             "title": "Racing Through the Rain",
-            "locked": false
+            "code": 102
         },
         {
             "id": 1000018,
             "catalog_id": 1000,
             "title": "Under the Lamp",
-            "locked": false
+            "code": 102
         },
         {
             "id": 1000019,
             "catalog_id": 1000,
             "title": "View Over the Rooftop",
-            "locked": false
+            "code": 102
         }
     ]
 }

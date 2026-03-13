@@ -7,7 +7,7 @@ class_name CatalogsMenuItem
 
 var catalog_id: int
 var catalog_title: String
-var catalog_locked: bool
+var catalog_code: int
 
 func _decorate_locked() -> void:
 	status_label.visible = true
@@ -18,7 +18,8 @@ func _decorate_locked() -> void:
 func setup_from_data(data: Dictionary) -> void:
 	catalog_id     = data.get("id", -1)
 	catalog_title  = data.get("title", "Untitled")
-	catalog_locked = data.get("locked", false)
+	catalog_code   = data.get("code", Settings.CODE_DOWNLOAD_FREE)
+	catalog_locked = catalog_code == Settings.CODE_DOWNLOAD_PAID
 	name = "catalog_%d" % catalog_id
 	title_label.text = catalog_title
 	status_label.visible = false

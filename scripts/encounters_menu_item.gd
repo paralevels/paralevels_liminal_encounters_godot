@@ -7,7 +7,7 @@ class_name EncountersMenuItem
 
 var encounter_id: int
 var encounter_title: String
-var encounter_locked: bool
+var encounter_code: int
 
 func _get_encounter_status() -> int:
 	var key: String ="encounter_%d" % encounter_id
@@ -38,7 +38,8 @@ func _decorate_locked() -> void:
 func setup_from_data(data: Dictionary) -> void:
 	encounter_id     = data.get("id", -1)
 	encounter_title  = data.get("title", "Untitled")
-	encounter_locked = data.get("locked", false)
+	encounter_code   = data.get("code", Settings.CODE_DOWNLOAD_FREE)
+	encounter_locked = encounter_code == Settings.CODE_DOWNLOAD_PAID
 	name = "encounter_%d" % encounter_id
 	title_label.text = encounter_title
 
