@@ -1,6 +1,5 @@
 extends Control
 
-const CATALOGS_DIR := ["res://content/catalogs", "user://content/catalogs"]
 const CATALOGS_ITEM_SCENE := preload("res://scenes/catalogs_menu_item.tscn")
 const ENCOUNTERS_ITEM_SCENE := preload("res://scenes/encounters_menu_item.tscn")
 const ENCOUNTER_SCENE := "res://scenes/encounter.tscn"
@@ -21,21 +20,14 @@ func _ready():
 	current_catalog.pressed.connect(_on_current_catalog_pressed)
 	portal_button.pressed.connect(_on_portal_pressed)
 
-func _ensure_user_content_catalogs_dir():
-	var path := "user://content/catalogs"
+func _ensure_user_content_dir():
 	var dir := DirAccess.open("user://")
 	if dir:
-		dir.make_dir_recursive(path)
-
-func _ensure_user_content_encounters_dir():
-	var path := "user://content/encounters"
-	var dir := DirAccess.open("user://")
-	if dir:
-		dir.make_dir_recursive(path)
+		dir.make_dir_recursive(Settings.USER_CONTENT_CATALOGS)
+		dir.make_dir_recursive(Settings.USER_CONTENT_ENCOUNTERS)
 
 func _load_data() -> void:
-	_ensure_user_content_catalogs_dir()
-	_ensure_user_content_encounters_dir()
+	_ensure_user_content_dir()
 	# Prepend "Show All"
 	catalogs.append({
 		"id"    : SHOW_ALL_ID,
@@ -44,7 +36,7 @@ func _load_data() -> void:
 		"encounters": [],
 	})
 	# Load catalogs directory
-	for c_dir in CATALOGS_DIR:
+	for c_dir in [Settings.RES_CONTENT_CATALOGS, Settings.USER_CONTENT_CATALOGS]:
 		var dir := DirAccess.open(c_dir)
 		if not dir:
 			push_error("Catalogs directory not found: %s" % c_dir)
