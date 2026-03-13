@@ -50,12 +50,15 @@ func setup_from_data(data: Dictionary) -> void:
 	name = "encounter_%d" % encounter_id
 	title_label.text = encounter_title
 
-	if not _is_encounter_installed() and encounter_code == Settings.CODE_DOWNLOAD_PAID:
-		# Show locked status if payment required
-		_decorate_locked()
-	elif not _is_encounter_installed() and encounter_code == Settings.CODE_DOWNLOAD_FREE:
-		# Show install status if download required
-		_decorate_install()
-	else:
-		# Show normal status
-		_decorate_status()
+	if not _is_encounter_installed():
+		if encounter_code == Settings.CODE_DOWNLOAD_PAID:
+			# Show locked status if payment required
+			_decorate_locked()
+			return
+		elif encounter_code == Settings.CODE_DOWNLOAD_FREE:
+			# Show install status if download required
+			_decorate_install()
+			return
+
+	# Show normal status
+	_decorate_status()
