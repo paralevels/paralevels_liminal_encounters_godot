@@ -41,7 +41,8 @@ func _decorate_locked() -> void:
 	return
 
 func _is_encounter_installed() -> bool:
-	return FileAccess.file_exists("user://content/encounters/%d/encounter.json" % encounter_id)
+	return FileAccess.file_exists("{}/{}/encounter.json".format(
+		[Settings.USER_CONTENT_ENCOUNTERS, encounter_id]))
 
 func setup_from_data(data: Dictionary) -> void:
 	encounter_id     = data.get("id", -1)
