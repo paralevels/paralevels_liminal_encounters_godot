@@ -25,7 +25,7 @@ def validate_encounter(encounter, encounter_index, parent_id):
         return False, f"Encounter at index {encounter_index} must be an object"
     
     # Rule 1: All fields must be present
-    required_fields = ['id', 'catalog_id', 'title', 'locked']
+    required_fields = ['id', 'catalog_id', 'title', 'code']
     missing_fields = [field for field in required_fields if field not in encounter]
     
     if missing_fields:
@@ -41,8 +41,8 @@ def validate_encounter(encounter, encounter_index, parent_id):
     if not isinstance(encounter['title'], str):
         return False, f"Encounter {encounter_index}: 'title' must be a string, got {type(encounter['title']).__name__}"
     
-    if not isinstance(encounter['locked'], bool):
-        return False, f"Encounter {encounter_index}: 'locked' must be a boolean, got {type(encounter['locked']).__name__}"
+    if not isinstance(encounter['code'], (int, float)):
+        return False, f"Encounter {encounter_index}: 'code' must be a number, got {type(encounter['code']).__name__}"
     
     # Validate that fields are not empty (for string fields)
     if encounter['title'] == '':
@@ -74,7 +74,7 @@ def validate_data_model(data):
     {
         "id": <number>,
         "title": <string>,
-        "locked": <boolean>,
+        "code": <number>,
         "encounters": <array>
     }
     
@@ -89,7 +89,7 @@ def validate_data_model(data):
         return False, "Root element must be an object, not an array or primitive"
     
     # Rule 1: All fields must be present
-    required_fields = ['id', 'title', 'locked', 'encounters']
+    required_fields = ['id', 'title', 'code', 'encounters']
     missing_fields = [field for field in required_fields if field not in data]
     
     if missing_fields:
@@ -102,8 +102,8 @@ def validate_data_model(data):
     if not isinstance(data['title'], str):
         return False, f"Field 'title' must be a string, got {type(data['title']).__name__}"
     
-    if not isinstance(data['locked'], bool):
-        return False, f"Field 'locked' must be a boolean, got {type(data['locked']).__name__}"
+    if not isinstance(data['code'], (int, float)):
+        return False, f"Field 'code' must be a number, got {type(data['code']).__name__}"
     
     if not isinstance(data['encounters'], list):
         return False, f"Field 'encounters' must be an array, got {type(data['encounters']).__name__}"
@@ -188,7 +188,7 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         print("Usage: python validate_encounters.py <path_to_json_file> [--validate-model]")
         print("\nOptions:")
-        print("  --validate-model    Also validate against data model (id, title, locked, encounters)")
+        print("  --validate-model    Also validate against data model (id, title, code, encounters)")
         sys.exit(1)
     
     # Check for flags
