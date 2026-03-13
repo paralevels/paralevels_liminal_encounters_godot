@@ -39,11 +39,12 @@ func setup_from_data(data: Dictionary) -> void:
 	encounter_id     = data.get("id", -1)
 	encounter_title  = data.get("title", "Untitled")
 	encounter_code   = data.get("code", Settings.CODE_DOWNLOAD_FREE)
-	encounter_locked = encounter_code == Settings.CODE_DOWNLOAD_PAID
 	name = "encounter_%d" % encounter_id
 	title_label.text = encounter_title
 
-	if encounter_locked:
+	# Show locked status if payment required,
+	# else show normal status
+	if encounter_code == Settings.CODE_DOWNLOAD_PAID:
 		_decorate_locked()
 	else:
 		_decorate_status()
