@@ -1,5 +1,13 @@
 extends Node
 
+# Content directory
+const RES_CONTENT := "res://content"
+const USER_CONTENT := "user://content"
+const RES_CONTENT_CATALOGS := "res://content/catalogs"
+const USER_CONTENT_CATALOGS := "user://content/catalogs"
+const RES_CONTENT_ENCOUNTERS := "res://content/encounters"
+const USER_CONTENT_ENCOUNTERS := "user://content/encounters"
+
 # Access Codes
 const CODE_NULL = 0
 const CODE_INCLUDED_FREE = 100
