@@ -83,7 +83,7 @@ func _download_package() -> void:
 		_safe_fail(pid, STATUS_RETRY, "Invalid package %s" % package.get("package_url"))
 
 func _is_package_cached(package_file: String) -> bool:
-	return FileAccess.file_exists("{}/{}".format(
+	return FileAccess.file_exists("{0}/{1}".format(
 		[Settings.USER_CACHE_DOWNLOADS_PACKAGES, package_file]))
 
 func _install_package(
@@ -100,7 +100,7 @@ func _install_package(
 	var package: Dictionary = downloads_queue[0]
 	var pid: int = int(package.get("id", -1))
 	var package_file: String = package.get("package_file")
-	var filepath: String = "{}/{}".format(
+	var filepath: String = "{0}/{1}".format(
 		[Settings.USER_CACHE_DOWNLOADS_PACKAGES, package_file])
 	var file := FileAccess.open(filepath, FileAccess.WRITE)
 
@@ -121,7 +121,7 @@ func _install_package(
 
 func _extract_package(package: Dictionary) -> void:
 	var pid := int(package.get("id", -1))
-	var zip_path: String = "{}/{}".format(
+	var zip_path: String = "{0}/{1}".format(
 		[Settings.USER_CACHE_DOWNLOADS_PACKAGES, package.get("package_file", "")])
 	var zr := ZIPReader.new()
 	var err := zr.open(zip_path)
@@ -267,7 +267,7 @@ func _read_manifest_from_zip(zr: ZIPReader, pid: int) -> Dictionary:
 func _map_package_rel_to_install_path(rel: String) -> String:
 	# Only allow these two roots. Everything else aborts.
 	if rel.begins_with("catalogs/") or rel.begins_with("encounters/"):
-		return "{}/{}".format([Settings.USER_CONTENT, rel])
+		return "{0}/{1}".format([Settings.USER_CONTENT, rel])
 	return ""
 
 func _ensure_parent_dir(full_path: String) -> void:
@@ -276,7 +276,7 @@ func _ensure_parent_dir(full_path: String) -> void:
 		dir.make_dir_recursive(full_path.get_base_dir())
 
 func _save_file_path(package_id: int) -> String:
-	return "{}/download_{}.json".format(
+	return "{0}/download_{1}.json".format(
 		[Settings.USER_CACHE_DOWNLOADS_PACKAGES, package_id])
 
 func _write_save_file(package_id: int, status: int) -> void:

@@ -139,7 +139,7 @@ func setup_from_data(pack: Dictionary) -> void:
 	_decorate_status()
 	
 	# Download, cache thumbnail if file does not exist
-	cached_image = "{}/{}".format([Settings.USER_CACHE_PACKAGES_IMAGES, image_file])
+	cached_image = "{0}/{1}".format([Settings.USER_CACHE_PACKAGES_IMAGES, image_file])
 	if not FileAccess.file_exists(cached_image):
 		_cache_image()
 	else:

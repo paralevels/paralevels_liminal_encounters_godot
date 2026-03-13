@@ -12,7 +12,7 @@ func _ensure_save_dir():
 		dir.make_dir_recursive(Settings.USER_DATA_SAVE)
 
 func _save_file_path(key: String) -> String:
-	return "{}/{}.json".format([Settings.USER_DATA_SAVE, key])
+	return "{0}/{1}.json".format([Settings.USER_DATA_SAVE, key])
 
 func _create_save_file(key: String) -> void:
 	_ensure_save_dir()

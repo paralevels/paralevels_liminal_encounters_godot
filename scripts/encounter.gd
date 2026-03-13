@@ -71,7 +71,7 @@ func _encounter_dir() -> String:
 	return Settings.USER_CONTENT_ENCOUNTERS
 
 func _encounter_json() -> String:
-	return "{}/{}/encounter.json".format([_encounter_dir(), encounter_id])
+	return "{0}/{1}/encounter.json".format([_encounter_dir(), encounter_id])
 
 func _ensure_user_content():
 	var dir := DirAccess.open("user://")
@@ -239,7 +239,7 @@ func _show_scene():
 		proceed_button.visible = true
 
 func _load_texture(filename: String) -> Texture2D:
-	var path := "{}/{}/images/{}".format([_encounter_dir(), encounter_id, filename])
+	var path := "{0}/{1}/images/{2}".format([_encounter_dir(), encounter_id, filename])
 
 	if _is_built_in_encounter():
 		# Imported resource, safe to load

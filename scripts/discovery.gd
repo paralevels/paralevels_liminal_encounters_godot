@@ -75,7 +75,7 @@ func _on_package_item_pressed(package: Dictionary) -> void:
 
 func _is_package_installed(catalog_file: String) -> bool:
 	return FileAccess.file_exists(
-		"{}/{}".format([Settings.USER_CONTENT_CATALOGS, catalog_file]))
+		"{0}/{1}".format([Settings.USER_CONTENT_CATALOGS, catalog_file]))
 
 func _on_package_status_changed(pid: int, status: int):
 	var btn : DiscoveryPackageItem = get_node_or_null(
