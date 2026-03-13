@@ -1,6 +1,7 @@
 extends Node
 
 # Access Codes
+const CODE_NULL = 0
 const CODE_INCLUDED_FREE = 100
 const CODE_DOWNLOAD_FREE = 101
 const CODE_DOWNLOAD_PAID = 102

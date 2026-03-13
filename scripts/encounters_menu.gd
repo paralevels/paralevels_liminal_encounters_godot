@@ -33,7 +33,7 @@ func _load_data() -> void:
 	catalogs.append({
 		"id"    : SHOW_ALL_ID,
 		"title" : "Show All",
-		"code"  : 0,
+		"code"  : Settings.CODE_NULL,
 		"encounters": [],
 	})
 	# Load catalogs directory
