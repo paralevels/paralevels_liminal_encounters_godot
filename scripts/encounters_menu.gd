@@ -27,8 +27,15 @@ func _ensure_user_content_catalogs_dir():
 	if dir:
 		dir.make_dir_recursive(path)
 
+func _ensure_user_content_encounters_dir():
+	var path := "user://content/encounters"
+	var dir := DirAccess.open("user://")
+	if dir:
+		dir.make_dir_recursive(path)
+
 func _load_data() -> void:
 	_ensure_user_content_catalogs_dir()
+	_ensure_user_content_encounters_dir()
 	# Prepend "Show All"
 	catalogs.append({
 		"id"    : SHOW_ALL_ID,

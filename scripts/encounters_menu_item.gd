@@ -30,10 +30,18 @@ func _decorate_status() -> void:
 			status_label.text = "COMPLETED"
 			status_label.add_theme_color_override("font_color", Settings.COMPLETE_PURPLE)
 
+func _decorate_install() -> void:
+	status_label.text = "INSTALL"
+	status_label.add_theme_color_override("font_color", Settings.ACTION_GREEN)
+	return
+
 func _decorate_locked() -> void:
 	status_label.text = "LOCKED"
 	status_label.add_theme_color_override("font_color", Settings.LOCKED_GRAY)
 	return
+
+func _is_encounter_installed() -> bool:
+	return FileAccess.file_exists("user://content/encounters/%d" % encounter_id)
 
 func setup_from_data(data: Dictionary) -> void:
 	encounter_id     = data.get("id", -1)
@@ -42,9 +50,12 @@ func setup_from_data(data: Dictionary) -> void:
 	name = "encounter_%d" % encounter_id
 	title_label.text = encounter_title
 
-	# Show locked status if payment required,
-	# else show normal status
-	if encounter_code == Settings.CODE_DOWNLOAD_PAID:
+	if  not _is_encounter_installed() and encounter_code == Settings.CODE_DOWNLOAD_PAID:
+		# Show locked status if payment required
 		_decorate_locked()
+	elif not _is_encounter_installed() and encounter_code == Settings.CODE_DOWNLOAD_FREE:
+		# Show install status if download required
+		_decorate_install()
 	else:
+		# Show normal status
 		_decorate_status()
