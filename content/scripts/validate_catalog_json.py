@@ -43,6 +43,10 @@ def validate_encounter(encounter, encounter_index, parent_id):
     
     if not isinstance(encounter['code'], (int, float)):
         return False, f"Encounter {encounter_index}: 'code' must be a number, got {type(encounter['code']).__name__}"
+
+    valid_codes = {100, 101, 102}
+    if encounter['code'] not in valid_codes:
+        return False, f"Encounter {encounter_index}: 'code' has an invalid value {encounter['code']}. Valid codes are {sorted(list(valid_codes))}."
     
     # Validate that fields are not empty (for string fields)
     if encounter['title'] == '':
@@ -104,6 +108,10 @@ def validate_data_model(data):
     
     if not isinstance(data['code'], (int, float)):
         return False, f"Field 'code' must be a number, got {type(data['code']).__name__}"
+
+    valid_codes = {100, 101, 102}
+    if data['code'] not in valid_codes:
+        return False, f"Field 'code' has an invalid value {data['code']}. Valid codes are {sorted(list(valid_codes))}."
     
     if not isinstance(data['encounters'], list):
         return False, f"Field 'encounters' must be an array, got {type(data['encounters']).__name__}"
