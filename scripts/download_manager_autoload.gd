@@ -23,8 +23,8 @@ func _ready():
 func _ensure_user_downloads_dir() -> void:
 	var dir := DirAccess.open("user://")
 	if dir:
-		dir.make_dir_recursive(Settings.USER_CONTENT + "/catalogs")
-		dir.make_dir_recursive(Settings.USER_CONTENT + "/encounters")
+		dir.make_dir_recursive(Settings.USER_CONTENT_CATALOGS)
+		dir.make_dir_recursive(Settings.USER_CONTENT_ENCOUNTERS)
 		dir.make_dir_recursive(Settings.USER_CACHE_DOWNLOADS_PACKAGES)
 
 func get_package_status(package_id: int) -> int:

@@ -1,22 +1,22 @@
 extends Node
 
 # Content directory
-const RES_CONTENT := "res://content"
-const USER_CONTENT := "user://content"
-const RES_CONTENT_CATALOGS := "res://content/catalogs"
-const USER_CONTENT_CATALOGS := "user://content/catalogs"
-const RES_CONTENT_ENCOUNTERS := "res://content/encounters"
-const USER_CONTENT_ENCOUNTERS := "user://content/encounters"
+const RES_CONTENT             := "res://content"
+const RES_CONTENT_CATALOGS    := RES_CONTENT + "/catalogs"
+const RES_CONTENT_ENCOUNTERS  := RES_CONTENT + "/encounters"
+const USER_CONTENT            := "user://content"
+const USER_CONTENT_CATALOGS   := USER_CONTENT + "/catalogs"
+const USER_CONTENT_ENCOUNTERS := USER_CONTENT + "/encounters"
 
 # Save directory
 const USER_DATA_SAVE := "user://data/save"
 
 # Cache directory
-const USER_CACHE := "user://cache"
-const USER_CACHE_PACKAGES := "user://cache/packages"
-const USER_CACHE_PACKAGES_IMAGES := "user://cache/packages/images"
-const USER_CACHE_DOWNLOADS := "user://cache/downloads"
-const USER_CACHE_DOWNLOADS_PACKAGES := "user://cache/downloads/packages"
+const USER_CACHE                     := "user://cache"
+const USER_CACHE_PACKAGES            := USER_CACHE + "/packages"
+const USER_CACHE_PACKAGES_IMAGES     := USER_CACHE_PACKAGES + "/images"
+const USER_CACHE_DOWNLOADS           := USER_CACHE + "/downloads"
+const USER_CACHE_DOWNLOADS_PACKAGES  := USER_CACHE_DOWNLOADS + "/packages"
 
 # Access Codes
 const CODE_NULL = 0
