@@ -6,9 +6,7 @@
         {
             "id": 0,
             "image_bg": "0_image_bg.webp",
-            "image_fg_center": "0_image_fg_center.webp",
             "dialogue": "An espresso martini is one of my favorite drinks. It unwinds and ups the pace at the same time.”",
-            "_outfit": "Dark green cocktail dress",
             "_setting": "In front of a restaurant."
         },
         {
@@ -17,21 +15,19 @@
             "image_fg_center": "1_image_fg_center.webp",
             "dialogue": "Unwinding after a long week brings a change that softens my outlook.",
             "_outfit": "Business casual",
-            "_setting": "Bedroom at dusk. Green cocktail dress on the bed."
+            "_setting": "Bedroom at dusk."
         },
         {
             "id": 2,
             "image_bg": "2_image_bg.webp",
-            "image_fg_center": "2_image_fg_center.webp",
             "dialogue": "After a long stretch, a shot of espresso brings a jolt that sets a new tone. I know few things that can balance softness and shock.",
-            "_outfit": "Dark green cocktail dress",
-            "_setting": "Inside a lively bar"
+            "_setting": "Inside a bar. Espresso martini is visible."
         },
         {
             "id": 3,
             "image_bg": "3_image_bg.webp",
             "dialogue": "When a cocktail arrives filled to the brim, I feel abundant. Near the bottom, time cries out that only a reset can fix.",
-            "_setting": "Close to the bar. A clear martini is on the bar table."
+            "_setting": "Inside another bar. Classic martini is visible."
         },
         {
             "id": 4,
@@ -54,21 +50,19 @@
                     "offset": 1
                 }
             ],
-            "_outfit": "Dark green cocktail dress",
+            "_outfit": "Dark blue sequin cocktail dress",
             "_setting": "Outside on the street under a street lamp."
         },
         {
             "id": 5,
             "image_bg": "5_image_bg.webp",
             "dialogue": "When nobody is around, who keeps track of time? When everyone around is forgetting time, where did it go?",
-            "_setting": "Deserted rooftop at night with a pigeon perched at the ledge."
+            "_setting": "Deserted rooftop at night."
         },
         {
             "id": 6,
             "image_bg": "6_image_bg.webp",
-            "image_fg_center": "6_image_fg_center.webp",
             "dialogue": "When everyone is dancing differently, coming and going, there’s no constant. There’s only how it feels to move through change.",
-            "_outfit": "Dark green cocktail dress",
             "_setting": "Dark colorful night club that is filled with silhouette bodies."
         },
         {
@@ -82,7 +76,7 @@
             "image_bg": "8_image_bg.webp",
             "image_fg_center": "8_image_fg_center.webp",
             "dialogue": "It all resets when time slips away.",
-            "_outfit": "Home sleep outfit",
+            "_outfit": "Green silk dress",
             "_setting": "Her bedroom."
         }
     ]
