@@ -6,24 +6,22 @@
         {
             "id": 0,
             "image_bg": "0_image_bg.webp",
-            "image_fg_center": "0_image_fg_center.webp",
+            "image_fg_right": "0_image_fg_right.webp",
             "dialogue": "Waiting for a train is the worst part of a commute. It’s the only stable part. Everything else is a blur.",
-            "_outfit": "Black suit, gray shirt, black stripe tie",
-            "_setting": "Dark train station platform."
+            "_outfit": "Gray suit, gray shirt, green tie",
+            "_setting": "Train station platform."
         },
         {
             "id": 1,
             "image_bg": "1_image_bg.webp",
             "dialogue": "When the train arrives, people move without thinking. It’s hard to put words to it. They act on instinct.",
-            "_setting": "Same platform as scene 0. A train is stopped, and people are on the move."
+            "_setting": "Train station platform. Train has arrived."
         },
         {
             "id": 2,
             "image_bg": "2_image_bg.webp",
-            "image_fg_center": "2_image_fg_center.webp",
             "dialogue": "When the body sits still on the train, the mind rides with it. Maybe three thoughts a minute. Twelve between stops.",
-            "_outfit": "Blue suit, white shirt, green tie",
-            "_setting": "Surreal scene of a train seat inside a store with shelves of items and dark purple lighting."
+            "_setting": "Surreal scene of a carousel in motion"
         },
         {
             "id": 3,
@@ -46,45 +44,40 @@
                     "offset": 0
                 }
             ],
-            "_outfit": "Black suit, gray shirt, black tie",
-            "_setting": "Train seat inside a normal train car."
+            "_outfit": "Gray suit, gray shirt, green tie",
+            "_setting": "Inside a train"
         },
         {
             "id": 4,
             "image_bg": "4_image_bg.webp",
             "dialogue": "We’re sitting still, but we’re not anywhere with an address. We're between places that do.",
             "proceed": "Dive Deeper",
-            "_setting": "Inside of the train car centered on the glass window with a scene of the outside."
+            "_setting": "Train window from the outside showing people on the inside."
         },
         {
             "id": 5,
             "image_bg": "5_image_bg.webp",
             "dialogue": "What if the places with addresses aren't anywhere either? What if we’re not anywhere, at any time?",
             "proceed": "Drift Away",
-            "_setting": "Blurry close-up of a reflection inside a train car's glass window"
+            "_setting": "Train window from the inside showing the outside streets."
         },
         {
             "id": 6,
             "image_bg": "6_image_bg.webp",
-            "image_fg_center": "6_image_fg_center.webp",
             "dialogue": "How many thoughts and stops do you think people go through each day that others never see?",
-            "_outfit": "Black suit, gray shirt, black tie",
-            "_setting": "Another train station where a train is leaving."
+            "_setting": "A station that appears moving under sunset."
         },
         {
             "id": 7,
             "image_bg": "7_image_bg.webp",
-            "image_fg_center": "7_image_fg_center.webp",
             "dialogue": "Sometimes a few steps is all the difference between places.",
-            "_outfit": "Dark blue sweater, dark blue jeans",
-            "_setting": "In front of a house"
+            "_setting": "In front of an apartment building at night."
         },
         {
             "id": 8,
             "image_bg": "8_image_bg.webp",
-            "image_fg_center": "8_image_fg_center.webp",
             "dialogue": "Sometimes, those steps carry special moments, too.",
-            "_setting": "Inside of a living room centered on the windows covered with curtains."
+            "_setting": "A window looking into a room at night."
         }
     ]
 }
