@@ -195,7 +195,8 @@ func _extract_package(package: Dictionary) -> void:
 			_safe_fail(package, STATUS_FAILED, "Manifest has suspicious path: %s" % rel_s)
 			zr.close()
 			return
-		if not _is_installable_manifest_path(content_type, rel_s):
+		var install_rel := _normalize_manifest_install_path(content_type, pid, rel_s)
+		if install_rel == "":
 			_safe_fail(package, STATUS_FAILED, "Manifest path not installable: %s" % rel_s)
 			zr.close()
 			return
@@ -233,7 +234,12 @@ func _extract_package(package: Dictionary) -> void:
 			zr.close()
 			return
 		var bytes: PackedByteArray = zr.read_file(zip_entry)
-		var out_path := _map_package_rel_to_install_path(rel_s)
+		var install_rel := _normalize_manifest_install_path(content_type, pid, rel_s)
+		var out_path := _map_package_rel_to_install_path(install_rel)
+		if out_path == "":
+			_safe_fail(package, STATUS_FAILED, "Manifest path not installable: %s" % rel_s)
+			zr.close()
+			return
 
 		_ensure_parent_dir(out_path)
 
@@ -372,13 +378,19 @@ func _map_package_rel_to_install_path(rel: String) -> String:
 		return "{0}/{1}".format([Settings.USER_CONTENT, rel])
 	return ""
 
-func _is_installable_manifest_path(content_type: String, rel: String) -> bool:
+func _normalize_manifest_install_path(content_type: String, content_id: int, rel: String) -> String:
 	match content_type:
 		"package":
-			return rel.begins_with("catalogs/") or rel.begins_with("encounters/")
+			if rel.begins_with("catalogs/") or rel.begins_with("encounters/"):
+				return rel
+			return ""
 		"encounter":
-			return rel.begins_with("encounters/")
-	return false
+			if rel == Settings.ENCOUNTER_FILE or rel.begins_with("images/"):
+				return "encounters/{0}/{1}".format([content_id, rel])
+			if rel.begins_with("encounters/"):
+				return rel
+			return ""
+	return ""
 
 func _get_download_url(package: Dictionary) -> String:
 	var package_url := str(package.get("package_url", ""))
