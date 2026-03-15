@@ -97,12 +97,12 @@ func _process_queue() -> void:
 	if get_download_status(content_type, pid) != STATUS_QUEUED:
 		_safe_fail(package, STATUS_RETRY, "Tried to download content that's not on queue.")
 		return
+
 	if not _is_content_resolved(package):
-		if _resolve_content(package):
-			downloads_queue[0] = package
-		else:
+		if not _resolve_content(package):
 			_request_remote_descriptor(content_type)
 			return
+
 	_set_package_status(content_type, pid, STATUS_DOWNLOADING)
 	# Make HTTP request to download content archive
 	var archive_url := _get_download_url(package)
@@ -160,14 +160,21 @@ func _extract_package(package: Dictionary) -> void:
 		return
 
 	# 1) Read manifest from zip (no extraction)
-	var manifest := _read_manifest_from_zip(zr)
-	if manifest.is_empty():
+	var manifest_info := _read_manifest_from_zip(zr)
+	if manifest_info.is_empty():
 		_safe_fail(package, STATUS_FAILED, "Missing/invalid manifest.json in package.")
+		zr.close()
+		return
+	var manifest: Dictionary = manifest_info.get("manifest", {})
+	var manifest_path_prefix: String = str(manifest_info.get("root_prefix", ""))
+	var root_prefix: String = _resolve_manifest_root_prefix(manifest, manifest_path_prefix)
+	if root_prefix == "":
+		_safe_fail(package, STATUS_FAILED, "Manifest root is invalid.")
 		zr.close()
 		return
 
 	# 2) Validate manifest matches package
-	if manifest.has("id") and int(manifest.get("id", -2)) != pid:
+	if content_type == "encounter" and manifest.has("id") and int(manifest.get("id", -2)) != pid:
 		_safe_fail(package, STATUS_FAILED, "Manifest id mismatch. expected=%d got=%s" \
 			% [pid, str(manifest.get("id"))])
 		zr.close()
@@ -181,7 +188,7 @@ func _extract_package(package: Dictionary) -> void:
 
 	# 3) Build allowed set of zip entries
 	var allowed := {}
-	allowed["manifest.json"] = true
+	allowed[root_prefix + "manifest.json"] = true
 	for rel in files:
 		var rel_s := String(rel)
 		if rel_s.begins_with("/") or rel_s.contains("..") or rel_s.contains("\\"):
@@ -192,7 +199,7 @@ func _extract_package(package: Dictionary) -> void:
 			_safe_fail(package, STATUS_FAILED, "Manifest path not installable: %s" % rel_s)
 			zr.close()
 			return
-		allowed[rel_s] = true
+		allowed[root_prefix + rel_s] = true
 
 	# 4) Strict validation against zip file list
 	var zip_files := zr.get_files()
@@ -210,7 +217,7 @@ func _extract_package(package: Dictionary) -> void:
 		if String(k).ends_with("/"):
 			continue
 		# skip manifest itself here
-		if k == "manifest.json":
+		if k == root_prefix + "manifest.json":
 			continue
 		if not zip_files.has(k):
 			_safe_fail(package, STATUS_FAILED, "Zip missing required file: %s" % k)
@@ -220,17 +227,13 @@ func _extract_package(package: Dictionary) -> void:
 	# 5) Extract only required files to final destinations
 	for rel in files:
 		var rel_s := String(rel)
-		if not zip_files.has(rel_s):
-			_safe_fail(package, STATUS_FAILED, "Missing file: %s" % rel_s)
+		var zip_entry := root_prefix + rel_s
+		if not zip_files.has(zip_entry):
+			_safe_fail(package, STATUS_FAILED, "Missing file: %s" % zip_entry)
 			zr.close()
 			return
-		var bytes: PackedByteArray = zr.read_file(rel_s)
-
+		var bytes: PackedByteArray = zr.read_file(zip_entry)
 		var out_path := _map_package_rel_to_install_path(rel_s)
-		if out_path == "":
-			_safe_fail(package, STATUS_FAILED, "Manifest path not installable: %s" % rel_s)
-			zr.close()
-			return
 
 		_ensure_parent_dir(out_path)
 
@@ -320,22 +323,49 @@ func _on_remote_list_request_completed(
 		])
 		return
 
-	downloads_queue[0] = current_item
 	_process_queue()
 
 func _read_manifest_from_zip(zr: ZIPReader) -> Dictionary:
-	if not zr.get_files().has("manifest.json"):
+	var manifest_path := ""
+	for zip_entry in zr.get_files():
+		var entry_path := String(zip_entry)
+		if entry_path.ends_with("/"):
+			continue
+		if entry_path.ends_with("/manifest.json") or entry_path == "manifest.json":
+			manifest_path = entry_path
+			break
+
+	if manifest_path == "":
 		return {}
 
-	var bytes: PackedByteArray = zr.read_file("manifest.json")
+	var bytes: PackedByteArray = zr.read_file(manifest_path)
 	if bytes.is_empty():
 		return {}
 
 	var text := bytes.get_string_from_utf8()
 	var v: Variant = JSON.parse_string(text)
-	if v is Dictionary:
-		return v
-	return {}
+	if not (v is Dictionary):
+		return {}
+
+	var root_prefix := manifest_path.trim_suffix("manifest.json")
+	return {
+		"manifest": v,
+		"root_prefix": root_prefix,
+	}
+
+func _resolve_manifest_root_prefix(manifest: Dictionary, manifest_path_prefix: String) -> String:
+	var manifest_root := str(manifest.get("root", ""))
+	if manifest_root != "":
+		if manifest_root.begins_with("/") or manifest_root.contains("..") or manifest_root.contains("\\"):
+			return ""
+		if not manifest_root.ends_with("/"):
+			manifest_root += "/"
+		if manifest_path_prefix == "":
+			return manifest_root
+		if manifest_path_prefix == manifest_root:
+			return manifest_root
+		return manifest_path_prefix
+	return manifest_path_prefix
 
 func _map_package_rel_to_install_path(rel: String) -> String:
 	if rel.begins_with("catalogs/") or rel.begins_with("encounters/"):
