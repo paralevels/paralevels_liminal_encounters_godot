@@ -10,6 +10,10 @@ const USER_CONTENT            := "user://content"
 const USER_CONTENT_CATALOGS   := USER_CONTENT + "/catalogs"
 const USER_CONTENT_ENCOUNTERS := USER_CONTENT + "/encounters"
 
+# Remote sources
+const PACKAGES_REMOTE_SRC  := "https://paralevels.com/resources/data/le/le_data/packages/list.json"
+const ENCOUNTER_REMOTE_SRC := "https://paralevels.com/resources/data/le/le_data/encounters/list.json"
+
 # Save directory
 const USER_DATA_SAVE := "user://data/save"
 

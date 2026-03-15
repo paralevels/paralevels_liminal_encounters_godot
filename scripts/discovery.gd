@@ -2,7 +2,6 @@ extends Control
 
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
 const PACKAGE_ITEM_SCENE := preload("res://scenes/discovery_package_item.tscn")
-const PACKAGE_LIST_REMOTE_SRC := "https://paralevels.com/resources/data/le/catalogs/list.json"
 const PACKAGE_LIST := "MainContainer/Body/PackageList"
 
 @onready var status_label: Label = $MainContainer/MarginContainer/Status
@@ -25,7 +24,7 @@ func _on_menu_pressed() -> void:
 
 func _fetch_remote_package_list() -> void:
 	status_label.text = "...loading remote package list."
-	var err := http_package_list.request(PACKAGE_LIST_REMOTE_SRC)
+	var err := http_package_list.request(Settings.PACKAGE_REMOTE_SRC)
 	if err != OK:
 		status_label.text = "Failed to load remote package list."
 
