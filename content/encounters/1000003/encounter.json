@@ -12,61 +12,55 @@
         {
             "id": 1,
             "image_bg": "1_image_bg.webp",
+            "image_fg_center": "1_image_fg_center.webp",
             "dialogue": "What was once filled with a crowd becomes empty when the right storm blows by.",
-            "_setting": "A city park that looks empty and dark under the rainy sky. Street lamp provides glow."            
+            "_outfit": "Dark suit, raincoat, and black umbrella.",
+            "_setting": "A city park that looks empty and dark under the rainy sky."
         },
         {
             "id": 2,
             "image_bg": "2_image_bg.webp",
-            "image_fg_center": "2_image_fg_center.webp",
             "dialogue": "They’re hiding in shelter, waiting for calmer winds.",
-            "_outfit": "Dark blue raincoat and black pants.",
             "_setting": "Inside of a cafe. The view centered on glass window showing a rainy street outside."
         },
         {
             "id": 3,
             "image_bg": "3_image_bg.webp",
             "dialogue": "They're sorting through their thoughts, looking for the will to test the elements.",
-            "_setting": "The surface of a cup of coffee with unclear reflection and rising steam. The air is misty around the cup."
+            "_setting": "The surface of a cup of coffee with unclear reflection and rising steam."
         },
         {
             "id": 4,
             "image_bg": "4_image_bg.webp",
-            "image_fg_center": "4_image_fg_center.webp",
             "dialogue": "There are signs when a situation has drifted.",
-            "_outfit": "Dark blue raincoat and black pants",
-            "_setting": "A city park that has a group of pigeons on the ground. The rain has stopped. Streep lamp provides glow."
+            "_setting": "A city park that has a group of pigeons on the ground. The rain has stopped."
            
         },
         {
             "id": 5,
             "image_bg": "5_image_bg.webp",
-            "image_fg_center": "5_image_fg_center.webp",
             "dialogue": "Sometimes, the signs of change can misdirect. We only drift with consequences, not signals.",
-            "_outfit": "Dark blue raincoat and black pants",
-            "_setting": "A city street with pouring rain, under an overhanging store sign."
+            "_setting": "A city street with pouring rain."
         },
         {
             "id": 6,
             "image_bg": "6_image_bg.webp",
             "image_fg_center": "6_image_fg_center.webp",
             "dialogue": "In a flood, people grab onto what they can. Even a seemingly weak branch can conjure hope for new shelter.",
-            "_outfit": "Dark blue raincoat and black pants",
-            "_setting": "A bus stop in the pouring rain."
+            "_outfit": "Dark suit and raincoat",
+            "_setting": "A bus stop at night."
         },
         {
             "id": 7,
             "image_bg": "7_image_bg.webp",
-            "image_fg_center": "7_image_fg_center.webp",
             "dialogue": "Sometimes a process still has flow, even after the fragments are forgotten.",
-            "_outfit": "Dark blue raincoat and black pants",
-            "_setting": "Inside an empty bistro with dark lighting centered on the window. Rain has stopped."
+            "_setting": "A dark foggy street with blurred lighting."
         },
         {
             "id": 8,
             "image_bg": "8_image_bg.webp",
             "dialogue": "Eventually, all fragments are forgotten. The flow is all that lives on.",
-            "_setting": "A close-up of a street lamp at night."
+            "_setting": "The same dark street with the fog cleared."
         }
     ]
 }
