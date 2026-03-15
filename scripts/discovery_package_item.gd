@@ -9,6 +9,7 @@ class_name DiscoveryPackageItem
 @onready var unlock_button: Button = $MarginContainer/LabelContainer/HRow/Unlock
 @onready var http_image: HTTPRequest = $HttpImage
 
+var content_type  : String = "package"
 var package_id    : int = -1
 var code          : int = -1
 var title         : String = ""
@@ -122,6 +123,7 @@ func set_package_status(status: int) -> void:
 	_decorate_status()
 
 func setup_from_data(pack: Dictionary) -> void:
+	content_type = str(pack.get("content_type", "package"))
 	package_id   = int(pack.get("id", -1))
 	code         = pack.get("code", Settings.CODE_DOWNLOAD_FREE)
 	title        = pack.get("title", "Untitled")
@@ -133,14 +135,19 @@ func setup_from_data(pack: Dictionary) -> void:
 	package_url  = pack.get("package_url", "")
 	image_url    = pack.get("image_url", "")
 	version      = pack.get("version", "")
-	name         = "package_%d" % package_id
+	if image_file == "" and image_url != "":
+		image_file = image_url.get_file()
+	name         = "%s_%d" % [content_type, package_id]
 	title_label.text = title
 	desc_label.text = description
 	_decorate_status()
 	
 	# Download, cache thumbnail if file does not exist
-	cached_image = "{0}/{1}".format([Settings.USER_CACHE_PACKAGES_IMAGES, image_file])
-	if not FileAccess.file_exists(cached_image):
-		_cache_image()
+	if image_file != "":
+		cached_image = "{0}/{1}".format([Settings.USER_CACHE_PACKAGES_IMAGES, image_file])
+		if not FileAccess.file_exists(cached_image):
+			_cache_image()
+		else:
+			_place_thumbnail()
 	else:
-		_place_thumbnail()
+		thumbnail.texture = null
