@@ -6,3 +6,5 @@
 script = ExtResource("1_ddutp")
 
 [node name="HttpPackage" type="HTTPRequest" parent="."]
+
+[node name="HttpRemoteList" type="HTTPRequest" parent="."]
