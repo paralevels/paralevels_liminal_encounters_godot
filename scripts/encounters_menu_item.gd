@@ -54,11 +54,7 @@ func _decorate_download_status(download_status: int) -> void:
 			status_label.text = "INSTALLING"
 			status_label.add_theme_color_override("font_color", Settings.PROGRESS_ORANGE)
 			disabled = true
-		DownloadManagerAutoload.STATUS_FAILED:
-			status_label.text = "RETRY"
-			status_label.add_theme_color_override("font_color", Settings.ACTION_GREEN)
-			disabled = false
-		DownloadManagerAutoload.STATUS_RETRY:
+		DownloadManagerAutoload.STATUS_FAILED, DownloadManagerAutoload.STATUS_RETRY:
 			status_label.text = "RETRY"
 			status_label.add_theme_color_override("font_color", Settings.ACTION_GREEN)
 			disabled = false
