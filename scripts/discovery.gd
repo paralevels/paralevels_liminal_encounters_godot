@@ -24,7 +24,7 @@ func _on_menu_pressed() -> void:
 
 func _fetch_remote_package_list() -> void:
 	status_label.text = "...loading remote packages."
-	var package_err := http_package_list.request(Settings.PACKAGES_REMOTE_SRC)
+	var package_err := http_package_list.request(Settings.PACKAGE_REMOTE_SRC)
 	if package_err != OK:
 		status_label.text = "Failed to request package list."
 
