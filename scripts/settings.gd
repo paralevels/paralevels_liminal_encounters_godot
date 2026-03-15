@@ -1,6 +1,8 @@
 extends Node
 
 # Content directory
+const CATALOG_FILE            := "catalog.json"
+const ENCOUNTER_FILE          := "encounter.json"
 const RES_CONTENT             := "res://content"
 const RES_CONTENT_CATALOGS    := RES_CONTENT + "/catalogs"
 const RES_CONTENT_ENCOUNTERS  := RES_CONTENT + "/encounters"

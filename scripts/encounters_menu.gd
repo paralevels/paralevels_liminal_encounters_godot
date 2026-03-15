@@ -41,35 +41,46 @@ func _load_data() -> void:
 		if not dir:
 			push_error("Catalogs directory not found: %s" % c_dir)
 			continue
-		# Read files in catalog directory
-		var files := dir.get_files()
-		for file_name in files:
-			if file_name.begins_with("catalog_") and file_name.ends_with(".json"):
-				var path : String = c_dir + "/" + file_name
-				var file := FileAccess.open(path, FileAccess.READ)
-				if file:
-					var text := file.get_as_text()
-					var data : Variant = JSON.parse_string(text)
-					if data is Dictionary:
-						# First read catalog data
-						catalogs.append({
-							"id":      int(data.get("id", -1)),
-							"title":   str(data.get("title", "Untitled")),
-							"code":    int(data.get("code", Settings.CODE_DOWNLOAD_FREE)),
-						})
-						# Then encounters under catalog
-						catalogs[-1]["encounters"] = []
-						if data.has("encounters") and data["encounters"] is Array:
-							for encounter in data["encounters"]:
-								var e: Dictionary = {
-									"id":      int(encounter.get("id", -1)),
-									"title":   str(encounter.get("title", "Untitled")),
-									"code":    int(encounter.get("code", Settings.CODE_DOWNLOAD_FREE)),
-								}
-								catalogs[-1]["encounters"].append(e)
-					else:
-						push_error("Catalog file %s is corrupt." % path)
-					file.close()
+		# Each catalog now lives in its own directory under content/catalogs.
+		var catalog_dirs := dir.get_directories()
+		for c_dir2 in catalog_dirs:
+			var path : String = "{0}/{1}/{2}".format(
+				[c_dir, c_dir2, Settings.CATALOG_FILE])
+			_load_catalog_file(path)
+
+func _load_catalog_file(path: String) -> void:
+	if not FileAccess.file_exists(path):
+		push_error("Catalog file not found: %s" % path)
+		return
+
+	var file := FileAccess.open(path, FileAccess.READ)
+	if not file:
+		push_error("Failed to open catalog file: %s" % path)
+		return
+
+	var text := file.get_as_text()
+	file.close()
+
+	var data : Variant = JSON.parse_string(text)
+	if not data is Dictionary:
+		push_error("Catalog file %s is corrupt." % path)
+		return
+
+	catalogs.append({
+		"id":      int(data.get("id", -1)),
+		"title":   str(data.get("title", "Untitled")),
+		"code":    int(data.get("code", Settings.CODE_DOWNLOAD_FREE)),
+	})
+
+	catalogs[-1]["encounters"] = []
+	if data.has("encounters") and data["encounters"] is Array:
+		for encounter in data["encounters"]:
+			var e: Dictionary = {
+				"id":      int(encounter.get("id", -1)),
+				"title":   str(encounter.get("title", "Untitled")),
+				"code":    int(encounter.get("code", Settings.CODE_DOWNLOAD_FREE)),
+			}
+			catalogs[-1]["encounters"].append(e)
 
 func _load_catalogs_menu() -> void:
 	_clear_menu()

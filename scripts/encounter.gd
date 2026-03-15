@@ -71,7 +71,8 @@ func _encounter_dir() -> String:
 	return Settings.USER_CONTENT_ENCOUNTERS
 
 func _encounter_json() -> String:
-	return "{0}/{1}/encounter.json".format([_encounter_dir(), encounter_id])
+	return "{0}/{1}/{2}".format(
+		[_encounter_dir(), encounter_id, Settings.ENCOUNTER_FILE])
 
 func _ensure_user_content():
 	var dir := DirAccess.open("user://")
