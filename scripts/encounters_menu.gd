@@ -19,6 +19,9 @@ func _ready():
 	_load_encounters_menu()
 	current_catalog.pressed.connect(_on_current_catalog_pressed)
 	portal_button.pressed.connect(_on_portal_pressed)
+	# Connect event to callback only once
+	if not DownloadManagerAutoload.download_status_changed.is_connected(_on_download_status_changed):
+		DownloadManagerAutoload.download_status_changed.connect(_on_download_status_changed)
 
 func _ensure_user_content_dir():
 	var dir := DirAccess.open("user://")
@@ -127,6 +130,11 @@ func _on_catalog_item_pressed(item: CatalogsMenuItem) -> void:
 
 func _on_encounter_item_pressed(item: EncountersMenuItem) -> void:
 	# Encounters menu item pressed
+	if not item.is_encounter_installed():
+		if item.encounter_code == Settings.CODE_DOWNLOAD_FREE:
+			DownloadManagerAutoload.queue_encounter(item.encounter_id)
+		return
+
 	if item.encounter_code == Settings.CODE_DOWNLOAD_PAID:
 		# Encounter is locked, switch to discovery scene to unlock
 		get_tree().change_scene_to_file(DISCOVERY_SCENE)
@@ -138,3 +146,11 @@ func _on_encounter_item_pressed(item: EncountersMenuItem) -> void:
 func _on_portal_pressed() -> void:
 	# Portal button pressed, switch to discover scene
 	get_tree().change_scene_to_file(DISCOVERY_SCENE)
+
+func _on_download_status_changed(content_type: String, content_id: int, status: int) -> void:
+	if content_type != "encounter":
+		return
+	var item: EncountersMenuItem = get_node_or_null(
+		"MainLayout/ScrollContainer/ItemsList/encounter_%d" % content_id)
+	if item:
+		item.update_download_status(status)
