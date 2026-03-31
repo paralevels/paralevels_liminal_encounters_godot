@@ -12,9 +12,7 @@
         {
             "id": 1,
             "image_bg": "1_image_bg.webp",
-            "image_fg_center": "1_image_fg_center.webp",
             "dialogue": "What was once filled with a crowd becomes empty when the right storm blows by.",
-            "_outfit": "Dark suit, raincoat, and black umbrella.",
             "_setting": "A city park that looks empty and dark under the rainy sky."
         },
         {
