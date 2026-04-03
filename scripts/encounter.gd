@@ -48,6 +48,11 @@ var next_scene: int = 1      # Next scene array index
 var last_scene: int = -1     # Last scene array index
 var scene_offset: int = 0    # Scene array index offset
 
+# Only allow going back 1 scene with previous_button.
+# If previous_button was pressed in the previous scene,
+# hide previous_button in the current scene
+var previous_button_pressed = false
+
 var image_bg_scroll_state: int = IMAGE_BG_SCROLL_CENTER_STATE
 var has_image_fg_left_top: bool = false
 var has_image_fg_left: bool = false
@@ -202,7 +207,8 @@ func _show_scene():
 		push_error("Scene %d dialogue text length exceeds limit." % current_scene)
 
 	# Reset Previous button
-	previous_button.visible = current_scene > 0
+	previous_button.visible = current_scene > 0 and not previous_button_pressed
+	previous_button_pressed = false
 
 	# Reset Proceed button
 	proceed_button.visible = false
@@ -281,6 +287,8 @@ func _on_previous_pressed():
 	next_scene = previous_scene + 1
 	current_scene = previous_scene
 	previous_scene = previous_scene - 1
+	# Save previous button pressed state
+	previous_button_pressed = true
 	# Show the previous scene
 	_show_scene()
 
