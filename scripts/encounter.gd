@@ -50,7 +50,7 @@ var scene_offset: int = 0    # Scene array index offset
 
 # Only allow going back 1 scene with previous_button.
 # If previous_button was pressed in the previous scene,
-# hide previous_button in the current scene
+# hide previous_button in the current scene.
 var previous_button_pressed = false
 
 var image_bg_scroll_state: int = IMAGE_BG_SCROLL_CENTER_STATE
