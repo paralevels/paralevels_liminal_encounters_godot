@@ -8,7 +8,7 @@
             "image_bg": "0_image_bg.webp",
             "image_fg_center": "0_image_fg_center.webp",
             "dialogue": "Starting a new job feels like exploring a new dream. I keep walking into soft corridors filled with hazy smoke.",
-            "_outfit": "Black suit, blue silk blouse, silver necklace",
+            "_outfit": "Black suit, blue silk blouse, pearl necklace",
             "_setting": "Office lobby near elevators"
         },
         {
@@ -30,14 +30,13 @@
                 }
             ],
             "_setting": "Wide view of mostly empty office spaces in the evening."
-            
         },
         {
             "id": 2,
             "image_bg": "2_image_bg.webp",
             "image_fg_center": "2_image_fg_center.webp",
             "dialogue": "Sometimes, when I’m alone in the bathroom at work, I feel in between worlds. For a brief moment no one’s watching … except me.",
-            "_outfit": "Blue silk blouse, suit pants, silver necklace",
+            "_outfit": "Blue silk blouse, suit pants, pearl necklace",
             "_setting": "A large empty bathroom at the office"
         },
         {
