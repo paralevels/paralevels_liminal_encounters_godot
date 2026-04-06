@@ -1,7 +1,7 @@
 {
     "id": 1000000,
     "title": "Another Beginning",
-    "_character": "A woman new to a job and a city finding new beginnings.",
+    "_character": "A woman new to a job and a city finding new beginnings",
     "scenes": [
         {
             "id": 0,
@@ -29,7 +29,7 @@
                     "offset": 1
                 }
             ],
-            "_setting": "Wide view of mostly empty office spaces in the evening."
+            "_setting": "Wide view of mostly empty office spaces in the evening"
         },
         {
             "id": 2,
@@ -43,7 +43,7 @@
             "id": 3,
             "image_bg": "3_image_bg.webp",
             "dialogue": "When the office has fewer people, the room becomes quieter. Words echo farther than you expect.",
-            "_setting": "Near-empty office in the evening. Few people are at their desks."
+            "_setting": "Near-empty office in the evening"
         },
         {
             "id": 4,
@@ -62,19 +62,19 @@
             "id": 6,
             "image_bg": "6_image_bg.webp",
             "dialogue": "Different groups in a place can be close in proximity, but each is in their own universe.",
-            "_setting": "In front of a casual eatery. Some people are standing around."
+            "_setting": "In front of a restaurant with people standing outside"
         },
         {
             "id": 7,
             "image_bg": "7_image_bg.webp",
             "dialogue": "When a shop closes, the mood changes.",
-            "_setting": "Late evening, in front of a closed shop. Nobody is around."
+            "_setting": "In front of a closed shop"
         },
         {
             "id": 8,
             "image_bg": "8_image_bg.webp",
             "dialogue": "When the streets close, another world arrives.",
-            "_setting": "Late evening, in front of a closed dry cleaning shop."
+            "_setting": "In front of another closed shop"
         },
         {
             "id": 9,
@@ -83,13 +83,13 @@
             "image_fg_center": "9_image_fg_center.webp",
             "dialogue": "Sometimes I'm tempted to go down new paths, when the world feels different. They can lead to new beginnings.",
             "_outfit": "Dark blue-purple dress, pearl necklace, makeup",
-            "_setting": "Late evening, in front of an open door to an apartment building."
+            "_setting": "In front of an open door to an apartment building"
         },
         {
             "id": 10,
             "image_bg": "10_image_bg.webp",
             "dialogue": "Every day brings different possibilities. A different world is only a choice away.",
-            "_setting": "Late evening, at a street corner."
+            "_setting": "A street corner."
         },
         {
             "id": 11,

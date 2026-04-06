@@ -1,44 +1,44 @@
 {
     "id": 1000003,
     "title": "Drifting With Smoke",
-    "_character": "A man dressed for the rain drifting with the weather.",
+    "_character": "A man dressed for the rain drifting with the weather",
     "scenes": [
         {
             "id": 0,
             "image_bg": "0_image_bg.webp",
             "dialogue": "The rain dots the canvas with texture. The steam rising points a direction that we can’t go.",
-            "_setting": "Rainy day on a city street; steam from a vent on the ground rising toward the sky."
+            "_setting": "Rainy day in the city with steam from a vent on the ground rising toward the sky"
         },
         {
             "id": 1,
             "image_bg": "1_image_bg.webp",
             "dialogue": "What was once filled with a crowd becomes empty when the right storm blows by.",
-            "_setting": "A city park that looks empty and dark under the rainy sky."
+            "_setting": "A city park that looks empty and dark under the rainy sky"
         },
         {
             "id": 2,
             "image_bg": "2_image_bg.webp",
             "dialogue": "They’re hiding in shelter, waiting for calmer winds.",
-            "_setting": "Inside of a cafe. The view centered on glass window showing a rainy street outside."
+            "_setting": "Inside a cafe with a view showing a rainy street outside"
         },
         {
             "id": 3,
             "image_bg": "3_image_bg.webp",
             "dialogue": "They're sorting through their thoughts, looking for the will to test the elements.",
-            "_setting": "The surface of a cup of coffee with unclear reflection and rising steam."
+            "_setting": "The surface of a cup of coffee with unclear reflection and rising steam"
         },
         {
             "id": 4,
             "image_bg": "4_image_bg.webp",
             "dialogue": "There are signs when a situation has drifted.",
-            "_setting": "A city park that has a group of pigeons on the ground. The rain has stopped."
+            "_setting": "A city park that has a group of pigeons on the ground and rain has stopped"
            
         },
         {
             "id": 5,
             "image_bg": "5_image_bg.webp",
             "dialogue": "Sometimes, the signs of change can misdirect. We only drift with consequences, not signals.",
-            "_setting": "A city street with pouring rain."
+            "_setting": "A city street with pouring rain"
         },
         {
             "id": 6,
@@ -46,19 +46,19 @@
             "image_fg_center": "6_image_fg_center.webp",
             "dialogue": "In a flood, people grab onto what they can. Even a seemingly weak branch can conjure hope for new shelter.",
             "_outfit": "Dark suit and raincoat",
-            "_setting": "A bus stop at night."
+            "_setting": "A bus stop at night"
         },
         {
             "id": 7,
             "image_bg": "7_image_bg.webp",
             "dialogue": "Sometimes a process still has flow, even after the fragments are forgotten.",
-            "_setting": "A dark foggy street with blurred lighting."
+            "_setting": "A dark foggy street with blurred lighting"
         },
         {
             "id": 8,
             "image_bg": "8_image_bg.webp",
             "dialogue": "Eventually, all fragments are forgotten. The flow is all that lives on.",
-            "_setting": "The same dark street with the fog cleared."
+            "_setting": "The same dark street with the fog cleared"
         }
     ]
 }

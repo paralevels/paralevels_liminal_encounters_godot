@@ -1,13 +1,13 @@
 {
     "id": 1000002,
     "title": "Change of Pace",
-    "_character": "A woman dressed for a night out adapting to changing paces throughout the evening.",
+    "_character": "A woman dressed for a night out adapting to changing paces throughout the evening",
     "scenes": [
         {
             "id": 0,
             "image_bg": "0_image_bg.webp",
             "dialogue": "An espresso martini is one of my favorite drinks. It unwinds and ups the pace at the same time.",
-            "_setting": "In front of a bar."
+            "_setting": "In front of a bar"
         },
         {
             "id": 1,
@@ -15,19 +15,19 @@
             "image_fg_center": "1_image_fg_center.webp",
             "dialogue": "Unwinding after a long week brings a change that softens my outlook.",
             "_outfit": "Business casual",
-            "_setting": "Bedroom at dusk."
+            "_setting": "Bedroom at dusk"
         },
         {
             "id": 2,
             "image_bg": "2_image_bg.webp",
             "dialogue": "After a long stretch, a shot of espresso brings a jolt that sets a new tone. I know few things that can balance softness and shock.",
-            "_setting": "Inside a bar. Espresso martini is visible."
+            "_setting": "At a bar with espresso martini"
         },
         {
             "id": 3,
             "image_bg": "3_image_bg.webp",
             "dialogue": "When a cocktail arrives filled to the brim, I feel abundant. Near the bottom, time cries out that only a reset can fix.",
-            "_setting": "Inside another bar. Classic martini is visible."
+            "_setting": "At another bar with classic martini"
         },
         {
             "id": 4,
@@ -57,19 +57,19 @@
             "id": 5,
             "image_bg": "5_image_bg.webp",
             "dialogue": "When nobody is around, who keeps track of time? When everyone around is forgetting time, where did it go?",
-            "_setting": "Deserted rooftop at night."
+            "_setting": "Deserted rooftop at night"
         },
         {
             "id": 6,
             "image_bg": "6_image_bg.webp",
             "dialogue": "When everyone is dancing differently, coming and going, there’s no constant. There’s only how it feels to move through change.",
-            "_setting": "Dark colorful night club that is filled with silhouette bodies."
+            "_setting": "Dark colorful night club that is filled with silhouette bodies"
         },
         {
             "id": 7,
             "image_bg": "7_image_bg.webp",
             "dialogue": "Alignment has a way of straightening the change of pace.",
-            "_setting": "Street scene of people lined up outside the night club"
+            "_setting": "Street scene of people lined up outside a night club"
         },
         {
             "id": 8,
@@ -77,7 +77,7 @@
             "image_fg_center": "8_image_fg_center.webp",
             "dialogue": "It all resets when time slips away.",
             "_outfit": "Green silk dress",
-            "_setting": "Her bedroom."
+            "_setting": "Bedroom"
         }
     ]
 }

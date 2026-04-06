@@ -1,7 +1,7 @@
 {
     "id": 1000001,
     "title": "Between Steps",
-    "_character": "A businessman at a train station moving in between places.",
+    "_character": "A businessman at a train station moving in between places",
     "scenes": [
         {
             "id": 0,
@@ -9,13 +9,13 @@
             "image_fg_right": "0_image_fg_right.webp",
             "dialogue": "Waiting for a train is the worst part of a commute. It’s the only stable part. Everything else is a blur.",
             "_outfit": "Gray suit, gray shirt, green tie",
-            "_setting": "Train station platform."
+            "_setting": "Train station platform"
         },
         {
             "id": 1,
             "image_bg": "1_image_bg.webp",
             "dialogue": "When the train arrives, people move without thinking. It’s hard to put words to it. They act on instinct.",
-            "_setting": "Train station platform. Train has arrived."
+            "_setting": "Train arriving on train station platform"
         },
         {
             "id": 2,
@@ -52,32 +52,32 @@
             "image_bg": "4_image_bg.webp",
             "dialogue": "We’re sitting still, but we’re not anywhere with an address. We're between places that do.",
             "proceed": "Dive Deeper",
-            "_setting": "Train window from the outside showing people on the inside."
+            "_setting": "Train window from the outside showing people on the inside"
         },
         {
             "id": 5,
             "image_bg": "5_image_bg.webp",
             "dialogue": "What if the places with addresses aren't anywhere either? What if we’re not anywhere, at any time?",
             "proceed": "Drift Away",
-            "_setting": "Train window from the inside showing the outside streets."
+            "_setting": "Train window from the inside showing the outside streets"
         },
         {
             "id": 6,
             "image_bg": "6_image_bg.webp",
             "dialogue": "How many thoughts and stops do you think people go through each day that others never see?",
-            "_setting": "A station that appears moving under sunset."
+            "_setting": "A train that appears moving under sunset"
         },
         {
             "id": 7,
             "image_bg": "7_image_bg.webp",
             "dialogue": "Sometimes a few steps is all the difference between places.",
-            "_setting": "In front of an apartment building at night."
+            "_setting": "In front of an apartment building at night"
         },
         {
             "id": 8,
             "image_bg": "8_image_bg.webp",
             "dialogue": "Sometimes, those steps carry special moments, too.",
-            "_setting": "A window looking into a room at night."
+            "_setting": "A window looking into a room at night"
         }
     ]
 }
