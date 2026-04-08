@@ -1,0 +1,113 @@
+[gd_scene load_steps=9 format=3 uid="uid://co388ioyj5qka"]
+
+[ext_resource type="Script" uid="uid://bt2j8jiqv6vct" path="res://scripts/payment.gd" id="1_k43jj"]
+[ext_resource type="Texture2D" uid="uid://dpamogqua5ckq" path="res://assets/discovery_bg.webp" id="2_68l3s"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ccxmg"]
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_uvlvc"]
+font_size = 32
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ccxmg"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_uvlvc"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kal8q"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cbhca"]
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+
+[node name="Payment" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_k43jj")
+
+[node name="BackgroundImage" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_68l3s")
+expand_mode = 4
+stretch_mode = 6
+
+[node name="MainContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="MainContainer"]
+custom_minimum_size = Vector2(0, 128)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "Payment"
+label_settings = SubResource("LabelSettings_ccxmg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MainContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 12
+
+[node name="Status" type="Label" parent="MainContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+size_flags_vertical = 1
+text = "...loading."
+label_settings = SubResource("LabelSettings_uvlvc")
+vertical_alignment = 1
+
+[node name="Body" type="ScrollContainer" parent="MainContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PackageList" type="VBoxContainer" parent="MainContainer/Body"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Menu" type="Button" parent="MainContainer"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ccxmg")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_uvlvc")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_kal8q")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cbhca")
+text = "Menu"
+
+[node name="HttpPayment" type="HTTPRequest" parent="."]
