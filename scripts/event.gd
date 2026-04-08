@@ -54,15 +54,14 @@ var client_user_id := ""
 
 func _ready() -> void:
 	http_event.request_completed.connect(_on_event_request_completed)
-	client_user_id = _get_or_create_user_identifier()
+	if client_user_id == "":
+		client_user_id = _get_or_create_user_identifier()
 	log_event(EVENT_APP_LAUNCHED)
 
 func log_event(event_id: int, prop: Dictionary = {}) -> void:
 	var body := BODY.duplicate(true)
 	body["id"] = event_id
 	body["app"] = _app_version()
-	if client_user_id == "":
-		client_user_id = _get_or_create_user_identifier()
 	body["user"] = client_user_id
 	body["device"] = _device_identifier()
 	body["request_id"] = _make_request_id(event_id)
