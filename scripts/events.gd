@@ -1,5 +1,7 @@
 extends Node
 
+@onready var http_events: HTTPRequest = $HTTPEvents
+
 # Event ID
 const EVENT_APP_LAUNCHED                  = 0
 const EVENT_ENCOUNTER_ENTERED             = 1
