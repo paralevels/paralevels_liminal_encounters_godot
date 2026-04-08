@@ -61,6 +61,8 @@ func log_event(event_id: int, prop: Dictionary = {}) -> void:
 	var body := BODY.duplicate(true)
 	body["id"] = event_id
 	body["app"] = _app_version()
+	if client_user_id == "":
+		client_user_id = _get_or_create_user_identifier()
 	body["user"] = client_user_id
 	body["device"] = _device_identifier()
 	body["request_id"] = _make_request_id(event_id)
@@ -152,6 +154,8 @@ func _get_or_create_user_identifier() -> String:
 	if write_file:
 		write_file.store_string(generated)
 		write_file.close()
+	else:
+		push_error("Failed to save user identifier to: %s" % USER_ID_FILE)
 	return generated
 
 func _make_client_user_identifier() -> String:
