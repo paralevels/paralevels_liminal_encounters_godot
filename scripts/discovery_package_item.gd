@@ -52,6 +52,9 @@ func _on_cache_image_request_completed(
 		return
 
 	var file := FileAccess.open(cached_image, FileAccess.WRITE)
+	if not file:
+		push_warning("Failed to cache image %s." % image_url)
+		return
 	file.store_buffer(body)
 	file.close()
 	_place_thumbnail()
