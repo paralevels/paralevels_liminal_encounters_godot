@@ -132,12 +132,12 @@ func _install_package(
 	var package_file: String = _get_download_file_name(package)
 	var filepath: String = "{0}/{1}".format(
 		[Settings.USER_CACHE_DOWNLOADS_PACKAGES, package_file])
-	var file := FileAccess.open(filepath, FileAccess.WRITE)
 
 	if res != HTTPRequest.RESULT_SUCCESS or res_code < 200 or res_code >= 300:
 		_safe_fail(package, STATUS_RETRY, "Failed to download package.")
 		return
 
+	var file := FileAccess.open(filepath, FileAccess.WRITE)
 	if not file:
 		_safe_fail(package, STATUS_RETRY, "Failed to save downloaded package.")
 		return
