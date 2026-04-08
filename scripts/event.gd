@@ -21,9 +21,6 @@ const EVENT_DISCOVERY_PACKAGE_INSTALLED   = 24
 # Event app server
 const APP_SERVER := "https://paralevels.com/api/event"
 
-# REQUEST METHOD
-const REQUEST_METHOD := "POST"
-
 # Content-Type
 const CONTENT_TYPE := "Content-Type: application/json"
 
@@ -42,13 +39,13 @@ const BODY := {
 	"prop": {}              # (Optional) Put encounter properties, put here
 }
 
-# Encounter properties
-const PROPERTIES := {
-	"pid": -1, # Package (Catalog) ID
-	"eid": -1, # Encounter ID
-	"sid": -1, # Scene ID, download status ID
-	"cid": -1  # Choice ID
-}
+# Event prop
+#const PROPERTIES := {
+#	"pid": -1, # Package (Catalog) ID
+#	"eid": -1, # Encounter ID
+#	"sid": -1, # Scene ID, download status ID
+#	"cid": -1  # Choice ID
+#}
 
 var event_queue: Array = []
 var event_request_in_flight := false
