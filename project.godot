@@ -19,10 +19,10 @@ config/icon="uid://cca3m4yid7ods"
 
 [autoload]
 
-EncounterAutoloadSingleton="*res://scenes/encounter_autoload_singleton.tscn"
-DownloadManagerAutoload="*res://scenes/download_manager_autoload.tscn"
 Event="*res://scenes/event.tscn"
 Settings="*res://scripts/settings.gd"
+EncounterAutoloadSingleton="*res://scenes/encounter_autoload_singleton.tscn"
+DownloadManagerAutoload="*res://scenes/download_manager_autoload.tscn"
 
 [display]
 
