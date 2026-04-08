@@ -1,8 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://d18qehi32shkx"]
-
-[ext_resource type="Script" uid="uid://c0e533tgs0ihb" path="res://scripts/events.gd" id="1_13bia"]
-
-[node name="Node" type="Node"]
-script = ExtResource("1_13bia")
-
-[node name="HTTPEvents" type="HTTPRequest" parent="."]
