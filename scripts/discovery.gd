@@ -12,6 +12,7 @@ const PACKAGE_LIST := "MainContainer/Body/PackageList"
 var remote_package_array: Array = []
 
 func _ready():
+	Event.log_event(Event.EVENT_DISCOVERY_ENTERED)
 	menu_button.pressed.connect(_on_menu_pressed)
 	http_package_list.request_completed.connect(_on_package_list_request_completed)
 	# Check signal is_connected to limit 1 connection on reload

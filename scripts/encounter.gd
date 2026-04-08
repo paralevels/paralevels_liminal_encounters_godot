@@ -52,6 +52,8 @@ var scene_offset: int = 0    # Scene array index offset
 # If previous_button was pressed in the previous scene,
 # hide previous_button in the current scene.
 var previous_button_pressed = false
+var logged_scene: int = -1
+var logged_encounter_end := false
 
 var image_bg_scroll_state: int = IMAGE_BG_SCROLL_CENTER_STATE
 var has_image_fg_left_top: bool = false
@@ -64,6 +66,8 @@ var has_image_fg_right: bool = false
 func _ready():
 	_ensure_user_content()
 	_load_encounter_data()
+	if not scenes.is_empty():
+		Event.log_encounter_event(Event.EVENT_ENCOUNTER_ENTERED, encounter_id, current_scene)
 	_setup_button_signals()
 	_show_scene()
 
@@ -133,6 +137,9 @@ func _show_scene():
 
 	# The End
 	if _encounter_completed():
+		if not logged_encounter_end:
+			logged_encounter_end = true
+			Event.log_encounter_event(Event.EVENT_ENCOUNTER_ENDED, encounter_id, last_scene)
 		_go_to_main_menu()
 		return
 
@@ -147,6 +154,10 @@ func _show_scene():
 	if not scene.get("image_bg", ""):
 		push_error("Required background image is missing.")
 		return
+
+	if logged_scene != current_scene:
+		logged_scene = current_scene
+		Event.log_encounter_event(Event.EVENT_ENCOUNTER_SCENE_CHANGED, encounter_id, current_scene)
 
 	# Reset background image
 	image_bg.texture = _load_texture(scene["image_bg"])
@@ -353,6 +364,11 @@ func _delete_choices():
 		choice_button.queue_free()
 
 func _on_choice_pressed(choice: EncounterDialogueChoice):
+	Event.log_encounter_event(
+		Event.EVENT_ENCOUNTER_CHOICE_MADE,
+		encounter_id,
+		current_scene,
+		choice.choice_id)
 	_delete_choices()
 
 	# Normally step 1 scene. Offset of 1 means step 2 scenes.

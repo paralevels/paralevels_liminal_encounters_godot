@@ -51,6 +51,7 @@ func _set_package_status(content_type: String, content_id: int, status: int) -> 
 	else:
 		package_status[key] = status
 		_write_save_file(content_type, content_id, status)
+	_log_download_status_event(content_type, content_id, status)
 	emit_signal("download_status_changed", content_type, content_id, status)
 
 func queue_package(package: Dictionary) -> void:
@@ -273,6 +274,36 @@ func _finish_download():
 		if downloads_queue.size() > 0:
 			# Start next download.
 			_process_queue()
+
+func _log_download_status_event(content_type: String, content_id: int, status: int) -> void:
+	var event_id := -1
+	match content_type:
+		"encounter":
+			match status:
+				STATUS_QUEUED:
+					event_id = Event.EVENT_ENCOUNTER_PACKAGE_QUEUED
+				STATUS_DOWNLOADING:
+					event_id = Event.EVENT_ENCOUNTER_PACKAGE_DOWNLOADING
+				STATUS_INSTALLING:
+					event_id = Event.EVENT_ENCOUNTER_PACKAGE_INSTALLING
+				STATUS_INSTALLED:
+					event_id = Event.EVENT_ENCOUNTER_PACKAGE_INSTALLED
+		"package":
+			match status:
+				STATUS_QUEUED:
+					event_id = Event.EVENT_DISCOVERY_PACKAGE_QUEUED
+				STATUS_DOWNLOADING:
+					event_id = Event.EVENT_DISCOVERY_PACKAGE_DOWNLOADING
+				STATUS_INSTALLING:
+					event_id = Event.EVENT_DISCOVERY_PACKAGE_INSTALLING
+				STATUS_INSTALLED:
+					event_id = Event.EVENT_DISCOVERY_PACKAGE_INSTALLED
+	if event_id < 0:
+		return
+	if content_type == "encounter":
+		Event.log_encounter_event(event_id, content_id, status)
+	else:
+		Event.log_package_event(event_id, content_id, status)
 
 func _request_remote_descriptor(content_type: String) -> void:
 	if pending_remote_list_type != "":
