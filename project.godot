@@ -20,8 +20,8 @@ config/icon="uid://cca3m4yid7ods"
 
 EncounterAutoloadSingleton="*res://scenes/encounter_autoload_singleton.tscn"
 DownloadManagerAutoload="*res://scenes/download_manager_autoload.tscn"
+Event="*res://scenes/event.tscn"
 Settings="*res://scripts/settings.gd"
-Events="*res://scripts/events.gd"
 
 [display]
 
