@@ -18,7 +18,7 @@ const EVENT_DISCOVERY_PACKAGE_DOWNLOADING = 22
 const EVENT_DISCOVERY_PACKAGE_INSTALLING  = 23
 const EVENT_DISCOVERY_PACKAGE_INSTALLED   = 24
 
-# Events app server
+# Event app server
 const APP_SERVER := "https://paralevels.com/api/event"
 
 # REQUEST METHOD
