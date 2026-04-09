@@ -88,6 +88,44 @@ text = "...loading."
 label_settings = SubResource("LabelSettings_uvlvc")
 vertical_alignment = 1
 
+[node name="HeaderMargin" type="MarginContainer" parent="MainContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Header" type="HBoxContainer" parent="MainContainer/HeaderMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 0
+
+[node name="CatalogHeader" type="Label" parent="MainContainer/HeaderMargin/Header"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Catalog"
+
+[node name="EncounterHeader" type="Label" parent="MainContainer/HeaderMargin/Header"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Encounter"
+
+[node name="Price" type="Label" parent="MainContainer/HeaderMargin/Header"]
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Price"
+
+[node name="Status" type="Label" parent="MainContainer/HeaderMargin/Header"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 32
+text = "Status"
+horizontal_alignment = 2
+
 [node name="Body" type="ScrollContainer" parent="MainContainer"]
 layout_mode = 2
 size_flags_vertical = 3
