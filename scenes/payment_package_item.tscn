@@ -13,6 +13,8 @@ script = ExtResource("1_ecusk")
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
 
 [node name="HBox" type="HBoxContainer" parent="MarginContainer"]
 layout_mode = 2
@@ -22,12 +24,15 @@ layout_mode = 2
 
 [node name="CatalogLabel" type="Label" parent="MarginContainer/HBox/VBox"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 
 [node name="EncounterLabel" type="Label" parent="MarginContainer/HBox/VBox"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 
 [node name="PriceLabel" type="Label" parent="MarginContainer/HBox/VBox"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 32
 
 [node name="CheckButton" type="CheckButton" parent="MarginContainer/HBox"]
 layout_mode = 2
