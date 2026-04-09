@@ -30,6 +30,9 @@ const CODE_INCLUDED_FREE = 100
 const CODE_DOWNLOAD_FREE = 101
 const CODE_DOWNLOAD_PAID = 102
 
+const PRICE_DOWNLOAD_PAID = 1 # Encounter package price
+# Use PRICE_ prefix for future prices
+
 # Store product IDs must match the products configured in Google Play Console
 # and App Store Connect.
 const PAYMENT_PRODUCT_PREFIX := "com.paralevels.liminalencounters.encounter_"
