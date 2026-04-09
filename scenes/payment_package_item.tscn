@@ -40,4 +40,5 @@ layout_mode = 2
 [node name="ReadyLabel" type="Label" parent="MarginContainer/HBox"]
 visible = false
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.47058824, 0.2509804, 1)
 text = "Ready"
