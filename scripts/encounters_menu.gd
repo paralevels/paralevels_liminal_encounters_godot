@@ -145,8 +145,6 @@ func _on_encounter_item_pressed(item: EncountersMenuItem) -> void:
 
 func _go_to_payment(item: EncountersMenuItem) -> void:
 	EncounterAutoloadSingleton.PAYMENT_ENCOUNTER_ID = item.encounter_id
-	EncounterAutoloadSingleton.PAYMENT_ENCOUNTER_TITLE = item.encounter_title
-	EncounterAutoloadSingleton.PAYMENT_CATALOG_ID = item.encounter_catalog_id
 	get_tree().change_scene_to_file(PAYMENT_SCENE)
 
 func _on_portal_pressed() -> void:
