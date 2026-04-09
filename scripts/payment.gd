@@ -2,9 +2,9 @@ extends Control
 
 const ANDROID_BILLING_CLIENT := preload("res://addons/GodotGooglePlayBilling/BillingClient.gd")
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
-const PRODUCT_TYPE_INAPP := 0
-const PURCHASE_STATE_PURCHASED := 1
-const BILLING_RESPONSE_OK := 0
+const PRODUCT_TYPE_INAPP := BillingClient.ProductType.INAPP
+const PURCHASE_STATE_PURCHASED := BillingClient.PurchaseState.PURCHASED
+const BILLING_RESPONSE_OK := BillingClient.BillingResponseCode.OK
 const PURCHASES_FILE := "user://data/purchases.json"
 
 @onready var status_label: Label = $MainContainer/MarginContainer/Status
