@@ -4,6 +4,7 @@ const CATALOGS_ITEM_SCENE := preload("res://scenes/catalogs_menu_item.tscn")
 const ENCOUNTERS_ITEM_SCENE := preload("res://scenes/encounters_menu_item.tscn")
 const ENCOUNTER_SCENE := "res://scenes/encounter.tscn"
 const DISCOVERY_SCENE := "res://scenes/discovery.tscn"
+const PAYMENT_SCENE := "res://scenes/payment.tscn"
 const SHOW_ALL_ID := 0
 
 @onready var current_catalog: Button = $MainLayout/CurrentCatalog
@@ -79,9 +80,10 @@ func _load_catalog_file(path: String) -> void:
 	if data.has("encounters") and data["encounters"] is Array:
 		for encounter in data["encounters"]:
 			var e: Dictionary = {
-				"id":      int(encounter.get("id", -1)),
-				"title":   str(encounter.get("title", "Untitled")),
-				"code":    int(encounter.get("code", Settings.CODE_DOWNLOAD_FREE)),
+				"id": int(encounter.get("id", -1)),
+				"catalog_id": int(encounter.get("catalog_id", data.get("id", -1))),
+				"title": str(encounter.get("title", "Untitled")),
+				"code": int(encounter.get("code", Settings.CODE_DOWNLOAD_FREE)),
 			}
 			catalogs[-1]["encounters"].append(e)
 
@@ -133,15 +135,19 @@ func _on_encounter_item_pressed(item: EncountersMenuItem) -> void:
 	if not item.is_encounter_installed():
 		if item.encounter_code == Settings.CODE_DOWNLOAD_FREE:
 			DownloadManagerAutoload.queue_encounter(item.encounter_id)
+		elif item.encounter_code == Settings.CODE_DOWNLOAD_PAID:
+			_go_to_payment(item)
 		return
 
-	if item.encounter_code == Settings.CODE_DOWNLOAD_PAID:
-		# Encounter is locked, switch to discovery scene to unlock
-		get_tree().change_scene_to_file(DISCOVERY_SCENE)
-	else:
-		# Switch to encounter scene
-		EncounterAutoloadSingleton.CURRENT_ENCOUNTER_ID = item.encounter_id
-		get_tree().change_scene_to_file(ENCOUNTER_SCENE)
+	# Switch to encounter scene
+	EncounterAutoloadSingleton.CURRENT_ENCOUNTER_ID = item.encounter_id
+	get_tree().change_scene_to_file(ENCOUNTER_SCENE)
+
+func _go_to_payment(item: EncountersMenuItem) -> void:
+	EncounterAutoloadSingleton.PAYMENT_ENCOUNTER_ID = item.encounter_id
+	EncounterAutoloadSingleton.PAYMENT_ENCOUNTER_TITLE = item.encounter_title
+	EncounterAutoloadSingleton.PAYMENT_CATALOG_ID = item.encounter_catalog_id
+	get_tree().change_scene_to_file(PAYMENT_SCENE)
 
 func _on_portal_pressed() -> void:
 	# Portal button pressed, switch to discover scene

@@ -6,6 +6,7 @@ class_name EncountersMenuItem
 @onready var status_label: Label = $MarginContainer/LabelContainer/StatusLabel
 
 var encounter_id: int
+var encounter_catalog_id: int
 var encounter_title: String
 var encounter_code: int
 
@@ -87,9 +88,10 @@ func _refresh_status() -> void:
 	_decorate_status()
 
 func setup_from_data(data: Dictionary) -> void:
-	encounter_id     = data.get("id", -1)
-	encounter_title  = data.get("title", "Untitled")
-	encounter_code   = data.get("code", Settings.CODE_DOWNLOAD_FREE)
+	encounter_id         = data.get("id", -1)
+	encounter_catalog_id = data.get("catalog_id", -1)
+	encounter_title      = data.get("title", "Untitled")
+	encounter_code       = data.get("code", Settings.CODE_DOWNLOAD_FREE)
 	name = "encounter_%d" % encounter_id
 	title_label.text = encounter_title
 	_refresh_status()
