@@ -2,9 +2,6 @@ extends Control
 
 const ANDROID_BILLING_CLIENT := preload("res://addons/GodotGooglePlayBilling/BillingClient.gd")
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
-const PRODUCT_TYPE_INAPP := BillingClient.ProductType.INAPP
-const PURCHASE_STATE_PURCHASED := BillingClient.PurchaseState.PURCHASED
-const BILLING_RESPONSE_OK := BillingClient.BillingResponseCode.OK
 const PURCHASES_FILE := "user://data/purchases.json"
 
 @onready var status_label: Label = $MainContainer/MarginContainer/Status
@@ -99,7 +96,7 @@ func _on_purchase_pressed() -> void:
 	if android_billing != null:
 		status_label.text = "Opening Google Play."
 		var result: Dictionary = android_billing.call("purchase", product_id)
-		if int(result.get("response_code", -1)) != BILLING_RESPONSE_OK:
+		if int(result.get("response_code", -1)) != BillingClient.BillingResponseCode.OK:
 			status_label.text = "Google Play purchase failed to open."
 	elif ios_iap != null:
 		status_label.text = "Opening App Store."
@@ -107,14 +104,14 @@ func _on_purchase_pressed() -> void:
 
 func _on_android_connected() -> void:
 	status_label.text = "Loading Google Play product."
-	android_billing.call("query_product_details", [product_id], PRODUCT_TYPE_INAPP)
-	android_billing.call("query_purchases", PRODUCT_TYPE_INAPP)
+	android_billing.call("query_product_details", [product_id], BillingClient.ProductType.INAPP)
+	android_billing.call("query_purchases", BillingClient.ProductType.INAPP)
 
 func _on_android_connect_error(response_code: int, debug_message: String) -> void:
 	_show_payment_unavailable("Google Play Billing failed: %s (%d)" % [debug_message, response_code])
 
 func _on_android_query_product_details_response(query_result: Dictionary) -> void:
-	if int(query_result.get("response_code", -1)) != BILLING_RESPONSE_OK:
+	if int(query_result.get("response_code", -1)) != BillingClient.BillingResponseCode.OK:
 		_show_payment_unavailable("Google Play product query failed.")
 		return
 
@@ -128,12 +125,12 @@ func _on_android_query_product_details_response(query_result: Dictionary) -> voi
 	status_label.text = "Ready for payment."
 
 func _on_android_query_purchases_response(query_result: Dictionary) -> void:
-	if int(query_result.get("response_code", -1)) != BILLING_RESPONSE_OK:
+	if int(query_result.get("response_code", -1)) != BillingClient.BillingResponseCode.OK:
 		return
 	_process_android_purchases(query_result.get("purchases", []))
 
 func _on_android_purchase_updated(result: Dictionary) -> void:
-	if int(result.get("response_code", -1)) != BILLING_RESPONSE_OK:
+	if int(result.get("response_code", -1)) != BillingClient.BillingResponseCode.OK:
 		status_label.text = "Payment was not completed."
 		return
 	_process_android_purchases(result.get("purchases", []))
@@ -149,7 +146,7 @@ func _process_android_purchases(purchases: Array) -> void:
 			return
 
 func _on_android_acknowledge_purchase_response(result: Dictionary) -> void:
-	if int(result.get("response_code", -1)) == BILLING_RESPONSE_OK:
+	if int(result.get("response_code", -1)) == BillingClient.BillingResponseCode.OK:
 		_complete_purchase("google_play", _purchase_id_from_android_purchase(pending_android_purchase))
 		pending_android_purchase = {}
 	else:
@@ -157,7 +154,8 @@ func _on_android_acknowledge_purchase_response(result: Dictionary) -> void:
 
 func _android_purchase_matches(purchase: Dictionary) -> bool:
 	var product_ids = purchase.get("product_ids", [])
-	return product_id in product_ids and int(purchase.get("purchase_state", -1)) == PURCHASE_STATE_PURCHASED
+	return product_id in product_ids and \
+		int(purchase.get("purchase_state", -1)) == BillingClient.PurchaseState.PURCHASED
 
 func _on_ios_iap_response(response_name: String, data: Dictionary) -> void:
 	match response_name:
