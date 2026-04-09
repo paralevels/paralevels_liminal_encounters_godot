@@ -30,6 +30,13 @@ const CODE_INCLUDED_FREE = 100
 const CODE_DOWNLOAD_FREE = 101
 const CODE_DOWNLOAD_PAID = 102
 
+# Store product IDs must match the products configured in Google Play Console
+# and App Store Connect.
+const PAYMENT_PRODUCT_PREFIX := "com.paralevels.liminalencounters.encounter_"
+
+func payment_product_id_for_encounter(encounter_id: int) -> String:
+	return "%s%d" % [PAYMENT_PRODUCT_PREFIX, encounter_id]
+
 # Colors
 const ACTION_GREEN = Color(0.0, 0.47, 0.25, 1.0)
 const PROGRESS_ORANGE = Color(1.0, 0.555, 0.27, 1.0)
