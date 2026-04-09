@@ -4,9 +4,9 @@ class_name PaymentPackageItem
 
 signal selection_changed(encounter_id: int, selected: bool)
 
-@onready var catalog_label: Label = $MarginContainer/HBox/VBox/CatalogLabel
-@onready var encounter_label: Label = $MarginContainer/HBox/VBox/EncounterLabel
-@onready var price_label: Label = $MarginContainer/HBox/VBox/PriceLabel
+@onready var catalog_label: Label = $MarginContainer/HBox/CatalogLabel
+@onready var encounter_label: Label = $MarginContainer/HBox/EncounterLabel
+@onready var price_label: Label = $MarginContainer/HBox/PriceLabel
 @onready var check_button: CheckButton = $MarginContainer/HBox/CheckButton
 @onready var ready_label: Label = $MarginContainer/HBox/ReadyLabel
 
