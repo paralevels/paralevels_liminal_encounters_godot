@@ -6,8 +6,6 @@ extends Node
 var CURRENT_CATALOG_ID : int = 0
 var CURRENT_ENCOUNTER_ID: int = -1
 var PAYMENT_ENCOUNTER_ID: int = -1
-var PAYMENT_ENCOUNTER_TITLE: String = ""
-var PAYMENT_CATALOG_ID: int = -1
 
 func _ensure_save_dir():
 	var dir := DirAccess.open("user://")

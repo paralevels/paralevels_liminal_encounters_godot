@@ -1,0 +1,38 @@
+[gd_scene load_steps=2 format=3 uid="uid://xnol1ya4todx"]
+
+[ext_resource type="Script" uid="uid://cml75j7s5bf0k" path="res://scripts/payment_package_item.gd" id="1_ecusk"]
+
+[node name="PaymentPackageItem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ecusk")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBox" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer/HBox"]
+layout_mode = 2
+
+[node name="CatalogLabel" type="Label" parent="MarginContainer/HBox/VBox"]
+layout_mode = 2
+
+[node name="EncounterLabel" type="Label" parent="MarginContainer/HBox/VBox"]
+layout_mode = 2
+
+[node name="PriceLabel" type="Label" parent="MarginContainer/HBox/VBox"]
+layout_mode = 2
+
+[node name="CheckButton" type="CheckButton" parent="MarginContainer/HBox"]
+layout_mode = 2
+
+[node name="ReadyLabel" type="Label" parent="MarginContainer/HBox"]
+visible = false
+layout_mode = 2
+text = "Ready"

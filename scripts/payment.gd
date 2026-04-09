@@ -1,6 +1,7 @@
 extends Control
 
 const ANDROID_BILLING_CLIENT := preload("res://addons/GodotGooglePlayBilling/BillingClient.gd")
+const PAYMENT_PACKAGE_ITEM_SCENE := preload("res://scenes/payment_package_item.tscn")
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
 const PURCHASES_FILE := "user://data/purchases.json"
 
@@ -8,48 +9,112 @@ const PURCHASES_FILE := "user://data/purchases.json"
 @onready var package_list: VBoxContainer = $MainContainer/Body/PackageList
 @onready var menu_button: Button = $MainContainer/Menu
 
-var encounter_id := -1
-var encounter_title := ""
-var product_id := ""
 var android_billing = null
 var ios_iap = null
 var purchase_button: Button = null
+var paid_encounters: Array = []
+var item_by_encounter_id: Dictionary = {}
+var paid_item_by_product_id: Dictionary = {}
+var selected_encounter_ids: Array = []
+var purchase_queue: Array = []
+var active_purchase: Dictionary = {}
 var pending_android_purchase: Dictionary = {}
+var store_ready := false
 
 func _ready():
 	menu_button.pressed.connect(_on_menu_pressed)
-	_load_payment_target()
+	_load_paid_encounters()
 	_build_payment_view()
 	_start_payment_service()
 
-func _load_payment_target() -> void:
-	encounter_id = EncounterAutoloadSingleton.PAYMENT_ENCOUNTER_ID
-	encounter_title = EncounterAutoloadSingleton.PAYMENT_ENCOUNTER_TITLE
-	product_id = Settings.payment_product_id_for_encounter(encounter_id)
+func _load_paid_encounters() -> void:
+	paid_encounters.clear()
+	var catalog_paths := _catalog_paths()
+	for path in catalog_paths:
+		var catalog := _read_catalog(path)
+		if catalog.is_empty():
+			continue
+		for encounter in catalog.get("encounters", []):
+			if int(encounter.get("code", Settings.CODE_DOWNLOAD_FREE)) != Settings.CODE_DOWNLOAD_PAID:
+				continue
+			var encounter_id := int(encounter.get("id", -1))
+			var item := {
+				"catalog_id": int(encounter.get("catalog_id", catalog.get("id", -1))),
+				"catalog_title": str(catalog.get("title", "Untitled Catalog")),
+				"encounter_id": encounter_id,
+				"encounter_title": str(encounter.get("title", "Untitled Encounter")),
+				"product_id": Settings.payment_product_id_for_encounter(encounter_id),
+				"purchased": _has_local_purchase(Settings.payment_product_id_for_encounter(encounter_id)),
+			}
+			paid_encounters.append(item)
+
+	paid_encounters.sort_custom(func(a: Dictionary, b: Dictionary): return int(a.get("encounter_id", -1)) < int(b.get("encounter_id", -1)))
+	_rebuild_paid_item_lookup()
+
+func _catalog_paths() -> Array:
+	var paths: Array = []
+	var dir := DirAccess.open(Settings.RES_CONTENT_CATALOGS)
+	if not dir:
+		return paths
+	for catalog_dir in dir.get_directories():
+		paths.append("%s/%s/%s" % [Settings.RES_CONTENT_CATALOGS, catalog_dir, Settings.CATALOG_FILE])
+	return paths
+
+func _read_catalog(path: String) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return {}
+	var file := FileAccess.open(path, FileAccess.READ)
+	if not file:
+		return {}
+	var text := file.get_as_text()
+	file.close()
+	var data: Variant = JSON.parse_string(text)
+	return data if data is Dictionary else {}
+
+func _rebuild_paid_item_lookup() -> void:
+	paid_item_by_product_id.clear()
+	for item in paid_encounters:
+		paid_item_by_product_id[str(item.get("product_id", ""))] = item
 
 func _build_payment_view() -> void:
 	for child in package_list.get_children():
 		child.queue_free()
 
-	if encounter_id < 0:
-		status_label.text = "No locked encounter selected."
+	item_by_encounter_id.clear()
+	selected_encounter_ids.clear()
+
+	if paid_encounters.is_empty():
+		status_label.text = "No paid encounters available."
 		return
 
-	var label := Label.new()
-	label.text = "%s\n%s" % [encounter_title, product_id]
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	package_list.add_child(label)
+	for item in paid_encounters:
+		var package_item: PaymentPackageItem = PAYMENT_PACKAGE_ITEM_SCENE.instantiate()
+		package_list.add_child(package_item)
+		package_item.setup_from_data(item)
+		package_item.selection_changed.connect(_on_package_selection_changed)
+		item_by_encounter_id[int(item.get("encounter_id", -1))] = package_item
 
 	purchase_button = Button.new()
-	purchase_button.text = "Buy and download"
+	purchase_button.text = "Buy selected"
 	purchase_button.disabled = true
+	purchase_button.custom_minimum_size = Vector2(0, 96)
 	purchase_button.pressed.connect(_on_purchase_pressed)
 	package_list.add_child(purchase_button)
 
-	status_label.text = "Preparing payment."
+	_preselect_requested_encounter()
+	status_label.text = "Choose the paid encounters you want."
+	_refresh_purchase_button()
+
+func _preselect_requested_encounter() -> void:
+	var encounter_id := EncounterAutoloadSingleton.PAYMENT_ENCOUNTER_ID
+	if encounter_id < 0:
+		return
+	var item: PaymentPackageItem = item_by_encounter_id.get(encounter_id, null)
+	if item and not item.purchased:
+		item.set_selected(true)
 
 func _start_payment_service() -> void:
-	if encounter_id < 0:
+	if paid_encounters.is_empty():
 		return
 	if OS.get_name() == "Android":
 		_start_android_billing()
@@ -60,8 +125,7 @@ func _start_payment_service() -> void:
 
 func _start_android_billing() -> void:
 	if not Engine.has_singleton("GodotGooglePlayBilling"):
-		_show_payment_unavailable(
-			"Google Play Billing is not installed. Add and enable the Godot Google Play Billing plugin.")
+		_show_payment_unavailable("Google Play Billing is not installed. Add and enable the Godot Google Play Billing plugin.")
 		return
 
 	android_billing = ANDROID_BILLING_CLIENT.new()
@@ -73,39 +137,98 @@ func _start_android_billing() -> void:
 	_connect_plugin_signal(android_billing, "acknowledge_purchase_response", _on_android_acknowledge_purchase_response)
 
 	status_label.text = "Connecting to Google Play."
-	android_billing.call("start_connection")
+	android_billing.start_connection()
 
 func _start_ios_iap() -> void:
 	if not Engine.has_singleton("IOSInAppPurchase"):
-		_show_payment_unavailable(
-			"Apple in-app purchase support is not installed. Add and enable an iOS IAP plugin.")
+		_show_payment_unavailable("Apple in-app purchase support is not installed. Add and enable an iOS IAP plugin.")
 		return
 
 	ios_iap = Engine.get_singleton("IOSInAppPurchase")
 	_connect_plugin_signal(ios_iap, "response", _on_ios_iap_response)
 	ios_iap.request("startUpdateTask", {})
-	status_label.text = "Loading App Store product."
-	ios_iap.request("products", {"productIDs": [product_id]})
+	status_label.text = "Loading App Store products."
+	ios_iap.request("products", {"productIDs": _all_product_ids()})
 	ios_iap.request("transactionCurrentEntitlements", {})
 
 func _connect_plugin_signal(plugin, signal_name: String, callback: Callable) -> void:
 	if plugin != null and plugin.has_signal(signal_name) and not plugin.is_connected(signal_name, callback):
 		plugin.connect(signal_name, callback)
 
+func _all_product_ids() -> PackedStringArray:
+	var product_ids := PackedStringArray()
+	for item in paid_encounters:
+		product_ids.append(str(item.get("product_id", "")))
+	return product_ids
+
+func _on_package_selection_changed(encounter_id: int, selected: bool) -> void:
+	if selected:
+		if not selected_encounter_ids.has(encounter_id):
+			selected_encounter_ids.append(encounter_id)
+	else:
+		selected_encounter_ids.erase(encounter_id)
+	_refresh_purchase_button()
+
+func _refresh_purchase_button() -> void:
+	if purchase_button == null:
+		return
+	var selected_count := _selected_unpurchased_items().size()
+	purchase_button.text = "Buy selected"
+	if selected_count > 0:
+		purchase_button.text = "Buy selected (%d)" % selected_count
+	purchase_button.disabled = not store_ready or selected_count == 0 or not purchase_queue.is_empty() or not active_purchase.is_empty()
+
+func _selected_unpurchased_items() -> Array:
+	var selected_items: Array = []
+	for item in paid_encounters:
+		var encounter_id := int(item.get("encounter_id", -1))
+		if selected_encounter_ids.has(encounter_id) and not bool(item.get("purchased", false)):
+			selected_items.append(item)
+	return selected_items
+
 func _on_purchase_pressed() -> void:
+	purchase_queue = _selected_unpurchased_items()
+	if purchase_queue.is_empty():
+		status_label.text = "Select at least one unpaid encounter."
+		_refresh_purchase_button()
+		return
+	status_label.text = "Starting purchase."
+	_start_next_purchase()
+
+func _start_next_purchase() -> void:
+	if purchase_queue.is_empty():
+		active_purchase = {}
+		status_label.text = "Selected encounters are ready and downloading."
+		_refresh_purchase_button()
+		return
+
+	active_purchase = purchase_queue.pop_front()
+	var product_id := str(active_purchase.get("product_id", ""))
+
+	for item in item_by_encounter_id.values():
+		item.set_selectable(false)
+
 	if android_billing != null:
-		status_label.text = "Opening Google Play."
-		var result: Dictionary = android_billing.call("purchase", product_id)
+		status_label.text = "Opening Google Play for %s." % str(active_purchase.get("encounter_title", ""))
+		var result: Dictionary = android_billing.purchase(product_id)
 		if int(result.get("response_code", -1)) != BillingClient.BillingResponseCode.OK:
 			status_label.text = "Google Play purchase failed to open."
+			active_purchase = {}
+			purchase_queue.clear()
+			_set_items_selectable(true)
+			_refresh_purchase_button()
 	elif ios_iap != null:
-		status_label.text = "Opening App Store."
+		status_label.text = "Opening App Store for %s." % str(active_purchase.get("encounter_title", ""))
 		ios_iap.request("purchase", {"productID": product_id})
 
+func _set_items_selectable(enabled: bool) -> void:
+	for item in item_by_encounter_id.values():
+		item.set_selectable(enabled)
+
 func _on_android_connected() -> void:
-	status_label.text = "Loading Google Play product."
-	android_billing.call("query_product_details", [product_id], BillingClient.ProductType.INAPP)
-	android_billing.call("query_purchases", BillingClient.ProductType.INAPP)
+	status_label.text = "Loading Google Play products."
+	android_billing.query_product_details(_all_product_ids(), BillingClient.ProductType.INAPP)
+	android_billing.query_purchases(BillingClient.ProductType.INAPP)
 
 func _on_android_connect_error(response_code: int, debug_message: String) -> void:
 	_show_payment_unavailable("Google Play Billing failed: %s (%d)" % [debug_message, response_code])
@@ -115,81 +238,156 @@ func _on_android_query_product_details_response(query_result: Dictionary) -> voi
 		_show_payment_unavailable("Google Play product query failed.")
 		return
 
-	var product_details: Array = query_result.get("product_details", [])
-	if product_details.is_empty():
-		_show_payment_unavailable("Product not found in Google Play: %s" % product_id)
+	store_ready = not query_result.get("product_details", []).is_empty()
+	if not store_ready:
+		_show_payment_unavailable("No Google Play products were found.")
 		return
-	if purchase_button:
-		purchase_button.disabled = false
-		purchase_button.text = "Buy and download"
-	status_label.text = "Ready for payment."
+	status_label.text = "Choose the paid encounters you want."
+	_set_items_selectable(true)
+	_refresh_purchase_button()
 
 func _on_android_query_purchases_response(query_result: Dictionary) -> void:
 	if int(query_result.get("response_code", -1)) != BillingClient.BillingResponseCode.OK:
 		return
-	_process_android_purchases(query_result.get("purchases", []))
+	_process_android_restore_purchases(query_result.get("purchases", []))
 
 func _on_android_purchase_updated(result: Dictionary) -> void:
 	if int(result.get("response_code", -1)) != BillingClient.BillingResponseCode.OK:
 		status_label.text = "Payment was not completed."
+		purchase_queue.clear()
+		active_purchase = {}
+		_set_items_selectable(true)
+		_refresh_purchase_button()
 		return
-	_process_android_purchases(result.get("purchases", []))
+	_process_android_new_purchase(result.get("purchases", []))
 
-func _process_android_purchases(purchases: Array) -> void:
+func _process_android_restore_purchases(purchases: Array) -> void:
 	for purchase in purchases:
-		if _android_purchase_matches(purchase):
-			if bool(purchase.get("is_acknowledged", false)):
-				_complete_purchase("google_play", _purchase_id_from_android_purchase(purchase))
-			else:
-				pending_android_purchase = purchase
-				android_billing.call("acknowledge_purchase", purchase.get("purchase_token", ""))
+		var encounter := _encounter_from_android_purchase(purchase)
+		if encounter.is_empty():
+			continue
+		var encounter_id := int(encounter.get("encounter_id", -1))
+		_apply_owned_purchase(encounter_id, "google_play", _purchase_id_from_android_purchase(purchase), true)
+
+func _process_android_new_purchase(purchases: Array) -> void:
+	for purchase in purchases:
+		var encounter := _encounter_from_android_purchase(purchase)
+		if encounter.is_empty():
+			continue
+		var encounter_id := int(encounter.get("encounter_id", -1))
+		if bool(purchase.get("is_acknowledged", false)):
+			_apply_owned_purchase(encounter_id, "google_play", _purchase_id_from_android_purchase(purchase), true)
 			return
+		pending_android_purchase = purchase
+		android_billing.acknowledge_purchase(str(purchase.get("purchase_token", "")))
+		return
+
+func _encounter_from_android_purchase(purchase: Dictionary) -> Dictionary:
+	var product_ids = purchase.get("product_ids", [])
+	for product in product_ids:
+		var product_id := str(product)
+		if int(purchase.get("purchase_state", -1)) == BillingClient.PurchaseState.PURCHASED \
+		and paid_item_by_product_id.has(product_id):
+			return paid_item_by_product_id[product_id]
+	return {}
 
 func _on_android_acknowledge_purchase_response(result: Dictionary) -> void:
 	if int(result.get("response_code", -1)) == BillingClient.BillingResponseCode.OK:
-		_complete_purchase("google_play", _purchase_id_from_android_purchase(pending_android_purchase))
+		var encounter := _encounter_from_android_purchase(pending_android_purchase)
+		if not encounter.is_empty():
+			_apply_owned_purchase(
+				int(encounter.get("encounter_id", -1)),
+				"google_play",
+				_purchase_id_from_android_purchase(pending_android_purchase),
+				true)
 		pending_android_purchase = {}
 	else:
 		status_label.text = "Payment acknowledgement failed."
-
-func _android_purchase_matches(purchase: Dictionary) -> bool:
-	var product_ids = purchase.get("product_ids", [])
-	return product_id in product_ids and \
-		int(purchase.get("purchase_state", -1)) == BillingClient.PurchaseState.PURCHASED
+		purchase_queue.clear()
+		active_purchase = {}
+		_set_items_selectable(true)
+		_refresh_purchase_button()
 
 func _on_ios_iap_response(response_name: String, data: Dictionary) -> void:
 	match response_name:
 		"products":
 			if data.get("result", "") == "success" and not data.get("products", []).is_empty():
-				if purchase_button:
-					purchase_button.disabled = false
-				status_label.text = "Ready for payment."
+				store_ready = true
+				status_label.text = "Choose the paid encounters you want."
+				_set_items_selectable(true)
+				_refresh_purchase_button()
 			else:
-				_show_payment_unavailable("Product not found in App Store: %s" % product_id)
+				_show_payment_unavailable("No App Store products were found.")
 		"purchase":
-			if data.get("result", "") == "success" and str(data.get("productID", "")) == product_id:
-				_complete_purchase("app_store", _purchase_id_from_ios_purchase(data))
+			if data.get("result", "") == "success":
+				var product_id := str(data.get("productID", ""))
+				if paid_item_by_product_id.has(product_id):
+					_apply_owned_purchase(
+						int(paid_item_by_product_id[product_id].get("encounter_id", -1)),
+						"app_store",
+						_purchase_id_from_ios_purchase(data),
+						true)
 			else:
 				status_label.text = "Payment was not completed."
+				purchase_queue.clear()
+				active_purchase = {}
+				_set_items_selectable(true)
+				_refresh_purchase_button()
 		"transactionCurrentEntitlements":
 			for transaction in data.get("transactions", []):
-				if str(transaction.get("productID", "")) == product_id:
-					_complete_purchase("app_store", _purchase_id_from_ios_purchase(transaction))
-					return
+				var product_id := str(transaction.get("productID", ""))
+				if paid_item_by_product_id.has(product_id):
+					_apply_owned_purchase(
+						int(paid_item_by_product_id[product_id].get("encounter_id", -1)),
+						"app_store",
+						_purchase_id_from_ios_purchase(transaction),
+						true)
 
-func _complete_purchase(store: String, purchase_id: String) -> void:
-	status_label.text = "Payment complete. Downloading encounter."
-	if purchase_button:
-		purchase_button.disabled = true
-	_write_purchase_privilege(store, purchase_id)
+func _apply_owned_purchase(encounter_id: int, store: String, purchase_id: String, queue_download: bool) -> void:
+	var product_id := Settings.payment_product_id_for_encounter(encounter_id)
+	var paid_item := _paid_item_by_encounter_id(encounter_id)
+	if not paid_item.is_empty():
+		paid_item["purchased"] = true
+		paid_item_by_product_id[product_id] = paid_item
+
+	var item: PaymentPackageItem = item_by_encounter_id.get(encounter_id, null)
+	if item:
+		item.set_purchased(true)
+
+	selected_encounter_ids.erase(encounter_id)
+	_write_purchase_privilege(store, purchase_id, paid_item)
+	if queue_download:
+		_queue_download_if_needed(encounter_id)
+
+	if not active_purchase.is_empty() and int(active_purchase.get("encounter_id", -1)) == encounter_id:
+		active_purchase = {}
+		_set_items_selectable(true)
+		_refresh_purchase_button()
+		_start_next_purchase()
+
+func _paid_item_by_encounter_id(encounter_id: int) -> Dictionary:
+	for item in paid_encounters:
+		if int(item.get("encounter_id", -1)) == encounter_id:
+			return item
+	return {}
+
+func _queue_download_if_needed(encounter_id: int) -> void:
+	if _is_encounter_installed(encounter_id):
+		return
 	DownloadManagerAutoload.queue_encounter(encounter_id)
 
-func _write_purchase_privilege(store: String, purchase_id: String) -> void:
+func _is_encounter_installed(encounter_id: int) -> bool:
+	var res_path := "%s/%d/%s" % [Settings.RES_CONTENT_ENCOUNTERS, encounter_id, Settings.ENCOUNTER_FILE]
+	var user_path := "%s/%d/%s" % [Settings.USER_CONTENT_ENCOUNTERS, encounter_id, Settings.ENCOUNTER_FILE]
+	return FileAccess.file_exists(res_path) or FileAccess.file_exists(user_path)
+
+func _write_purchase_privilege(store: String, purchase_id: String, paid_item: Dictionary) -> void:
 	_ensure_purchase_dir()
 	var purchases := _read_purchase_privileges()
+	var product_id := str(paid_item.get("product_id", ""))
 	purchases[product_id] = {
-		"catalog_id": EncounterAutoloadSingleton.PAYMENT_CATALOG_ID,
-		"encounter_id": encounter_id,
+		"catalog_id": int(paid_item.get("catalog_id", -1)),
+		"encounter_id": int(paid_item.get("encounter_id", -1)),
 		"purchase_id": purchase_id,
 		"product_id": product_id,
 		"store": store,
@@ -216,6 +414,9 @@ func _read_purchase_privileges() -> Dictionary:
 	var data: Variant = JSON.parse_string(text)
 	return data if data is Dictionary else {}
 
+func _has_local_purchase(product_id: String) -> bool:
+	return _read_purchase_privileges().has(product_id)
+
 func _ensure_purchase_dir() -> void:
 	var dir := DirAccess.open("user://")
 	if dir:
@@ -235,12 +436,14 @@ func _purchase_id_from_ios_purchase(purchase: Dictionary) -> String:
 		var value := str(purchase.get(key, ""))
 		if value != "":
 			return value
-	return str(purchase.get("productID", product_id))
+	return str(purchase.get("productID", ""))
 
 func _show_payment_unavailable(message: String) -> void:
+	store_ready = false
 	status_label.text = message
-	if purchase_button:
-		purchase_button.disabled = true
+	_set_items_selectable(false)
+	_refresh_purchase_button()
 
 func _on_menu_pressed() -> void:
+	EncounterAutoloadSingleton.PAYMENT_ENCOUNTER_ID = -1
 	get_tree().change_scene_to_file(MAIN_MENU)
