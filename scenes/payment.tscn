@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://co388ioyj5qka"]
 
 [ext_resource type="Script" uid="uid://bt2j8jiqv6vct" path="res://scripts/payment.gd" id="1_k43jj"]
-[ext_resource type="Texture2D" uid="uid://dpamogqua5ckq" path="res://assets/discovery_bg.webp" id="2_68l3s"]
+[ext_resource type="Texture2D" uid="uid://hsy35rs45vkb" path="res://assets/payment_bg.webp" id="2_k43jj"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ccxmg"]
 font_size = 48
@@ -50,7 +50,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("2_68l3s")
+texture = ExtResource("2_k43jj")
 expand_mode = 4
 stretch_mode = 6
 
