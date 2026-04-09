@@ -29,6 +29,7 @@ func _ready():
 
 func _load_paid_encounters() -> void:
 	paid_encounters.clear()
+	var local_purchases := _read_purchase_privileges()
 	var catalog_paths := _catalog_paths()
 	for path in catalog_paths:
 		var catalog := _read_catalog(path)
@@ -38,17 +39,21 @@ func _load_paid_encounters() -> void:
 			if int(encounter.get("code", Settings.CODE_DOWNLOAD_FREE)) != Settings.CODE_DOWNLOAD_PAID:
 				continue
 			var encounter_id := int(encounter.get("id", -1))
+			var product_id := Settings.payment_product_id_for_encounter(encounter_id)
 			var item := {
 				"catalog_id": int(encounter.get("catalog_id", catalog.get("id", -1))),
 				"catalog_title": str(catalog.get("title", "Untitled Catalog")),
 				"encounter_id": encounter_id,
 				"encounter_title": str(encounter.get("title", "Untitled Encounter")),
-				"product_id": Settings.payment_product_id_for_encounter(encounter_id),
-				"purchased": _has_local_purchase(Settings.payment_product_id_for_encounter(encounter_id)),
+				"product_id": product_id,
+				"purchased": local_purchases.has(product_id),
 			}
 			paid_encounters.append(item)
 
-	paid_encounters.sort_custom(func(a: Dictionary, b: Dictionary): return int(a.get("encounter_id", -1)) < int(b.get("encounter_id", -1)))
+	paid_encounters.sort_custom(
+		func(a: Dictionary, b: Dictionary):
+			return int(a.get("encounter_id", -1)) < int(b.get("encounter_id", -1)))
+
 	_rebuild_paid_item_lookup()
 
 func _catalog_paths() -> Array:
