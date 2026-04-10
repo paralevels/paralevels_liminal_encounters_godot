@@ -4,6 +4,7 @@ const ANDROID_BILLING_CLIENT := preload("res://addons/GodotGooglePlayBilling/Bil
 const PAYMENT_PACKAGE_ITEM_SCENE := preload("res://scenes/payment_package_item.tscn")
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
 const PURCHASES_FILE := "user://data/purchases.json"
+const BUY_SELECTED_TEXT := "Buy Selected"
 
 @onready var status_label: Label = $MainContainer/MarginContainer/Status
 @onready var package_list: VBoxContainer = $MainContainer/Body/PackageList
@@ -100,7 +101,7 @@ func _build_payment_view() -> void:
 		item_by_encounter_id[int(item.get("encounter_id", -1))] = package_item
 
 	purchase_button = Button.new()
-	purchase_button.text = "Buy selected"
+	purchase_button.text = BUY_SELECTED_TEXT
 	purchase_button.disabled = true
 	purchase_button.custom_minimum_size = Vector2(0, 96)
 	purchase_button.pressed.connect(_on_purchase_pressed)
@@ -178,9 +179,9 @@ func _refresh_purchase_button() -> void:
 	if purchase_button == null:
 		return
 	var selected_count := _selected_unpurchased_items().size()
-	purchase_button.text = "Buy selected"
+	purchase_button.text = BUY_SELECTED_TEXT
 	if selected_count > 0:
-		purchase_button.text = "Buy selected (%d)" % selected_count
+		purchase_button.text = "%s (%d)" % [BUY_SELECTED_TEXT, selected_count]
 	purchase_button.disabled = not store_ready or selected_count == 0 or not purchase_queue.is_empty() or not active_purchase.is_empty()
 
 func _selected_unpurchased_items() -> Array:
