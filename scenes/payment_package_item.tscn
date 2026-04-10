@@ -1,6 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://xnol1ya4todx"]
+[gd_scene load_steps=6 format=3 uid="uid://xnol1ya4todx"]
 
 [ext_resource type="Script" uid="uid://cml75j7s5bf0k" path="res://scripts/payment_package_item.gd" id="1_ecusk"]
+[ext_resource type="Texture2D" uid="uid://cujjwmvrj0pcl" path="res://ui/toggle/toggle-on-80.png" id="2_iu0qd"]
+[ext_resource type="Texture2D" uid="uid://fo10hgea0gtj" path="res://ui/toggle/toggle-off-80.png" id="3_vw1rf"]
+[ext_resource type="Texture2D" uid="uid://bgrap22ormjse" path="res://ui/toggle/toggle-on-disabled-80.png" id="4_xci0w"]
+[ext_resource type="Texture2D" uid="uid://d3ijhcjayhdub" path="res://ui/toggle/toggle-off-disabled-80.png" id="5_hw5lb"]
 
 [node name="PaymentPackageItem" type="Control"]
 custom_minimum_size = Vector2(1080, 96)
@@ -59,7 +63,16 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(120, 80)
 layout_mode = 2
 size_flags_vertical = 4
+theme_override_icons/checked = ExtResource("2_iu0qd")
+theme_override_icons/unchecked = ExtResource("3_vw1rf")
+theme_override_icons/checked_disabled = ExtResource("4_xci0w")
+theme_override_icons/unchecked_disabled = ExtResource("5_hw5lb")
+theme_override_icons/checked_mirrored = ExtResource("2_iu0qd")
+theme_override_icons/unchecked_mirrored = ExtResource("3_vw1rf")
+theme_override_icons/checked_disabled_mirrored = ExtResource("4_xci0w")
+theme_override_icons/unchecked_disabled_mirrored = ExtResource("5_hw5lb")
 alignment = 1
+icon_alignment = 1
 
 [node name="ReadyLabel" type="Label" parent="MarginContainer/HBox"]
 visible = false
@@ -68,5 +81,5 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.47058824, 0.2509804, 1)
 theme_override_font_sizes/font_size = 32
 text = "Ready"
-horizontal_alignment = 2
+horizontal_alignment = 1
 vertical_alignment = 1
