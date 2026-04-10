@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://co388ioyj5qka"]
+[gd_scene load_steps=17 format=3 uid="uid://co388ioyj5qka"]
 
 [ext_resource type="Script" uid="uid://bt2j8jiqv6vct" path="res://scripts/payment.gd" id="1_k43jj"]
 [ext_resource type="Texture2D" uid="uid://hsy35rs45vkb" path="res://assets/payment_bg.webp" id="2_k43jj"]
@@ -12,6 +12,24 @@ font_size = 32
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_scroll_panel"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_scroll_focus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k43jj"]
+bg_color = Color(0, 0.47058824, 0.2509804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_68l3s"]
+bg_color = Color(0, 0.47058824, 0.2509804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5mbi3"]
+bg_color = Color(0, 0.47058824, 0.2509804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gbixf"]
+bg_color = Color(0, 0.47058824, 0.2509804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xkqon"]
+bg_color = Color(0, 0.47058824, 0.2509804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gfvfk"]
+bg_color = Color(0, 0.47058824, 0.2509804, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ccxmg"]
 content_margin_left = 24.0
@@ -144,9 +162,18 @@ mouse_filter = 2
 theme_override_constants/separation = 8
 
 [node name="Purchase" type="Button" parent="MainContainer"]
+custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_k43jj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_68l3s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5mbi3")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_gbixf")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_xkqon")
+theme_override_styles/focus = SubResource("StyleBoxFlat_gfvfk")
+disabled = true
 text = "Purchase Selected"
+icon_alignment = 1
 
 [node name="Menu" type="Button" parent="MainContainer"]
 custom_minimum_size = Vector2(0, 96)

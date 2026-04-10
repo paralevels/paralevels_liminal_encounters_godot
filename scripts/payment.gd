@@ -4,17 +4,14 @@ const ANDROID_BILLING_CLIENT := preload("res://addons/GodotGooglePlayBilling/Bil
 const PAYMENT_PACKAGE_ITEM_SCENE := preload("res://scenes/payment_package_item.tscn")
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
 const PURCHASES_FILE := "user://data/purchases.json"
-const BUY_SELECTED_TEXT := "Buy Selected"
-const BUY_SELECTED_SIZE := 32
 
 @onready var status_label: Label = $MainContainer/MarginContainer/Status
 @onready var package_list: VBoxContainer = $MainContainer/Body/PackageList
-@onready var purchase_button_2: Button = $MainContainer/Purchase
+@onready var purchase_button: Button = $MainContainer/Purchase
 @onready var menu_button: Button = $MainContainer/Menu
 
 var android_billing = null
 var ios_iap = null
-var purchase_button: Button = null
 var paid_encounters: Array = []
 var item_by_encounter_id: Dictionary = {}
 var paid_item_by_product_id: Dictionary = {}
@@ -25,6 +22,8 @@ var pending_android_purchase: Dictionary = {}
 var store_ready := false
 
 func _ready():
+	if not purchase_button.pressed.is_connected(_on_purchase_pressed):
+		purchase_button.pressed.connect(_on_purchase_pressed)
 	menu_button.pressed.connect(_on_menu_pressed)
 	_load_paid_encounters()
 	_build_payment_view()
@@ -105,18 +104,6 @@ func _build_payment_view() -> void:
 		package_item.selection_changed.connect(_on_package_selection_changed)
 		item_by_encounter_id[int(item.get("encounter_id", -1))] = package_item
 
-	purchase_button = Button.new()
-	purchase_button.text = BUY_SELECTED_TEXT
-	purchase_button.disabled = true
-	purchase_button.custom_minimum_size = Vector2(0, 96)
-	purchase_button.add_theme_font_size_override("font_size", BUY_SELECTED_SIZE)
-	purchase_button.add_theme_color_override("font_color", Settings.ACTION_GREEN)
-	purchase_button.add_theme_color_override("font_hover_color", Settings.ACTION_GREEN)
-	purchase_button.add_theme_color_override("font_pressed_color", Settings.ACTION_GREEN)
-	purchase_button.add_theme_color_override("font_focus_color", Settings.ACTION_GREEN)
-	purchase_button.pressed.connect(_on_purchase_pressed)
-	package_list.add_child(purchase_button)
-
 	_preselect_requested_encounter()
 	status_label.text = "Choose the paid encounters you want."
 	_refresh_purchase_button()
@@ -189,10 +176,12 @@ func _refresh_purchase_button() -> void:
 	if purchase_button == null:
 		return
 	var selected_count := _selected_unpurchased_items().size()
-	purchase_button.text = BUY_SELECTED_TEXT
+	purchase_button.text = "Purchase Selected" # Reset button text
 	if selected_count > 0:
-		purchase_button.text = "%s (%d)" % [BUY_SELECTED_TEXT, selected_count]
-	purchase_button.disabled = not store_ready or selected_count == 0 or not purchase_queue.is_empty() or not active_purchase.is_empty()
+		purchase_button.text = "%s (%d)" % [purchase_button.text, selected_count]
+	purchase_button.disabled = \
+		not store_ready or selected_count == 0 or not purchase_queue.is_empty() \
+		or not active_purchase.is_empty()
 
 func _selected_unpurchased_items() -> Array:
 	var selected_items: Array = []
