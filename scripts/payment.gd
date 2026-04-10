@@ -5,6 +5,7 @@ const PAYMENT_PACKAGE_ITEM_SCENE := preload("res://scenes/payment_package_item.t
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
 const PURCHASES_FILE := "user://data/purchases.json"
 const BUY_SELECTED_TEXT := "Buy Selected"
+const BUY_SELECTED_SIZE := 32
 
 @onready var status_label: Label = $MainContainer/MarginContainer/Status
 @onready var package_list: VBoxContainer = $MainContainer/Body/PackageList
@@ -104,6 +105,11 @@ func _build_payment_view() -> void:
 	purchase_button.text = BUY_SELECTED_TEXT
 	purchase_button.disabled = true
 	purchase_button.custom_minimum_size = Vector2(0, 96)
+	purchase_button.add_theme_font_size_override("font_size", BUY_SELECTED_SIZE)
+	purchase_button.add_theme_color_override("font_color", Settings.ACTION_GREEN)
+	purchase_button.add_theme_color_override("font_hover_color", Settings.ACTION_GREEN)
+	purchase_button.add_theme_color_override("font_pressed_color", Settings.ACTION_GREEN)
+	purchase_button.add_theme_color_override("font_focus_color", Settings.ACTION_GREEN)
 	purchase_button.pressed.connect(_on_purchase_pressed)
 	package_list.add_child(purchase_button)
 
