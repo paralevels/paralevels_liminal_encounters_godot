@@ -9,6 +9,7 @@ const BUY_SELECTED_SIZE := 32
 
 @onready var status_label: Label = $MainContainer/MarginContainer/Status
 @onready var package_list: VBoxContainer = $MainContainer/Body/PackageList
+@onready var purchase_button_2: Button = $MainContainer/Purchase
 @onready var menu_button: Button = $MainContainer/Menu
 
 var android_billing = null
