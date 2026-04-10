@@ -90,9 +90,9 @@ vertical_alignment = 1
 
 [node name="HeaderMargin" type="MarginContainer" parent="MainContainer"]
 layout_mode = 2
-theme_override_constants/margin_left = 12
+theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 12
+theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 12
 
 [node name="Header" type="HBoxContainer" parent="MainContainer/HeaderMargin"]
