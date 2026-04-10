@@ -96,6 +96,8 @@ func _build_payment_view() -> void:
 
 	if paid_encounters.is_empty():
 		status_label.text = "No paid encounters available."
+		purchase_button.text = PURCHASE_BUTTON_BASE_TEXT
+		purchase_button.disabled = true
 		return
 
 	for item in paid_encounters:
