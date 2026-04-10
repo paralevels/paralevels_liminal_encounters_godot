@@ -60,11 +60,14 @@ func _load_paid_encounters() -> void:
 
 func _catalog_paths() -> Array:
 	var paths: Array = []
-	var dir := DirAccess.open(Settings.RES_CONTENT_CATALOGS)
-	if not dir:
-		return paths
-	for catalog_dir in dir.get_directories():
-		paths.append("%s/%s/%s" % [Settings.RES_CONTENT_CATALOGS, catalog_dir, Settings.CATALOG_FILE])
+	for catalogs_dir in [Settings.RES_CONTENT_CATALOGS, Settings.USER_CONTENT_CATALOGS]:
+		var dir := DirAccess.open(catalogs_dir)
+		if not dir:
+			continue
+		for catalog_dir in dir.get_directories():
+			var path := "%s/%s/%s" % [catalogs_dir, catalog_dir, Settings.CATALOG_FILE]
+			if not paths.has(path):
+				paths.append(path)
 	return paths
 
 func _read_catalog(path: String) -> Dictionary:
