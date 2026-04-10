@@ -222,9 +222,9 @@ func _on_purchase_pressed() -> void:
 		{
 			"purchase_source": "direct",
 			"purchase_timestamp": _utc_timestamp(),
-			"selected_eids": _selected_encounter_ids_payload(),
-			"selected_pids": _selected_catalog_ids_payload(),
-			"selected_product_ids": _selected_product_ids_payload(),
+			"selected_eids": purchase_queue.map(func(item): return int(item.get("encounter_id", -1))),
+			"selected_pids": purchase_queue.map(func(item): return int(item.get("catalog_id", -1))),
+			"selected_product_ids": purchase_queue.map(func(item): return str(item.get("product_id", ""))),
 		}
 	)
 	status_label.text = "Starting purchase."
@@ -560,24 +560,6 @@ func _log_payment_entered() -> void:
 		encounter_id,
 		{}
 	)
-
-func _selected_encounter_ids_payload() -> Array:
-	var encounter_ids: Array = []
-	for item in _selected_unpurchased_items():
-		encounter_ids.append(int(item.get("encounter_id", -1)))
-	return encounter_ids
-
-func _selected_catalog_ids_payload() -> Array:
-	var catalog_ids: Array = []
-	for item in _selected_unpurchased_items():
-		catalog_ids.append(int(item.get("catalog_id", -1)))
-	return catalog_ids
-
-func _selected_product_ids_payload() -> Array:
-	var product_ids: Array = []
-	for item in _selected_unpurchased_items():
-		product_ids.append(str(item.get("product_id", "")))
-	return product_ids
 
 func _log_purchase_failure(
 	paid_item: Dictionary,
