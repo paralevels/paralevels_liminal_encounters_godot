@@ -222,9 +222,9 @@ func _on_purchase_pressed() -> void:
 		{
 			"purchase_source": "direct",
 			"purchase_timestamp": _utc_timestamp(),
-			"selected_eids": purchase_queue.map(func(item): return int(item.get("encounter_id", -1))),
-			"selected_pids": purchase_queue.map(func(item): return int(item.get("catalog_id", -1))),
-			"selected_product_ids": purchase_queue.map(func(item): return str(item.get("product_id", ""))),
+			"selected_eids": purchase_queue.map(func(item): return item.get("encounter_id", -1)),
+			"selected_pids": purchase_queue.map(func(item): return item.get("catalog_id", -1)),
+			"selected_product_ids": purchase_queue.map(func(item): return item.get("product_id", "")),
 		}
 	)
 	status_label.text = "Starting purchase."
