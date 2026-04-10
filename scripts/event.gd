@@ -46,6 +46,12 @@ const BODY := {
 #	"eid": -1, # Encounter ID
 #	"sid": -1, # Scene ID, download status ID
 #	"cid": -1  # Choice ID
+#	"store": "app_store",
+#	"product_id": "com.paralevels.liminalencounters.encounter_1000000",
+#	"purchase_id": "1000001234567890",
+#	"purchase_state": "success",
+#	"purchase_source": "direct",
+#	"purchase_timestamp": "2025-09-09T14:35:00Z"
 #}
 
 var event_queue: Array = []
