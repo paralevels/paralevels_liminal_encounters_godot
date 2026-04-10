@@ -1,10 +1,22 @@
-[gd_scene load_steps=6 format=3 uid="uid://xnol1ya4todx"]
+[gd_scene load_steps=12 format=3 uid="uid://xnol1ya4todx"]
 
 [ext_resource type="Script" uid="uid://cml75j7s5bf0k" path="res://scripts/payment_package_item.gd" id="1_ecusk"]
 [ext_resource type="Texture2D" uid="uid://cujjwmvrj0pcl" path="res://ui/toggle/toggle-on-80.png" id="2_iu0qd"]
 [ext_resource type="Texture2D" uid="uid://fo10hgea0gtj" path="res://ui/toggle/toggle-off-80.png" id="3_vw1rf"]
 [ext_resource type="Texture2D" uid="uid://bgrap22ormjse" path="res://ui/toggle/toggle-on-disabled-80.png" id="4_xci0w"]
 [ext_resource type="Texture2D" uid="uid://d3ijhcjayhdub" path="res://ui/toggle/toggle-off-disabled-80.png" id="5_hw5lb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xci0w"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hw5lb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cg0j7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_enjcv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cxhdr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_seo5x"]
 
 [node name="PaymentPackageItem" type="Control"]
 custom_minimum_size = Vector2(1080, 96)
@@ -63,6 +75,12 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(120, 80)
 layout_mode = 2
 size_flags_vertical = 4
+theme_override_styles/normal = SubResource("StyleBoxEmpty_xci0w")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_hw5lb")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_cg0j7")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_enjcv")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_cxhdr")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_seo5x")
 theme_override_icons/checked = ExtResource("2_iu0qd")
 theme_override_icons/unchecked = ExtResource("3_vw1rf")
 theme_override_icons/checked_disabled = ExtResource("4_xci0w")
