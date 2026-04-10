@@ -4,6 +4,7 @@ const ANDROID_BILLING_CLIENT := preload("res://addons/GodotGooglePlayBilling/Bil
 const PAYMENT_PACKAGE_ITEM_SCENE := preload("res://scenes/payment_package_item.tscn")
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
 const PURCHASES_FILE := "user://data/purchases.json"
+const PURCHASE_BUTTON_BASE_TEXT := "Purchase Selected"
 
 @onready var status_label: Label = $MainContainer/MarginContainer/Status
 @onready var package_list: VBoxContainer = $MainContainer/Body/PackageList
@@ -176,7 +177,7 @@ func _refresh_purchase_button() -> void:
 	if purchase_button == null:
 		return
 	var selected_count := _selected_unpurchased_items().size()
-	purchase_button.text = "Purchase Selected" # Reset button text
+	purchase_button.text = PURCHASE_BUTTON_BASE_TEXT
 	if selected_count > 0:
 		purchase_button.text = "%s (%d)" % [purchase_button.text, selected_count]
 	purchase_button.disabled = \
