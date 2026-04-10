@@ -17,6 +17,12 @@ const EVENT_DISCOVERY_PACKAGE_QUEUED      = 21
 const EVENT_DISCOVERY_PACKAGE_DOWNLOADING = 22
 const EVENT_DISCOVERY_PACKAGE_INSTALLING  = 23
 const EVENT_DISCOVERY_PACKAGE_INSTALLED   = 24
+const EVENT_PAYMENT_ENTERED               = 30
+const EVENT_PAYMENT_PACKAGE_TOGGLED_TRUE  = 31
+const EVENT_PAYMENT_PACKAGE_TOGGLED_FALSE = 32
+const EVENT_PAYMENT_PURCHASE_BUTTON_PRESSED = 33
+const EVENT_PAYMENT_PURCHASE_RESPONSE_SUCCESS = 34
+const EVENT_PAYMENT_PURCHASE_RESPONSE_FAILURE = 35
 
 # Event app server
 const APP_SERVER := "https://paralevels.com/api/event"
@@ -45,13 +51,19 @@ const BODY := {
 #	"pid": -1, # Package (Catalog) ID
 #	"eid": -1, # Encounter ID
 #	"sid": -1, # Scene ID, download status ID
-#	"cid": -1  # Choice ID
+#	"cid": -1, # Choice ID
 #	"store": "app_store",
 #	"product_id": "com.paralevels.liminalencounters.encounter_1000000",
 #	"purchase_id": "1000001234567890",
 #	"purchase_state": "success",
 #	"purchase_source": "direct",
-#	"purchase_timestamp": "2025-09-09T14:35:00Z"
+#	"purchase_timestamp": "2025-09-09T14:35:00Z",
+#	"selected_eids": "1000000",
+#	"selected_pids": "1000",
+#	"selected_product_ids": "com.paralevels.liminalencounters.encounter_1000000",
+#	"failure_stage": "",
+#	"failure_code": "",
+#	"failure_message": ""
 #}
 
 var event_queue: Array = []
@@ -92,6 +104,21 @@ func log_package_event(event_id: int, package_id: int, status_id: int = -1) -> v
 	}
 	if status_id >= 0:
 		prop["sid"] = status_id
+	log_event(event_id, prop)
+
+func log_payment_event(
+	event_id: int,
+	catalog_id: int = -1,
+	encounter_id: int = -1,
+	extra_prop: Dictionary = {}
+) -> void:
+	var prop := {}
+	if catalog_id >= 0:
+		prop["pid"] = catalog_id
+	if encounter_id >= 0:
+		prop["eid"] = encounter_id
+	for key in extra_prop.keys():
+		prop[key] = extra_prop[key]
 	log_event(event_id, prop)
 
 func _process_event_queue() -> void:
