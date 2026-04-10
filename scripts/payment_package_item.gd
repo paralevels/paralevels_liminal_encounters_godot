@@ -37,7 +37,7 @@ func set_purchased(is_purchased: bool) -> void:
 func set_selected(selected: bool) -> void:
 	if purchased or check_button.disabled:
 		return
-	check_button.button_pressed = selected
+	check_button.set_pressed_no_signal(selected)
 
 func set_selectable(enabled: bool) -> void:
 	if not purchased:
