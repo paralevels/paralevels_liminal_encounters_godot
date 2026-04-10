@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://co388ioyj5qka"]
+[gd_scene load_steps=11 format=3 uid="uid://co388ioyj5qka"]
 
 [ext_resource type="Script" uid="uid://bt2j8jiqv6vct" path="res://scripts/payment.gd" id="1_k43jj"]
 [ext_resource type="Texture2D" uid="uid://hsy35rs45vkb" path="res://assets/payment_bg.webp" id="2_k43jj"]
@@ -8,6 +8,10 @@ font_size = 48
 
 [sub_resource type="LabelSettings" id="LabelSettings_uvlvc"]
 font_size = 32
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_scroll_panel"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_scroll_focus"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ccxmg"]
 content_margin_left = 24.0
@@ -129,6 +133,9 @@ horizontal_alignment = 2
 [node name="Body" type="ScrollContainer" parent="MainContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_scroll_panel")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_scroll_focus")
+horizontal_scroll_mode = 0
 
 [node name="PackageList" type="VBoxContainer" parent="MainContainer/Body"]
 layout_mode = 2

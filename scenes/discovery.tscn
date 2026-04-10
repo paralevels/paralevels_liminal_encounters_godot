@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://ccxhyn3av2dvl"]
+[gd_scene load_steps=11 format=3 uid="uid://ccxhyn3av2dvl"]
 
 [ext_resource type="Script" uid="uid://bxjmvgvdwh57n" path="res://scripts/discovery.gd" id="1_ccxmg"]
 [ext_resource type="Texture2D" uid="uid://dpamogqua5ckq" path="res://assets/discovery_bg.webp" id="2_uvlvc"]
@@ -8,6 +8,10 @@ font_size = 48
 
 [sub_resource type="LabelSettings" id="LabelSettings_uvlvc"]
 font_size = 32
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mh4dm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_scroll_focus"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ccxmg"]
 content_margin_left = 24.0
@@ -91,6 +95,9 @@ vertical_alignment = 1
 [node name="Body" type="ScrollContainer" parent="MainContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_mh4dm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_scroll_focus")
+horizontal_scroll_mode = 0
 
 [node name="PackageList" type="VBoxContainer" parent="MainContainer/Body"]
 layout_mode = 2
