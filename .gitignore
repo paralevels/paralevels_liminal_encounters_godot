@@ -1,6 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+/keystores/
+*.keystore
+*.jks
 
 .DS_Store
 *.uid
