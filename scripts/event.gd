@@ -53,14 +53,14 @@ const BODY := {
 #	"sid": -1, # Scene ID, download status ID
 #	"cid": -1, # Choice ID
 #	"store": "app_store",
-#	"product_id": "com.paralevels.liminalencounters.encounter_1000000",
+#	"product_id": "com.paralevels.liminalencounters.encounter.1000000.1",
 #	"purchase_id": "1000001234567890",
 #	"purchase_state": "success",
 #	"purchase_source": "direct",
 #	"purchase_timestamp": "2025-09-09T14:35:00Z",
 #	"selected_eids": "1000000",
 #	"selected_pids": "1000",
-#	"selected_product_ids": "com.paralevels.liminalencounters.encounter_1000000",
+#	"selected_product_ids": "com.paralevels.liminalencounters.encounter.1000000.1",
 #	"failure_stage": "",
 #	"failure_code": "",
 #	"failure_message": ""
