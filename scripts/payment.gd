@@ -43,14 +43,14 @@ func _load_paid_encounters() -> void:
 			if int(encounter.get("code", Settings.CODE_DOWNLOAD_FREE)) != Settings.CODE_DOWNLOAD_PAID:
 				continue
 			var encounter_id := int(encounter.get("id", -1))
-			var product_id := Settings.payment_product_id_for_encounter(encounter_id)
+			var product_id := _product_id_for_encounter(encounter, encounter_id)
 			var item := {
 				"catalog_id": int(encounter.get("catalog_id", catalog.get("id", -1))),
 				"catalog_title": str(catalog.get("title", "Untitled Catalog")),
 				"encounter_id": encounter_id,
 				"encounter_title": str(encounter.get("title", "Untitled Encounter")),
 				"product_id": product_id,
-				"purchased": local_purchases.has(product_id),
+				"purchased": _has_local_purchase(local_purchases, encounter_id, product_id),
 			}
 			paid_encounters.append(item)
 
@@ -82,6 +82,12 @@ func _read_catalog(path: String) -> Dictionary:
 	file.close()
 	var data: Variant = JSON.parse_string(text)
 	return data if data is Dictionary else {}
+
+func _product_id_for_encounter(encounter: Dictionary, encounter_id: int) -> String:
+	var product_id := str(encounter.get("product_id", ""))
+	if product_id != "":
+		return product_id
+	return Settings.payment_product_id_for_encounter(encounter_id)
 
 func _rebuild_paid_item_lookup() -> void:
 	paid_item_by_product_id.clear()
@@ -438,8 +444,8 @@ func _apply_owned_purchase(
 	purchase_source: String,
 	queue_download: bool
 ) -> void:
-	var product_id := Settings.payment_product_id_for_encounter(encounter_id)
 	var paid_item := _paid_item_by_encounter_id(encounter_id)
+	var product_id := str(paid_item.get("product_id", Settings.payment_product_id_for_encounter(encounter_id)))
 	if not paid_item.is_empty():
 		paid_item["purchased"] = true
 		paid_item_by_product_id[product_id] = paid_item
@@ -492,7 +498,7 @@ func _write_purchase_privilege(store: String, purchase_id: String, paid_item: Di
 	_ensure_purchase_dir()
 	var purchases := _read_purchase_privileges()
 	var product_id := str(paid_item.get("product_id", ""))
-	purchases[product_id] = {
+	purchases[_purchase_entitlement_key(int(paid_item.get("encounter_id", -1)))] = {
 		"catalog_id": int(paid_item.get("catalog_id", -1)),
 		"encounter_id": int(paid_item.get("encounter_id", -1)),
 		"purchase_id": purchase_id,
@@ -521,8 +527,13 @@ func _read_purchase_privileges() -> Dictionary:
 	var data: Variant = JSON.parse_string(text)
 	return data if data is Dictionary else {}
 
-func _has_local_purchase(product_id: String) -> bool:
-	return _read_purchase_privileges().has(product_id)
+func _has_local_purchase(purchases: Dictionary, encounter_id: int, product_id: String) -> bool:
+	if purchases.has(_purchase_entitlement_key(encounter_id)):
+		return true
+	return purchases.has(product_id)
+
+func _purchase_entitlement_key(encounter_id: int) -> String:
+	return "encounter_%d" % encounter_id
 
 func _ensure_purchase_dir() -> void:
 	var dir := DirAccess.open("user://")
