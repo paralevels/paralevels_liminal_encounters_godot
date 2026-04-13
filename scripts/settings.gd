@@ -35,7 +35,7 @@ const PRICE_DOWNLOAD_PAID = 1 # Encounter package price
 
 # Store product IDs must match the products configured in Google Play Console
 # and App Store Connect.
-const PAYMENT_PRODUCT_PREFIX := "com.paralevels.liminalencounters.encounter_"
+const PAYMENT_PRODUCT_PREFIX := "com.paralevels.liminalencounters.encounter."
 
 func payment_product_id_for_encounter(encounter_id: int) -> String:
 	return "%s%d" % [PAYMENT_PRODUCT_PREFIX, encounter_id]
