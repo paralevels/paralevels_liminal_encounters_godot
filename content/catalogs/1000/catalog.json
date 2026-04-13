@@ -7,120 +7,144 @@
             "id": 1000000,
             "catalog_id": 1000,
             "title": "Another Beginning",
+            "version": 1,
             "code": 100
         },
         {
             "id": 1000001,
             "catalog_id": 1000,
             "title": "Between Steps",
+            "version": 1,
             "code": 100
         },
         {
             "id": 1000002,
             "catalog_id": 1000,
             "title": "Change of Pace",
+            "version": 1,
             "code": 100
         },
         {
             "id": 1000003,
             "catalog_id": 1000,
             "title": "Drifting With Smoke",
+            "version": 1,
             "code": 100
         },
         {
             "id": 1000004,
             "catalog_id": 1000,
             "title": "Evening Wake",
+            "version": 1,
             "code": 101
         },
         {
             "id": 1000005,
             "catalog_id": 1000,
             "title": "Forgetting Dreams",
+            "version": 1,
             "code": 101
         },
         {
             "id": 1000006,
             "catalog_id": 1000,
             "title": "Glass in the Reflection",
+            "version": 1,
             "code": 101
         },
         {
             "id": 1000007,
             "catalog_id": 1000,
             "title": "Hollow Whisper",
+            "version": 1,
             "code": 101
         },
         {
             "id": 1000008,
             "catalog_id": 1000,
             "title": "Invisible Shadows",
+            "version": 1,
             "code": 101
         },
         {
             "id": 1000009,
             "catalog_id": 1000,
             "title": "Jane, Jo, and Jester",
+            "version": 1,
             "code": 101
         },
         {
             "id": 1000010,
             "catalog_id": 1000,
             "title": "Kindness In the Machine",
+            "version": 1,
             "code": 101
         },
         {
             "id": 1000011,
             "catalog_id": 1000,
             "title": "Lucid Under the Rainbow",
+            "version": 1,
             "code": 101
         },
         {
             "id": 1000012,
             "catalog_id": 1000,
             "title": "Monastic Drunk",
+            "version": 1,
             "code": 101
         },
         {
             "id": 1000013,
             "catalog_id": 1000,
             "title": "Neverland on Broadway",
+            "version": 1,
             "code": 101
         },
         {
             "id": 1000014,
             "catalog_id": 1000,
             "title": "One Way Stairs",
+            "version": 1,
             "code": 101
         },
         {
             "id": 1000015,
             "catalog_id": 1000,
             "title": "Passing Perfume",
+            "version": 1,
             "code": 101
         },
         {
             "id": 1000016,
             "catalog_id": 1000,
             "title": "Quarter to Crying",
+            "version": 1,
+            "product_id": "com.paralevels.liminalencounters.encounter.1000016.1",
             "code": 102
         },
         {
             "id": 1000017,
             "catalog_id": 1000,
             "title": "Racing Through the Rain",
+            "version": 1,
+            "product_id": "com.paralevels.liminalencounters.encounter.1000017.1",
             "code": 102
         },
         {
             "id": 1000018,
             "catalog_id": 1000,
             "title": "Under the Lamp",
+            "version": 1,
+            "product_id": "com.paralevels.liminalencounters.encounter.1000018.1",
             "code": 102
         },
         {
             "id": 1000019,
             "catalog_id": 1000,
             "title": "View Over the Rooftop",
+            "version": 1,
+            "product_id": "com.paralevels.liminalencounters.encounter.1000019.1",
             "code": 102
         }
     ]
