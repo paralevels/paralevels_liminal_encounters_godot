@@ -5,6 +5,7 @@ const PAYMENT_PACKAGE_ITEM_SCENE := preload("res://scenes/payment_package_item.t
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
 const PURCHASES_FILE := "user://data/purchases.json"
 const PURCHASE_BUTTON_BASE_TEXT := "Purchase Selected"
+const ANDROID_DEFAULT_PURCHASE_OPTION_ID := "buy"
 
 @onready var status_label: Label = $MainContainer/MarginContainer/Status
 @onready var package_list: VBoxContainer = $MainContainer/Body/PackageList
@@ -16,6 +17,7 @@ var ios_iap = null
 var paid_encounters: Array = []
 var item_by_encounter_id: Dictionary = {}
 var paid_item_by_product_id: Dictionary = {}
+var android_purchase_options_by_product_id: Dictionary = {}
 var selected_encounter_ids: Array = []
 var purchase_queue: Array = []
 var active_purchase: Dictionary = {}
@@ -50,6 +52,8 @@ func _load_paid_encounters() -> void:
 				"encounter_id": encounter_id,
 				"encounter_title": str(encounter.get("title", "Untitled Encounter")),
 				"product_id": product_id,
+				"purchase_option_id": "",
+				"offer_id": "",
 				"purchased": _has_local_purchase(local_purchases, encounter_id, product_id),
 			}
 			paid_encounters.append(item)
@@ -245,23 +249,33 @@ func _start_next_purchase() -> void:
 
 	active_purchase = purchase_queue.pop_front()
 	var product_id := str(active_purchase.get("product_id", ""))
+	var purchase_option_id := str(active_purchase.get("purchase_option_id", ""))
+	var offer_id := str(active_purchase.get("offer_id", ""))
+	if android_purchase_options_by_product_id.has(product_id):
+		var purchase_option: Dictionary = android_purchase_options_by_product_id[product_id]
+		purchase_option_id = str(purchase_option.get("purchase_option_id", purchase_option_id))
+		offer_id = str(purchase_option.get("offer_id", offer_id))
+	if OS.get_name() == "Android" and purchase_option_id == "":
+		purchase_option_id = ANDROID_DEFAULT_PURCHASE_OPTION_ID
 
 	for item in item_by_encounter_id.values():
 		item.set_selectable(false)
 
 	if android_billing != null:
 		status_label.text = "Opening Google Play for %s." % str(active_purchase.get("encounter_title", ""))
-		var result: Dictionary = android_billing.purchase(product_id)
+		var result: Dictionary = android_billing.purchase(product_id, purchase_option_id, offer_id)
 		if int(result.get("response_code", -1)) != BillingClient.BillingResponseCode.OK:
-			status_label.text = "Google Play purchase failed to open."
+			var failure_code := int(result.get("response_code", -1))
+			var failure_message := str(result.get("debug_message", "Google Play purchase failed to open."))
+			status_label.text = "Google Play purchase failed to open (%d): %s" % [failure_code, failure_message]
 			_log_purchase_failure(
 				active_purchase,
 				"google_play",
 				product_id,
 				"direct",
 				"launch",
-				int(result.get("response_code", -1)),
-				str(result.get("debug_message", "Google Play purchase failed to open.")))
+				failure_code,
+				failure_message)
 			active_purchase = {}
 			purchase_queue.clear()
 			_set_items_selectable(true)
@@ -287,13 +301,43 @@ func _on_android_query_product_details_response(query_result: Dictionary) -> voi
 		_show_payment_unavailable("Google Play product query failed.")
 		return
 
-	store_ready = not query_result.get("product_details", []).is_empty()
+	var product_details: Array = query_result.get("product_details", [])
+	_apply_android_product_details(product_details)
+	store_ready = not product_details.is_empty()
 	if not store_ready:
 		_show_payment_unavailable("No Google Play products were found.")
 		return
 	status_label.text = "Choose the paid encounters you want."
 	_set_items_selectable(true)
 	_refresh_purchase_button()
+
+func _apply_android_product_details(product_details: Array) -> void:
+	android_purchase_options_by_product_id.clear()
+	for details in product_details:
+		if not details is Dictionary:
+			continue
+		var product_id := str(details.get("product_id", ""))
+		if product_id == "":
+			continue
+		var offer := _first_one_time_purchase_offer(details)
+		var purchase_option := {
+			"purchase_option_id": str(offer.get("purchase_option_id", "")),
+			"offer_id": str(offer.get("offer_id", "")),
+			"formatted_price": str(offer.get("formatted_price", "")),
+		}
+		android_purchase_options_by_product_id[product_id] = purchase_option
+		if paid_item_by_product_id.has(product_id):
+			paid_item_by_product_id[product_id]["purchase_option_id"] = purchase_option["purchase_option_id"]
+			paid_item_by_product_id[product_id]["offer_id"] = purchase_option["offer_id"]
+			paid_item_by_product_id[product_id]["formatted_price"] = purchase_option["formatted_price"]
+
+func _first_one_time_purchase_offer(product_details: Dictionary) -> Dictionary:
+	var offers: Variant = product_details.get("one_time_purchase_offer_details_list", [])
+	if offers is Array:
+		for offer in offers:
+			if offer is Dictionary:
+				return offer
+	return {}
 
 func _on_android_query_purchases_response(query_result: Dictionary) -> void:
 	if int(query_result.get("response_code", -1)) != BillingClient.BillingResponseCode.OK:
