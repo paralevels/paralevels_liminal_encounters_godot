@@ -105,9 +105,11 @@ theme_override_constants/margin_bottom = 12
 [node name="Status" type="Label" parent="MainContainer/MarginContainer"]
 custom_minimum_size = Vector2(0, 84)
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 1
 text = "...loading."
 label_settings = SubResource("LabelSettings_uvlvc")
+autowrap_mode = 3
 vertical_alignment = 1
 
 [node name="HeaderMargin" type="MarginContainer" parent="MainContainer"]
