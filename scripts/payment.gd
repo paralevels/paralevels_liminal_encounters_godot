@@ -249,12 +249,14 @@ func _start_next_purchase() -> void:
 
 	active_purchase = purchase_queue.pop_front()
 	var product_id := str(active_purchase.get("product_id", ""))
-	var purchase_option_id := str(active_purchase.get("purchase_option_id", ""))
-	var offer_id := str(active_purchase.get("offer_id", ""))
+	var purchase_option_id := _optional_billing_string(active_purchase.get("purchase_option_id", ""))
+	var offer_id := _optional_billing_string(active_purchase.get("offer_id", ""))
 	if android_purchase_options_by_product_id.has(product_id):
 		var purchase_option: Dictionary = android_purchase_options_by_product_id[product_id]
-		purchase_option_id = str(purchase_option.get("purchase_option_id", purchase_option_id))
-		offer_id = str(purchase_option.get("offer_id", offer_id))
+		purchase_option_id = _optional_billing_string(
+			purchase_option.get("purchase_option_id", purchase_option_id),
+			purchase_option_id)
+		offer_id = _optional_billing_string(purchase_option.get("offer_id", offer_id), offer_id)
 	if OS.get_name() == "Android" and purchase_option_id == "":
 		purchase_option_id = ANDROID_DEFAULT_PURCHASE_OPTION_ID
 
@@ -321,9 +323,9 @@ func _apply_android_product_details(product_details: Array) -> void:
 			continue
 		var offer := _first_one_time_purchase_offer(details)
 		var purchase_option := {
-			"purchase_option_id": str(offer.get("purchase_option_id", "")),
-			"offer_id": str(offer.get("offer_id", "")),
-			"formatted_price": str(offer.get("formatted_price", "")),
+			"purchase_option_id": _optional_billing_string(offer.get("purchase_option_id", "")),
+			"offer_id": _optional_billing_string(offer.get("offer_id", "")),
+			"formatted_price": _optional_billing_string(offer.get("formatted_price", "")),
 		}
 		android_purchase_options_by_product_id[product_id] = purchase_option
 		if paid_item_by_product_id.has(product_id):
@@ -335,9 +337,21 @@ func _first_one_time_purchase_offer(product_details: Dictionary) -> Dictionary:
 	var offers: Variant = product_details.get("one_time_purchase_offer_details_list", [])
 	if offers is Array:
 		for offer in offers:
+			if offer is Dictionary \
+			and _optional_billing_string(offer.get("purchase_option_id", "")) == ANDROID_DEFAULT_PURCHASE_OPTION_ID:
+				return offer
+		for offer in offers:
 			if offer is Dictionary:
 				return offer
 	return {}
+
+func _optional_billing_string(value: Variant, fallback := "") -> String:
+	if value == null:
+		return fallback
+	var text := str(value)
+	if text == "<null>" or text == "null":
+		return fallback
+	return text
 
 func _on_android_query_purchases_response(query_result: Dictionary) -> void:
 	if int(query_result.get("response_code", -1)) != BillingClient.BillingResponseCode.OK:
