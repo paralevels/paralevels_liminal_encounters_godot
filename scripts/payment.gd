@@ -518,9 +518,13 @@ func _apply_owned_purchase(
 
 	if not active_purchase.is_empty() and int(active_purchase.get("encounter_id", -1)) == encounter_id:
 		active_purchase = {}
-		_set_items_selectable(true)
-		_refresh_purchase_button()
-		_start_next_purchase()
+		if purchase_queue.is_empty():
+			_set_items_selectable(true)
+			_refresh_purchase_button()
+		else:
+			status_label.text = "Continuing with the next selected encounter."
+			_refresh_purchase_button()
+			_start_next_purchase.call_deferred()
 
 func _paid_item_by_encounter_id(encounter_id: int) -> Dictionary:
 	for item in paid_encounters:
