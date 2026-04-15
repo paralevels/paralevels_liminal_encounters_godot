@@ -14,6 +14,7 @@ const ANDROID_DEFAULT_PURCHASE_OPTION_ID := "buy"
 
 var android_billing = null
 var ios_iap = null
+var ios_iap_kind := ""
 var paid_encounters: Array = []
 var item_by_encounter_id: Dictionary = {}
 var paid_item_by_product_id: Dictionary = {}
@@ -32,6 +33,10 @@ func _ready():
 	_build_payment_view()
 	_log_payment_entered()
 	_start_payment_service()
+
+func _process(_delta: float) -> void:
+	if ios_iap_kind == "in_app_store" and ios_iap != null:
+		_poll_in_app_store_events()
 
 func _load_paid_encounters() -> void:
 	paid_encounters.clear()
@@ -159,16 +164,32 @@ func _start_android_billing() -> void:
 	android_billing.start_connection()
 
 func _start_ios_iap() -> void:
-	if not Engine.has_singleton("IOSInAppPurchase"):
-		_show_payment_unavailable("Apple in-app purchase support is not installed. Add and enable an iOS IAP plugin.")
+	if Engine.has_singleton("InAppStore"):
+		ios_iap = Engine.get_singleton("InAppStore")
+		ios_iap_kind = "in_app_store"
+		if ios_iap.has_method("set_auto_finish_transaction"):
+			ios_iap.set_auto_finish_transaction(true)
+		status_label.text = "Loading App Store products."
+		var product_result: int = ios_iap.request_product_info({"product_ids": _all_product_id_array()})
+		if product_result != OK:
+			_show_payment_unavailable("App Store product loading failed to start (%d)." % product_result)
+			return
+		var restore_result: int = ios_iap.restore_purchases()
+		if restore_result != OK:
+			push_warning("App Store restore failed to start (%d)." % restore_result)
 		return
 
-	ios_iap = Engine.get_singleton("IOSInAppPurchase")
-	_connect_plugin_signal(ios_iap, "response", _on_ios_iap_response)
-	ios_iap.request("startUpdateTask", {})
-	status_label.text = "Loading App Store products."
-	ios_iap.request("products", {"productIDs": _all_product_ids()})
-	ios_iap.request("transactionCurrentEntitlements", {})
+	if Engine.has_singleton("IOSInAppPurchase"):
+		ios_iap = Engine.get_singleton("IOSInAppPurchase")
+		ios_iap_kind = "ios_in_app_purchase"
+		_connect_plugin_signal(ios_iap, "response", _on_ios_iap_response)
+		ios_iap.request("startUpdateTask", {})
+		status_label.text = "Loading App Store products."
+		ios_iap.request("products", {"productIDs": _all_product_ids()})
+		ios_iap.request("transactionCurrentEntitlements", {})
+		return
+
+	_show_payment_unavailable("Apple in-app purchase support is not installed. Add and enable the Godot iOS InAppStore plugin.")
 
 func _connect_plugin_signal(plugin, signal_name: String, callback: Callable) -> void:
 	if plugin != null and plugin.has_signal(signal_name) and not plugin.is_connected(signal_name, callback):
@@ -179,6 +200,81 @@ func _all_product_ids() -> PackedStringArray:
 	for item in paid_encounters:
 		product_ids.append(str(item.get("product_id", "")))
 	return product_ids
+
+func _all_product_id_array() -> Array:
+	var product_ids: Array = []
+	for item in paid_encounters:
+		product_ids.append(str(item.get("product_id", "")))
+	return product_ids
+
+func _poll_in_app_store_events() -> void:
+	while ios_iap.get_pending_event_count() > 0:
+		var event: Variant = ios_iap.pop_pending_event()
+		if event is Dictionary:
+			_on_in_app_store_event(event)
+
+func _on_in_app_store_event(event: Dictionary) -> void:
+	match str(event.get("type", "")):
+		"product_info":
+			if event.get("result", "") == "ok" and not event.get("ids", []).is_empty():
+				store_ready = true
+				status_label.text = "Choose the paid encounters you want."
+				_set_items_selectable(true)
+				_refresh_purchase_button()
+			else:
+				var invalid_ids: Variant = event.get("invalid_ids", [])
+				var message := "No App Store products were found."
+				if not invalid_ids.is_empty():
+					var invalid_text := PackedStringArray()
+					for invalid_id in invalid_ids:
+						invalid_text.append(str(invalid_id))
+					message = "%s Invalid IDs: %s" % [message, ", ".join(invalid_text)]
+				_show_payment_unavailable(message)
+		"purchase":
+			if event.get("result", "") == "ok":
+				var product_id := _ios_event_product_id(event)
+				if paid_item_by_product_id.has(product_id):
+					_apply_owned_purchase(
+						int(paid_item_by_product_id[product_id].get("encounter_id", -1)),
+						"app_store",
+						_purchase_id_from_ios_purchase(event),
+						"success",
+						"direct",
+						true)
+			else:
+				_handle_ios_purchase_failure(event, "purchase_response")
+		"restore":
+			if event.get("result", "") == "ok":
+				var product_id := _ios_event_product_id(event)
+				if paid_item_by_product_id.has(product_id):
+					_apply_owned_purchase(
+						int(paid_item_by_product_id[product_id].get("encounter_id", -1)),
+						"app_store",
+						_purchase_id_from_ios_purchase(event),
+						"restored",
+						"store_restore",
+						true)
+
+func _ios_event_product_id(event: Dictionary) -> String:
+	var product_id := str(event.get("product_id", ""))
+	if product_id != "":
+		return product_id
+	return str(event.get("productID", event.get("product id", "")))
+
+func _handle_ios_purchase_failure(data: Dictionary, failure_stage: String) -> void:
+	status_label.text = "Payment was not completed."
+	_log_purchase_failure(
+		active_purchase,
+		"app_store",
+		str(active_purchase.get("product_id", _ios_event_product_id(data))),
+		"direct",
+		failure_stage,
+		-1,
+		str(data.get("result", "Payment was not completed.")))
+	purchase_queue.clear()
+	active_purchase = {}
+	_set_items_selectable(true)
+	_refresh_purchase_button()
 
 func _on_package_selection_changed(encounter_id: int, selected: bool) -> void:
 	var paid_item := _paid_item_by_encounter_id(encounter_id)
@@ -284,7 +380,12 @@ func _start_next_purchase() -> void:
 			_refresh_purchase_button()
 	elif ios_iap != null:
 		status_label.text = "Opening App Store for %s." % str(active_purchase.get("encounter_title", ""))
-		ios_iap.request("purchase", {"productID": product_id})
+		if ios_iap_kind == "in_app_store":
+			var result: int = ios_iap.purchase({"product_id": product_id})
+			if result != OK:
+				_handle_ios_purchase_failure({"result": "App Store purchase failed to open (%d)." % result}, "launch")
+		else:
+			ios_iap.request("purchase", {"productID": product_id})
 
 func _set_items_selectable(enabled: bool) -> void:
 	for item in item_by_encounter_id.values():
@@ -459,7 +560,7 @@ func _on_ios_iap_response(response_name: String, data: Dictionary) -> void:
 				_show_payment_unavailable("No App Store products were found.")
 		"purchase":
 			if data.get("result", "") == "success":
-				var product_id := str(data.get("productID", ""))
+				var product_id := _ios_event_product_id(data)
 				if paid_item_by_product_id.has(product_id):
 					_apply_owned_purchase(
 						int(paid_item_by_product_id[product_id].get("encounter_id", -1)),
@@ -469,22 +570,10 @@ func _on_ios_iap_response(response_name: String, data: Dictionary) -> void:
 						"direct",
 						true)
 			else:
-				status_label.text = "Payment was not completed."
-				_log_purchase_failure(
-					active_purchase,
-					"app_store",
-					str(active_purchase.get("product_id", "")),
-					"direct",
-					"purchase_response",
-					-1,
-					str(data.get("result", "Payment was not completed.")))
-				purchase_queue.clear()
-				active_purchase = {}
-				_set_items_selectable(true)
-				_refresh_purchase_button()
+				_handle_ios_purchase_failure(data, "purchase_response")
 		"transactionCurrentEntitlements":
 			for transaction in data.get("transactions", []):
-				var product_id := str(transaction.get("productID", ""))
+				var product_id := _ios_event_product_id(transaction)
 				if paid_item_by_product_id.has(product_id):
 					_apply_owned_purchase(
 						int(paid_item_by_product_id[product_id].get("encounter_id", -1)),
@@ -616,7 +705,7 @@ func _purchase_id_from_ios_purchase(purchase: Dictionary) -> String:
 		var value := str(purchase.get(key, ""))
 		if value != "":
 			return value
-	return str(purchase.get("productID", ""))
+	return _ios_event_product_id(purchase)
 
 func _show_payment_unavailable(message: String) -> void:
 	store_ready = false
