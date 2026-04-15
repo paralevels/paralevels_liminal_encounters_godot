@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bakxkt04ue2i7"
-path="res://.godot/imported/icon_bg_432x432.png-0775871763ec28fcb58253ccd5307756.ctex"
+path="res://.godot/imported/icon_bg_432x432.png-1abc8c6ed892047ef3d35e9d3cac489f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://export/icon/icon_bg_432x432.png"
-dest_files=["res://.godot/imported/icon_bg_432x432.png-0775871763ec28fcb58253ccd5307756.ctex"]
+source_file="res://export/android/icon/icon_bg_432x432.png"
+dest_files=["res://.godot/imported/icon_bg_432x432.png-1abc8c6ed892047ef3d35e9d3cac489f.ctex"]
 
 [params]
 
