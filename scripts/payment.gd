@@ -170,7 +170,7 @@ func _start_ios_iap() -> void:
 		if ios_iap.has_method("set_auto_finish_transaction"):
 			ios_iap.set_auto_finish_transaction(true)
 		status_label.text = "Loading App Store products."
-		var product_result: int = ios_iap.request_product_info({"product_ids": _all_product_id_array()})
+		var product_result: int = ios_iap.request_product_info({"product_ids": _all_product_ids()})
 		if product_result != OK:
 			_show_payment_unavailable("App Store product loading failed to start (%d)." % product_result)
 			return
@@ -201,12 +201,6 @@ func _all_product_ids() -> PackedStringArray:
 		product_ids.append(str(item.get("product_id", "")))
 	return product_ids
 
-func _all_product_id_array() -> Array:
-	var product_ids: Array = []
-	for item in paid_encounters:
-		product_ids.append(str(item.get("product_id", "")))
-	return product_ids
-
 func _poll_in_app_store_events() -> void:
 	while ios_iap.get_pending_event_count() > 0:
 		var event: Variant = ios_iap.pop_pending_event()
@@ -231,7 +225,8 @@ func _on_in_app_store_event(event: Dictionary) -> void:
 					message = "%s Invalid IDs: %s" % [message, ", ".join(invalid_text)]
 				_show_payment_unavailable(message)
 		"purchase":
-			if event.get("result", "") == "ok":
+			var purchase_result := str(event.get("result", ""))
+			if purchase_result == "ok":
 				var product_id := _ios_event_product_id(event)
 				if paid_item_by_product_id.has(product_id):
 					_apply_owned_purchase(
@@ -241,10 +236,11 @@ func _on_in_app_store_event(event: Dictionary) -> void:
 						"success",
 						"direct",
 						true)
-			else:
+			elif purchase_result == "error":
 				_handle_ios_purchase_failure(event, "purchase_response")
 		"restore":
-			if event.get("result", "") == "ok":
+			var restore_result := str(event.get("result", ""))
+			if restore_result == "ok":
 				var product_id := _ios_event_product_id(event)
 				if paid_item_by_product_id.has(product_id):
 					_apply_owned_purchase(
@@ -254,6 +250,8 @@ func _on_in_app_store_event(event: Dictionary) -> void:
 						"restored",
 						"store_restore",
 						true)
+			elif restore_result == "error":
+				push_warning("App Store restore failed: %s" % str(event.get("error", "")))
 
 func _ios_event_product_id(event: Dictionary) -> String:
 	var product_id := str(event.get("product_id", ""))
