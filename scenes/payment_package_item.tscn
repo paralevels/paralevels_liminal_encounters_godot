@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://xnol1ya4todx"]
+[gd_scene format=3 uid="uid://xnol1ya4todx"]
 
 [ext_resource type="Script" uid="uid://cml75j7s5bf0k" path="res://scripts/payment_package_item.gd" id="1_ecusk"]
 [ext_resource type="Texture2D" uid="uid://cujjwmvrj0pcl" path="res://ui/toggle/toggle-on-80.png" id="2_iu0qd"]
@@ -18,7 +18,7 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_seo5x"]
 
-[node name="PaymentPackageItem" type="Control"]
+[node name="PaymentPackageItem" type="Control" unique_id=387118842]
 custom_minimum_size = Vector2(1080, 96)
 layout_mode = 3
 anchors_preset = 15
@@ -29,7 +29,7 @@ grow_vertical = 2
 size_flags_horizontal = 3
 script = ExtResource("1_ecusk")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=928520840]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,13 +41,13 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 16
 
-[node name="HBox" type="HBoxContainer" parent="MarginContainer"]
+[node name="HBox" type="HBoxContainer" parent="MarginContainer" unique_id=2111856242]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 
-[node name="CatalogLabel" type="Label" parent="MarginContainer/HBox"]
+[node name="CatalogLabel" type="Label" parent="MarginContainer/HBox" unique_id=156564142]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_vertical = 3
@@ -55,7 +55,7 @@ theme_override_font_sizes/font_size = 32
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="EncounterLabel" type="Label" parent="MarginContainer/HBox"]
+[node name="EncounterLabel" type="Label" parent="MarginContainer/HBox" unique_id=1361530375]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_vertical = 3
@@ -63,15 +63,14 @@ theme_override_font_sizes/font_size = 32
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="PriceLabel" type="Label" parent="MarginContainer/HBox"]
+[node name="PriceLabel" type="Label" parent="MarginContainer/HBox" unique_id=25317564]
 custom_minimum_size = Vector2(112, 0)
 layout_mode = 2
 size_flags_vertical = 1
-theme_override_font_sizes/font_size = 32
-horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
 vertical_alignment = 1
 
-[node name="CheckButton" type="CheckButton" parent="MarginContainer/HBox"]
+[node name="CheckButton" type="CheckButton" parent="MarginContainer/HBox" unique_id=1759082114]
 custom_minimum_size = Vector2(120, 80)
 layout_mode = 2
 size_flags_vertical = 4
@@ -92,7 +91,7 @@ theme_override_icons/unchecked_disabled_mirrored = ExtResource("5_hw5lb")
 alignment = 1
 icon_alignment = 1
 
-[node name="ReadyLabel" type="Label" parent="MarginContainer/HBox"]
+[node name="ReadyLabel" type="Label" parent="MarginContainer/HBox" unique_id=1773882896]
 visible = false
 custom_minimum_size = Vector2(120, 80)
 layout_mode = 2
