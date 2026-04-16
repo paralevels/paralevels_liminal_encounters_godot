@@ -185,8 +185,7 @@ func _start_ios_iap() -> void:
 		_connect_plugin_signal(ios_iap, "response", _on_ios_iap_response)
 		var update_result: int = ios_iap.request("startUpdateTask", {})
 		if update_result != OK:
-			_show_payment_unavailable("App Store transaction listener failed to start (%d)." % update_result)
-			return
+			push_warning("App Store transaction listener did not start cleanly (%d); continuing with product lookup." % update_result)
 		status_label.text = "Loading App Store products."
 		var products_result: int = ios_iap.request("products", {"productIDs": _all_product_id_array()})
 		if products_result != OK:
