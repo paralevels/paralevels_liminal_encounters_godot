@@ -183,10 +183,18 @@ func _start_ios_iap() -> void:
 		ios_iap = Engine.get_singleton("IOSInAppPurchase")
 		ios_iap_kind = "ios_in_app_purchase"
 		_connect_plugin_signal(ios_iap, "response", _on_ios_iap_response)
-		ios_iap.request("startUpdateTask", {})
+		var update_result: int = ios_iap.request("startUpdateTask", {})
+		if update_result != OK:
+			_show_payment_unavailable("App Store transaction listener failed to start (%d)." % update_result)
+			return
 		status_label.text = "Loading App Store products."
-		ios_iap.request("products", {"productIDs": _all_product_ids()})
-		ios_iap.request("transactionCurrentEntitlements", {})
+		var products_result: int = ios_iap.request("products", {"productIDs": _all_product_id_array()})
+		if products_result != OK:
+			_show_payment_unavailable("App Store product loading failed to start (%d)." % products_result)
+			return
+		var entitlement_result: int = ios_iap.request("transactionCurrentEntitlements", {})
+		if entitlement_result != OK:
+			push_warning("App Store entitlement restore failed to start (%d)." % entitlement_result)
 		return
 
 	_show_payment_unavailable("Apple in-app purchase support is not installed. Add and enable the Godot iOS InAppStore plugin.")
@@ -197,6 +205,12 @@ func _connect_plugin_signal(plugin, signal_name: String, callback: Callable) -> 
 
 func _all_product_ids() -> PackedStringArray:
 	var product_ids := PackedStringArray()
+	for item in paid_encounters:
+		product_ids.append(str(item.get("product_id", "")))
+	return product_ids
+
+func _all_product_id_array() -> Array:
+	var product_ids: Array = []
 	for item in paid_encounters:
 		product_ids.append(str(item.get("product_id", "")))
 	return product_ids
@@ -258,6 +272,19 @@ func _ios_event_product_id(event: Dictionary) -> String:
 	if product_id != "":
 		return product_id
 	return str(event.get("productID", event.get("product id", "")))
+
+func _ios_iap_product_failure_message(data: Dictionary) -> String:
+	var message := "No App Store products were found."
+	var error := str(data.get("error", data.get("message", data.get("debug_message", ""))))
+	if error != "":
+		message = "%s %s" % [message, error]
+	var invalid_ids: Variant = data.get("invalidProductIDs", data.get("invalid_product_ids", data.get("invalid_ids", [])))
+	if invalid_ids is Array and not invalid_ids.is_empty():
+		var invalid_text := PackedStringArray()
+		for invalid_id in invalid_ids:
+			invalid_text.append(str(invalid_id))
+		message = "%s Invalid IDs: %s" % [message, ", ".join(invalid_text)]
+	return message
 
 func _handle_ios_purchase_failure(data: Dictionary, failure_stage: String) -> void:
 	status_label.text = "Payment was not completed."
@@ -555,7 +582,7 @@ func _on_ios_iap_response(response_name: String, data: Dictionary) -> void:
 				_set_items_selectable(true)
 				_refresh_purchase_button()
 			else:
-				_show_payment_unavailable("No App Store products were found.")
+				_show_payment_unavailable(_ios_iap_product_failure_message(data))
 		"purchase":
 			if data.get("result", "") == "success":
 				var product_id := _ios_event_product_id(data)
