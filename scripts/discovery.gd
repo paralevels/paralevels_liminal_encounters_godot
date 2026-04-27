@@ -61,7 +61,9 @@ func _normalize_packages(data: Array) -> Array:
 			"title": str(item.get("title", "Untitled Package")),
 			"description": str(item.get("description", "")),
 			"package_file": str(item.get("package_file", "")),
+			"package_size": str(item.get("package_size", "")),
 			"package_url": str(item.get("package_url", "")),
+			"archive_url": str(item.get("archive_url", "")),
 			"image_url": str(item.get("image_url", "")),
 			"version": str(item.get("version", "")),
 		})
@@ -90,7 +92,12 @@ func _build_package_list():
 				DownloadManagerAutoload.get_download_status("package", int(package.get("id", -1))))
 
 func _on_package_item_pressed(package: Dictionary) -> void:
-	DownloadManagerAutoload.queue_package(package)
+	DownloadOverlay.show_overlay(
+		{
+			"name": package.get("title", "Untitled"),
+			"size": package.get("package_size", "Unknown"),
+		},
+		DownloadManagerAutoload.queue_package.bind(package))
 
 func _is_package_installed(package_id: int) -> bool:
 	return FileAccess.file_exists("{0}/{1}/{2}".format([
