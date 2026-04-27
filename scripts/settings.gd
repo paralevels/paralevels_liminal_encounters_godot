@@ -14,6 +14,28 @@ const USER_CONTENT_ENCOUNTERS := USER_CONTENT + "/encounters"
 const PACKAGE_REMOTE_SRC  := "https://paralevels.com/resources/data/le/le_data/packages/list.json"
 const ENCOUNTER_REMOTE_SRC := "https://paralevels.com/resources/data/le/le_data/encounters/list.json"
 
+# Remote package list JSON item
+#    {
+#        "id": 2000,
+#        "title": "Being In The Mist",
+#        "description": "Each step forward unveils a new scene.",
+#        "package_file": "2000.zip",
+#        "package_size": "13 MB",
+#        "package_url": "https://objectstorage.us-ashburn-1.oraclecloud.com/n/id2terd6kpnp/b/paralevelss-bucket-0/o/2000.zip",
+#        "archive_url": "https://paralevels.com/resources/data/le/le_data/packages/2000.zip",
+#        "image_url": "https://objectstorage.us-ashburn-1.oraclecloud.com/n/id2terd6kpnp/b/paralevelss-bucket-0/o/2000.webp",
+#        "version": "1.0.0"
+#    }
+#
+# Remote encounter list JSON item
+#    {
+#        "id": 1000000,
+#        "package_file": "1000000.zip",
+#        "package_size": "3.6 MB",
+#        "package_url": "https://objectstorage.us-ashburn-1.oraclecloud.com/n/id2terd6kpnp/b/paralevelss-bucket-0/o/1000000.zip",
+#        "archive_url": "https://paralevels.com/resources/data/le/le_data/encounters/1000000.zip"
+#    }
+
 # Save directory
 const USER_DATA_SAVE := "user://data/save"
 
