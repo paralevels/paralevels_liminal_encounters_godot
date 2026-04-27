@@ -3,8 +3,8 @@ extends Control
 @onready var header_value: Label = $MainLayout/HeaderMargin/HeaderValue
 @onready var name_value: Label = $MainLayout/NameMargin/NameRow/NameValue
 @onready var size_value: Label = $MainLayout/SizeMargin/SizeRow/SizeValue
-@onready var cancel_button: Label = $MainLayout/ButtonMargin/ButtonRow/ButtonCancel
-@onready var download_button: Label = $MainLayout/ButtonMargin/ButtonRow/ButtonDownload
+@onready var cancel_button: Button = $MainLayout/ButtonMargin/ButtonRow/ButtonCancel
+@onready var download_button: Button = $MainLayout/ButtonMargin/ButtonRow/ButtonDownload
 
 const HEADER_DISCOVERY_PACKAGE := "Download Discovery Package"
 const HEADER_ENCOUNTER_PACKAGE := "Download Encounter Package"
