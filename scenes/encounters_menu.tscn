@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://ckpluolv74iyg"]
+[gd_scene format=3 uid="uid://ckpluolv74iyg"]
 
 [ext_resource type="Script" uid="uid://5fdhalafptk7" path="res://scripts/encounters_menu.gd" id="1_cpqv7"]
 [ext_resource type="Texture2D" uid="uid://ckyelgn8ykukn" path="res://assets/menu_bg.webp" id="1_di06f"]
@@ -31,7 +31,7 @@ content_margin_bottom = 12.0
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_318ph"]
 content_margin_bottom = 12.0
 
-[node name="EncountersMenu" type="Control"]
+[node name="EncountersMenu" type="Control" unique_id=1343351246]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -40,7 +40,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_cpqv7")
 
-[node name="BackgroundImage" type="TextureRect" parent="."]
+[node name="BackgroundImage" type="TextureRect" parent="." unique_id=1141162463]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -52,7 +52,7 @@ texture = ExtResource("1_di06f")
 expand_mode = 4
 stretch_mode = 6
 
-[node name="MainLayout" type="VBoxContainer" parent="."]
+[node name="MainLayout" type="VBoxContainer" parent="." unique_id=508335574]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -61,7 +61,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="MenuTitle" type="Label" parent="MainLayout"]
+[node name="MenuTitle" type="Label" parent="MainLayout" unique_id=728021865]
 custom_minimum_size = Vector2(0, 128)
 layout_mode = 2
 size_flags_vertical = 1
@@ -70,7 +70,7 @@ label_settings = SubResource("LabelSettings_dp0as")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CurrentCatalog" type="Button" parent="MainLayout"]
+[node name="CurrentCatalog" type="Button" parent="MainLayout" unique_id=178746922]
 custom_minimum_size = Vector2(1080, 84)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
@@ -80,20 +80,20 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_it4ig")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qp6r7")
 text = "Show All"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MainLayout"]
+[node name="ScrollContainer" type="ScrollContainer" parent="MainLayout" unique_id=1567096490]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_wirbu")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_wly6y")
 horizontal_scroll_mode = 0
 
-[node name="ItemsList" type="VBoxContainer" parent="MainLayout/ScrollContainer"]
+[node name="ItemsList" type="VBoxContainer" parent="MainLayout/ScrollContainer" unique_id=1599592188]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Portal" type="Button" parent="MainLayout"]
+[node name="Portal" type="Button" parent="MainLayout" unique_id=1386611029]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 4
