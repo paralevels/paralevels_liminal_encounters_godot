@@ -28,6 +28,7 @@ Event="*res://scenes/event.tscn"
 Settings="*res://scripts/settings.gd"
 EncounterAutoloadSingleton="*res://scenes/encounter_autoload_singleton.tscn"
 DownloadManagerAutoload="*res://scenes/download_manager_autoload.tscn"
+DownloadOverlay="*uid://64jedk33bnrm"
 
 [display]
 
