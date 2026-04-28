@@ -25,7 +25,7 @@ func _read_purchase_privileges() -> Dictionary:
 	var data: Variant = JSON.parse_string(text)
 	return data if data is Dictionary else {}
 
-func _has_purchase_privilege() -> bool:
+func has_purchase_privilege() -> bool:
 	return _read_purchase_privileges().has("encounter_%d" % encounter_id)
 
 func _get_encounter_progress_status() -> int:
@@ -92,7 +92,7 @@ func is_encounter_installed() -> bool:
 func _refresh_status() -> void:
 	disabled = false
 	if not is_encounter_installed():
-		if encounter_code == Settings.CODE_DOWNLOAD_PAID and not _has_purchase_privilege():
+		if encounter_code == Settings.CODE_DOWNLOAD_PAID and not has_purchase_privilege():
 			_decorate_locked()
 			return
 		var download_status := DownloadManagerAutoload.get_download_status("encounter", encounter_id)

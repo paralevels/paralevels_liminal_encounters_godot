@@ -194,7 +194,11 @@ func _on_catalog_item_pressed(item: CatalogsMenuItem) -> void:
 func _on_encounter_item_pressed(item: EncountersMenuItem) -> void:
 	# Encounters menu item pressed
 	if not item.is_encounter_installed():
-		if item.encounter_code == Settings.CODE_DOWNLOAD_FREE:
+		var can_download := item.encounter_code == Settings.CODE_DOWNLOAD_FREE
+		if item.encounter_code == Settings.CODE_DOWNLOAD_PAID and item.has_purchase_privilege():
+			can_download = true
+
+		if can_download:
 			if _encounter_download_size(item.encounter_id) == DEFAULT_DOWNLOAD_SIZE:
 				pending_encounter_overlay = {
 					"encounter_id": item.encounter_id,
