@@ -1,17 +1,16 @@
-extends Control
+extends CanvasLayer
 
-@onready var header_value: Label = $MainLayout/HeaderMargin/HeaderValue
-@onready var name_value: Label = $MainLayout/NameMargin/NameRow/NameValue
-@onready var size_value: Label = $MainLayout/SizeMargin/SizeRow/SizeValue
-@onready var cancel_button: Button = $MainLayout/ButtonMargin/ButtonRow/ButtonCancel
-@onready var download_button: Button = $MainLayout/ButtonMargin/ButtonRow/ButtonDownload
+@onready var control: Control = $Control
+@onready var header_value: Label = $Control/MainLayout/HeaderMargin/HeaderValue
+@onready var name_value: Label = $Control/MainLayout/NameMargin/NameRow/NameValue
+@onready var size_value: Label = $Control/MainLayout/SizeMargin/SizeRow/SizeValue
+@onready var cancel_button: Button = $Control/MainLayout/ButtonMargin/ButtonRow/ButtonCancel
+@onready var download_button: Button = $Control/MainLayout/ButtonMargin/ButtonRow/ButtonDownload
 
 const HEADER_DISCOVERY_PACKAGE := "Download Discovery Package"
 const HEADER_ENCOUNTER_PACKAGE := "Download Encounter Package"
 
 var download_callback: Callable = Callable()
-
-# Codex: please check this entire script
 
 func _ready():
 	hide()  # start hidden
@@ -26,12 +25,12 @@ func show_overlay(data: Dictionary, callback: Callable):
 	name_value.text = str(data.get("name", "Package name"))
 	size_value.text = str(data.get("size", "0 MB"))
 	download_callback = callback
-	mouse_filter = Control.MOUSE_FILTER_STOP
+	control.mouse_filter = Control.MOUSE_FILTER_STOP
 	show()
 
 func hide_overlay():
 	download_callback = Callable()
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	control.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hide()
 
 func _on_cancel_pressed():

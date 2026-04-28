@@ -83,16 +83,18 @@ content_margin_top = 20.0
 content_margin_right = 20.0
 content_margin_bottom = 20.0
 
-[node name="DownloadOverlay" type="Control" unique_id=385000793]
+[node name="DownloadOverlay" type="CanvasLayer" unique_id=1257534721]
+script = ExtResource("1_t4a0t")
+
+[node name="Control" type="Control" parent="." unique_id=385000793]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_t4a0t")
 
-[node name="BackgroundImage" type="TextureRect" parent="." unique_id=564338335]
+[node name="BackgroundImage" type="TextureRect" parent="Control" unique_id=564338335]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -104,7 +106,7 @@ texture = ExtResource("1_mroeq")
 expand_mode = 4
 stretch_mode = 6
 
-[node name="MainLayout" type="VBoxContainer" parent="." unique_id=75738155]
+[node name="MainLayout" type="VBoxContainer" parent="Control" unique_id=75738155]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -118,75 +120,75 @@ offset_bottom = 350.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HeaderMargin" type="MarginContainer" parent="MainLayout" unique_id=1289812939]
+[node name="HeaderMargin" type="MarginContainer" parent="Control/MainLayout" unique_id=1289812939]
 layout_mode = 2
 theme_override_constants/margin_left = 40
 theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="HeaderValue" type="Label" parent="MainLayout/HeaderMargin" unique_id=1307586665]
+[node name="HeaderValue" type="Label" parent="Control/MainLayout/HeaderMargin" unique_id=1307586665]
 layout_mode = 2
 theme_override_font_sizes/font_size = 42
 label_settings = SubResource("LabelSettings_t4a0t")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="NameMargin" type="MarginContainer" parent="MainLayout" unique_id=1440551160]
+[node name="NameMargin" type="MarginContainer" parent="Control/MainLayout" unique_id=1440551160]
 layout_mode = 2
 theme_override_constants/margin_left = 80
 theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 40
 
-[node name="NameRow" type="HBoxContainer" parent="MainLayout/NameMargin" unique_id=859355664]
+[node name="NameRow" type="HBoxContainer" parent="Control/MainLayout/NameMargin" unique_id=859355664]
 layout_mode = 2
 
-[node name="NameLabel" type="Label" parent="MainLayout/NameMargin/NameRow" unique_id=30985839]
+[node name="NameLabel" type="Label" parent="Control/MainLayout/NameMargin/NameRow" unique_id=30985839]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Name:"
 label_settings = SubResource("LabelSettings_iljhn")
 
-[node name="NameValue" type="Label" parent="MainLayout/NameMargin/NameRow" unique_id=1388174023]
+[node name="NameValue" type="Label" parent="Control/MainLayout/NameMargin/NameRow" unique_id=1388174023]
 layout_mode = 2
 size_flags_horizontal = 0
 label_settings = SubResource("LabelSettings_uid8x")
 
-[node name="SizeMargin" type="MarginContainer" parent="MainLayout" unique_id=1756485164]
+[node name="SizeMargin" type="MarginContainer" parent="Control/MainLayout" unique_id=1756485164]
 layout_mode = 2
 theme_override_constants/margin_left = 80
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 200
 
-[node name="SizeRow" type="HBoxContainer" parent="MainLayout/SizeMargin" unique_id=1564228914]
+[node name="SizeRow" type="HBoxContainer" parent="Control/MainLayout/SizeMargin" unique_id=1564228914]
 layout_mode = 2
 
-[node name="SizeLabel" type="Label" parent="MainLayout/SizeMargin/SizeRow" unique_id=275124228]
+[node name="SizeLabel" type="Label" parent="Control/MainLayout/SizeMargin/SizeRow" unique_id=275124228]
 custom_minimum_size = Vector2(120, 0)
 layout_mode = 2
 text = "Size:"
 label_settings = SubResource("LabelSettings_7g7uf")
 
-[node name="SizeValue" type="Label" parent="MainLayout/SizeMargin/SizeRow" unique_id=692230586]
+[node name="SizeValue" type="Label" parent="Control/MainLayout/SizeMargin/SizeRow" unique_id=692230586]
 layout_mode = 2
 label_settings = SubResource("LabelSettings_selet")
 
-[node name="ButtonMargin" type="MarginContainer" parent="MainLayout" unique_id=2007216657]
+[node name="ButtonMargin" type="MarginContainer" parent="Control/MainLayout" unique_id=2007216657]
 layout_mode = 2
 theme_override_constants/margin_left = 80
 theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 80
 theme_override_constants/margin_bottom = 40
 
-[node name="ButtonRow" type="HBoxContainer" parent="MainLayout/ButtonMargin" unique_id=399409791]
+[node name="ButtonRow" type="HBoxContainer" parent="Control/MainLayout/ButtonMargin" unique_id=399409791]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 
-[node name="ButtonCancel" type="Button" parent="MainLayout/ButtonMargin/ButtonRow" unique_id=899427879]
+[node name="ButtonCancel" type="Button" parent="Control/MainLayout/ButtonMargin/ButtonRow" unique_id=899427879]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 2
@@ -199,7 +201,7 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_uid8x")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_7g7uf")
 text = "Cancel"
 
-[node name="ButtonDownload" type="Button" parent="MainLayout/ButtonMargin/ButtonRow" unique_id=1789791340]
+[node name="ButtonDownload" type="Button" parent="Control/MainLayout/ButtonMargin/ButtonRow" unique_id=1789791340]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 8
