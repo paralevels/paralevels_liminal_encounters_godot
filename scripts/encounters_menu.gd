@@ -6,13 +6,18 @@ const ENCOUNTER_SCENE := "res://scenes/encounter.tscn"
 const DISCOVERY_SCENE := "res://scenes/discovery.tscn"
 const PAYMENT_SCENE := "res://scenes/payment.tscn"
 const SHOW_ALL_ID := 0
+const DEFAULT_DOWNLOAD_SIZE := "Unknown"
 
 @onready var current_catalog: Button = $MainLayout/CurrentCatalog
 @onready var items_list: VBoxContainer = $MainLayout/ScrollContainer/ItemsList
 @onready var portal_button: Button = $MainLayout/Portal
+@onready var http_encounters_list: HTTPRequest = $HTTPEncountersList
 
 var catalogs: Array = []
 var encounters: Array = []
+var remote_encounter_sizes: Dictionary = {}
+var is_loading_remote_encounter_sizes := false
+var pending_encounter_overlay: Dictionary = {}
 
 func _ready():
 	_load_data()
@@ -20,9 +25,11 @@ func _ready():
 	_load_encounters_menu()
 	current_catalog.pressed.connect(_on_current_catalog_pressed)
 	portal_button.pressed.connect(_on_portal_pressed)
+	http_encounters_list.request_completed.connect(_on_encounters_list_request_completed)
 	# Connect event to callback only once
 	if not DownloadManagerAutoload.download_status_changed.is_connected(_on_download_status_changed):
 		DownloadManagerAutoload.download_status_changed.connect(_on_download_status_changed)
+	_fetch_remote_encounters_list()
 
 func _ensure_user_content_dir():
 	var dir := DirAccess.open("user://")
@@ -87,6 +94,60 @@ func _load_catalog_file(path: String) -> void:
 			}
 			catalogs[-1]["encounters"].append(e)
 
+func _fetch_remote_encounters_list() -> void:
+	is_loading_remote_encounter_sizes = true
+	var err := http_encounters_list.request(Settings.ENCOUNTER_REMOTE_SRC)
+	if err != OK:
+		is_loading_remote_encounter_sizes = false
+		push_warning("Failed to request remote encounter list.")
+
+func _on_encounters_list_request_completed(
+	res: int,
+	res_code: int,
+	_headers: PackedStringArray,
+	body: PackedByteArray) -> void:
+
+	is_loading_remote_encounter_sizes = false
+	if res != HTTPRequest.RESULT_SUCCESS or res_code < 200 or res_code >= 300:
+		pending_encounter_overlay = {}
+		push_warning("Failed to load remote encounters list.")
+		return
+
+	var data: Variant = JSON.parse_string(body.get_string_from_utf8())
+	if not (data is Array):
+		pending_encounter_overlay = {}
+		push_warning("Invalid remote encounters list data.")
+		return
+
+	remote_encounter_sizes.clear()
+	for item in data:
+		if not (item is Dictionary):
+			continue
+		var encounter_id := int(item.get("id", -1))
+		if encounter_id < 0:
+			continue
+		remote_encounter_sizes[encounter_id] = str(item.get("package_size", DEFAULT_DOWNLOAD_SIZE))
+
+	if not pending_encounter_overlay.is_empty():
+		var pending_encounter_id := int(pending_encounter_overlay.get("encounter_id", -1))
+		if remote_encounter_sizes.has(pending_encounter_id):
+			_show_encounter_download_overlay(
+				pending_encounter_id,
+				str(pending_encounter_overlay.get("name", "Package name")))
+		pending_encounter_overlay = {}
+
+func _encounter_download_size(encounter_id: int) -> String:
+	return str(remote_encounter_sizes.get(encounter_id, DEFAULT_DOWNLOAD_SIZE))
+
+func _show_encounter_download_overlay(encounter_id: int, encounter_title: String) -> void:
+	DownloadOverlay.show_overlay(
+		{
+			"encounter_id": encounter_id,
+			"name": encounter_title,
+			"size": _encounter_download_size(encounter_id),
+		},
+		DownloadManagerAutoload.queue_encounter.bind(encounter_id))
+
 func _load_catalogs_menu() -> void:
 	_clear_menu()
 	# Add catalogs to menu
@@ -134,7 +195,15 @@ func _on_encounter_item_pressed(item: EncountersMenuItem) -> void:
 	# Encounters menu item pressed
 	if not item.is_encounter_installed():
 		if item.encounter_code == Settings.CODE_DOWNLOAD_FREE:
-			DownloadManagerAutoload.queue_encounter(item.encounter_id)
+			if _encounter_download_size(item.encounter_id) == DEFAULT_DOWNLOAD_SIZE:
+				pending_encounter_overlay = {
+					"encounter_id": item.encounter_id,
+					"name": item.encounter_title,
+				}
+				if not is_loading_remote_encounter_sizes:
+					_fetch_remote_encounters_list()
+				return
+			_show_encounter_download_overlay(item.encounter_id, item.encounter_title)
 		elif item.encounter_code == Settings.CODE_DOWNLOAD_PAID:
 			_go_to_payment(item)
 		return
