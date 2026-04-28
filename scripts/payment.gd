@@ -247,8 +247,7 @@ func _on_in_app_store_event(event: Dictionary) -> void:
 						"app_store",
 						_purchase_id_from_ios_purchase(event),
 						"success",
-						"direct",
-						true)
+						"direct")
 			elif purchase_result == "error":
 				_handle_ios_purchase_failure(event, "purchase_response")
 		"restore":
@@ -261,8 +260,7 @@ func _on_in_app_store_event(event: Dictionary) -> void:
 						"app_store",
 						_purchase_id_from_ios_purchase(event),
 						"restored",
-						"store_restore",
-						true)
+						"store_restore")
 			elif restore_result == "error":
 				push_warning("App Store restore failed: %s" % str(event.get("error", "")))
 
@@ -512,8 +510,7 @@ func _process_android_restore_purchases(purchases: Array) -> void:
 			"google_play",
 			_purchase_id_from_android_purchase(purchase),
 			"restored",
-			"store_restore",
-			true)
+			"store_restore")
 
 func _process_android_new_purchase(purchases: Array) -> void:
 	for purchase in purchases:
@@ -527,8 +524,7 @@ func _process_android_new_purchase(purchases: Array) -> void:
 				"google_play",
 				_purchase_id_from_android_purchase(purchase),
 				"success",
-				"direct",
-				true)
+				"direct")
 			return
 		pending_android_purchase = purchase
 		android_billing.acknowledge_purchase(str(purchase.get("purchase_token", "")))
@@ -552,8 +548,7 @@ func _on_android_acknowledge_purchase_response(result: Dictionary) -> void:
 				"google_play",
 				_purchase_id_from_android_purchase(pending_android_purchase),
 				"success",
-				"direct",
-				true)
+				"direct")
 		pending_android_purchase = {}
 	else:
 		status_label.text = "Payment acknowledgement failed."
@@ -591,8 +586,7 @@ func _on_ios_iap_response(response_name: String, data: Dictionary) -> void:
 						"app_store",
 						_purchase_id_from_ios_purchase(data),
 						"success",
-						"direct",
-						true)
+						"direct")
 			else:
 				_handle_ios_purchase_failure(data, "purchase_response")
 		"transactionCurrentEntitlements":
@@ -604,16 +598,14 @@ func _on_ios_iap_response(response_name: String, data: Dictionary) -> void:
 						"app_store",
 						_purchase_id_from_ios_purchase(transaction),
 						"restored",
-						"store_restore",
-						true)
+						"store_restore")
 
 func _apply_owned_purchase(
 	encounter_id: int,
 	store: String,
 	purchase_id: String,
 	purchase_state: String,
-	purchase_source: String,
-	queue_download: bool
+	purchase_source: String
 ) -> void:
 	var paid_item := _paid_item_by_encounter_id(encounter_id)
 	var product_id := str(paid_item.get("product_id", Settings.payment_product_id_for_encounter(encounter_id)))
@@ -640,8 +632,6 @@ func _apply_owned_purchase(
 			"purchase_timestamp": _utc_timestamp(),
 		}
 	)
-	if queue_download:
-		_queue_download_if_needed(encounter_id)
 
 	if not active_purchase.is_empty() and int(active_purchase.get("encounter_id", -1)) == encounter_id:
 		active_purchase = {}
@@ -658,11 +648,6 @@ func _paid_item_by_encounter_id(encounter_id: int) -> Dictionary:
 		if int(item.get("encounter_id", -1)) == encounter_id:
 			return item
 	return {}
-
-func _queue_download_if_needed(encounter_id: int) -> void:
-	if _is_encounter_installed(encounter_id):
-		return
-	DownloadManagerAutoload.queue_encounter(encounter_id)
 
 func _is_encounter_installed(encounter_id: int) -> bool:
 	var res_path := "%s/%d/%s" % [Settings.RES_CONTENT_ENCOUNTERS, encounter_id, Settings.ENCOUNTER_FILE]

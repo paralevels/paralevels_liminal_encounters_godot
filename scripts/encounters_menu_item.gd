@@ -2,6 +2,8 @@ extends Button
 
 class_name EncountersMenuItem
 
+const PURCHASES_FILE := "user://data/purchases.json"
+
 @onready var title_label: Label = $MarginContainer/LabelContainer/TitleLabel
 @onready var status_label: Label = $MarginContainer/LabelContainer/StatusLabel
 
@@ -9,6 +11,22 @@ var encounter_id: int
 var encounter_catalog_id: int
 var encounter_title: String
 var encounter_code: int
+
+func _read_purchase_privileges() -> Dictionary:
+	if not FileAccess.file_exists(PURCHASES_FILE):
+		return {}
+	var file := FileAccess.open(PURCHASES_FILE, FileAccess.READ)
+	if not file:
+		return {}
+	var text := file.get_as_text()
+	file.close()
+	if text == "":
+		return {}
+	var data: Variant = JSON.parse_string(text)
+	return data if data is Dictionary else {}
+
+func _has_purchase_privilege() -> bool:
+	return _read_purchase_privileges().has("encounter_%d" % encounter_id)
 
 func _get_encounter_progress_status() -> int:
 	var key: String ="encounter_%d" % encounter_id
@@ -74,7 +92,7 @@ func is_encounter_installed() -> bool:
 func _refresh_status() -> void:
 	disabled = false
 	if not is_encounter_installed():
-		if encounter_code == Settings.CODE_DOWNLOAD_PAID:
+		if encounter_code == Settings.CODE_DOWNLOAD_PAID and not _has_purchase_privilege():
 			_decorate_locked()
 			return
 		var download_status := DownloadManagerAutoload.get_download_status("encounter", encounter_id)
