@@ -76,6 +76,20 @@ func queue_content(package: Dictionary) -> void:
 	if downloads_queue.size() == 1:
 		_process_queue()
 
+func get_active_download_progress() -> Dictionary:
+	if downloads_queue.is_empty():
+		return {}
+	var current_item: Dictionary = downloads_queue[0]
+	var content_type := str(current_item.get("content_type", "package"))
+	var content_id := int(current_item.get("id", -1))
+	return {
+		"content_type": content_type,
+		"id": content_id,
+		"status": get_download_status(content_type, content_id),
+		"downloaded_bytes": http_package.get_downloaded_bytes(),
+		"body_size": http_package.get_body_size(),
+	}
+
 func _is_package_in_queue(content_type: String, package_id: int) -> bool:
 	for p in downloads_queue:
 		if str(p.get("content_type", "package")) == content_type \
