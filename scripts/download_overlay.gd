@@ -4,6 +4,7 @@ extends CanvasLayer
 @onready var header_value: Label = $Control/MainLayout/HeaderMargin/HeaderValue
 @onready var name_value: Label = $Control/MainLayout/NameMargin/NameRow/NameValue
 @onready var size_value: Label = $Control/MainLayout/SizeMargin/SizeRow/SizeValue
+@onready var progress_value: Label = $Control/MainLayout/ProgressMargin/ProgressRow/ProgressValue
 @onready var cancel_button: Button = $Control/MainLayout/ButtonMargin/ButtonRow/ButtonCancel
 @onready var download_button: Button = $Control/MainLayout/ButtonMargin/ButtonRow/ButtonDownload
 

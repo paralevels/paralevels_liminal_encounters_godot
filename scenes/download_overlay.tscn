@@ -23,6 +23,12 @@ font_color = Color(0.8784314, 0.8784314, 0.8784314, 1)
 font_size = 36
 font_color = Color(0.8784314, 0.8784314, 0.8784314, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_8k4so"]
+font_size = 36
+
+[sub_resource type="LabelSettings" id="LabelSettings_wkud2"]
+font_size = 36
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t4a0t"]
 content_margin_left = 20.0
 content_margin_top = 20.0
@@ -161,7 +167,7 @@ layout_mode = 2
 theme_override_constants/margin_left = 80
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 80
-theme_override_constants/margin_bottom = 200
+theme_override_constants/margin_bottom = 40
 
 [node name="SizeRow" type="HBoxContainer" parent="Control/MainLayout/SizeMargin" unique_id=1564228914]
 layout_mode = 2
@@ -175,6 +181,26 @@ label_settings = SubResource("LabelSettings_7g7uf")
 [node name="SizeValue" type="Label" parent="Control/MainLayout/SizeMargin/SizeRow" unique_id=692230586]
 layout_mode = 2
 label_settings = SubResource("LabelSettings_selet")
+
+[node name="ProgressMargin" type="MarginContainer" parent="Control/MainLayout" unique_id=547639827]
+layout_mode = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 100
+
+[node name="ProgressRow" type="HBoxContainer" parent="Control/MainLayout/ProgressMargin" unique_id=1554809047]
+layout_mode = 2
+
+[node name="ProgressLabel" type="Label" parent="Control/MainLayout/ProgressMargin/ProgressRow" unique_id=996719510]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Progress:"
+label_settings = SubResource("LabelSettings_8k4so")
+
+[node name="ProgressValue" type="Label" parent="Control/MainLayout/ProgressMargin/ProgressRow" unique_id=2133620116]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_wkud2")
 
 [node name="ButtonMargin" type="MarginContainer" parent="Control/MainLayout" unique_id=2007216657]
 layout_mode = 2
