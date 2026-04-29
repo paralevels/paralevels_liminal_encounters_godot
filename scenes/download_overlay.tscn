@@ -53,6 +53,12 @@ content_margin_top = 20.0
 content_margin_right = 20.0
 content_margin_bottom = 20.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t4gyl"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7g7uf"]
 content_margin_left = 20.0
 content_margin_top = 20.0
@@ -78,6 +84,12 @@ content_margin_right = 20.0
 content_margin_bottom = 20.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lr6b1"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r5q7k"]
 content_margin_left = 20.0
 content_margin_top = 20.0
 content_margin_right = 20.0
@@ -224,6 +236,7 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_t4a0t")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_iljhn")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_selet")
 theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_uid8x")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_t4gyl")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_7g7uf")
 text = "Cancel"
 
@@ -237,5 +250,6 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_8k4so")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_wkud2")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_ca6ko")
 theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_lr6b1")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_r5q7k")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_eu1ss")
 text = "Download"
