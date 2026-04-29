@@ -18,11 +18,11 @@ func _read_purchase_privileges() -> Dictionary:
 	var file := FileAccess.open(PURCHASES_FILE, FileAccess.READ)
 	if not file:
 		return {}
-	var text := file.get_as_text()
+	var txt := file.get_as_text()
 	file.close()
-	if text == "":
+	if txt == "":
 		return {}
-	var data: Variant = JSON.parse_string(text)
+	var data: Variant = JSON.parse_string(txt)
 	return data if data is Dictionary else {}
 
 func has_purchase_privilege() -> bool:
