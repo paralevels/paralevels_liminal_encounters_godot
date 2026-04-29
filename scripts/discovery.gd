@@ -94,6 +94,8 @@ func _build_package_list():
 func _on_package_item_pressed(package: Dictionary) -> void:
 	DownloadOverlay.show_overlay(
 		{
+			"content_type": "package",
+			"id": int(package.get("id", -1)),
 			"name": package.get("title", "Untitled"),
 			"size": package.get("package_size", "Unknown"),
 		},

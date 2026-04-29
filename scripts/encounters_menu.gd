@@ -142,6 +142,8 @@ func _encounter_download_size(encounter_id: int) -> String:
 func _show_encounter_download_overlay(encounter_id: int, encounter_title: String) -> void:
 	DownloadOverlay.show_overlay(
 		{
+			"content_type": "encounter",
+			"id": encounter_id,
 			"encounter_id": encounter_id,
 			"name": encounter_title,
 			"size": _encounter_download_size(encounter_id),
