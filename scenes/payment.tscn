@@ -177,6 +177,21 @@ disabled = true
 text = "Purchase Selected"
 icon_alignment = 1
 
+[node name="Restore" type="Button" parent="MainContainer"]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_k43jj")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_68l3s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5mbi3")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_gbixf")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_xkqon")
+theme_override_styles/focus = SubResource("StyleBoxFlat_gfvfk")
+disabled = true
+visible = false
+text = "Restore Purchases"
+icon_alignment = 1
+
 [node name="Menu" type="Button" parent="MainContainer" unique_id=994365004]
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
