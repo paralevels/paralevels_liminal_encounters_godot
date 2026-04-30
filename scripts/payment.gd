@@ -761,8 +761,7 @@ func _has_unpurchased_paid_encounter() -> bool:
 	return false
 
 func _should_show_restore_button() -> bool:
-	return store_ready and _has_unpurchased_paid_encounter() \
-		and not _unrestored_unpurchased_product_ids().is_empty()
+	return store_ready and not _unrestored_unpurchased_product_ids().is_empty()
 
 func _unrestored_unpurchased_product_ids() -> Array:
 	var restored_product_ids := _read_restore_success_product_ids()
