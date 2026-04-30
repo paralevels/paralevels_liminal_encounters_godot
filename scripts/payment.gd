@@ -30,6 +30,7 @@ var pending_android_purchase: Dictionary = {}
 var store_ready := false
 var restore_in_progress := false
 var restored_purchase_count := 0
+var restore_product_ids: Array = []
 
 func _ready():
 	if not purchase_button.pressed.is_connected(_on_purchase_pressed):
@@ -384,6 +385,7 @@ func _on_restore_pressed() -> void:
 
 	restore_in_progress = true
 	restored_purchase_count = 0
+	restore_product_ids = _unrestored_unpurchased_product_ids()
 	status_label.text = "Restoring purchases."
 	_set_items_selectable(false)
 	_refresh_purchase_button()
@@ -752,9 +754,6 @@ func _has_local_purchase(purchases: Dictionary, encounter_id: int, product_id: S
 		return true
 	return purchases.has(product_id)
 
-func _has_any_local_purchase() -> bool:
-	return not _read_purchase_privileges().is_empty()
-
 func _has_unpurchased_paid_encounter() -> bool:
 	for item in paid_encounters:
 		if not bool(item.get("purchased", false)):
@@ -763,7 +762,19 @@ func _has_unpurchased_paid_encounter() -> bool:
 
 func _should_show_restore_button() -> bool:
 	return store_ready and _has_unpurchased_paid_encounter() \
-		and not _has_any_local_purchase() and not _was_restore_successful()
+		and not _unrestored_unpurchased_product_ids().is_empty()
+
+func _unrestored_unpurchased_product_ids() -> Array:
+	var restored_product_ids := _read_restore_success_product_ids()
+	var unrestored_product_ids: Array = []
+	for item in paid_encounters:
+		if bool(item.get("purchased", false)):
+			continue
+		var product_id := str(item.get("product_id", ""))
+		if product_id == "" or restored_product_ids.has(product_id) or unrestored_product_ids.has(product_id):
+			continue
+		unrestored_product_ids.append(product_id)
+	return unrestored_product_ids
 
 func _purchase_entitlement_key(encounter_id: int) -> String:
 	return "encounter_%d" % encounter_id
@@ -773,16 +784,34 @@ func _ensure_purchase_dir() -> void:
 	if dir:
 		dir.make_dir_recursive("user://data")
 
-func _was_restore_successful() -> bool:
-	return FileAccess.file_exists(RESTORE_SUCCESS_FILE)
+func _read_restore_success_product_ids() -> Array:
+	if not FileAccess.file_exists(RESTORE_SUCCESS_FILE):
+		return []
+	var file := FileAccess.open(RESTORE_SUCCESS_FILE, FileAccess.READ)
+	if not file:
+		return []
+	var text := file.get_as_text()
+	file.close()
+	if text == "":
+		return []
+	var data: Variant = JSON.parse_string(text)
+	if not data is Dictionary:
+		return []
+	var product_ids: Variant = data.get("product_ids", [])
+	return product_ids if product_ids is Array else []
 
 func _mark_restore_successful() -> void:
 	_ensure_purchase_dir()
+	var product_ids := _read_restore_success_product_ids()
+	for product_id in restore_product_ids:
+		if not product_ids.has(product_id):
+			product_ids.append(product_id)
 	var file := FileAccess.open(RESTORE_SUCCESS_FILE, FileAccess.WRITE)
 	if not file:
 		push_error("Failed to write restore success marker: %s" % RESTORE_SUCCESS_FILE)
 		return
 	file.store_string(JSON.stringify({
+		"product_ids": product_ids,
 		"restored_purchase_count": restored_purchase_count,
 		"timestamp": _utc_timestamp(),
 	}, "\t"))
@@ -796,6 +825,7 @@ func _mark_restore_failed(message: String) -> void:
 		return
 	file.store_string(JSON.stringify({
 		"message": message,
+		"product_ids": restore_product_ids,
 		"timestamp": _utc_timestamp(),
 	}, "\t"))
 	file.close()
