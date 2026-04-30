@@ -4,12 +4,16 @@ const ANDROID_BILLING_CLIENT := preload("res://addons/GodotGooglePlayBilling/Bil
 const PAYMENT_PACKAGE_ITEM_SCENE := preload("res://scenes/payment_package_item.tscn")
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
 const PURCHASES_FILE := "user://data/purchases.json"
+const RESTORE_SUCCESS_FILE := "user://data/restore_purchases_success.json"
+const RESTORE_FAILURE_FILE := "user://data/restore_purchases_failure.json"
 const PURCHASE_BUTTON_BASE_TEXT := "Purchase Selected"
+const RESTORE_BUTTON_BASE_TEXT := "Restore Purchases"
 const ANDROID_DEFAULT_PURCHASE_OPTION_ID := "buy"
 
 @onready var status_label: Label = $MainContainer/MarginContainer/Status
 @onready var package_list: VBoxContainer = $MainContainer/Body/PackageList
 @onready var purchase_button: Button = $MainContainer/Purchase
+@onready var restore_button: Button = $MainContainer/Restore
 @onready var menu_button: Button = $MainContainer/Menu
 
 var android_billing = null
@@ -24,10 +28,14 @@ var purchase_queue: Array = []
 var active_purchase: Dictionary = {}
 var pending_android_purchase: Dictionary = {}
 var store_ready := false
+var restore_in_progress := false
+var restored_purchase_count := 0
 
 func _ready():
 	if not purchase_button.pressed.is_connected(_on_purchase_pressed):
 		purchase_button.pressed.connect(_on_purchase_pressed)
+	if not restore_button.pressed.is_connected(_on_restore_pressed):
+		restore_button.pressed.connect(_on_restore_pressed)
 	menu_button.pressed.connect(_on_menu_pressed)
 	_load_paid_encounters()
 	_build_payment_view()
@@ -114,6 +122,9 @@ func _build_payment_view() -> void:
 		status_label.text = "No paid encounters available."
 		purchase_button.text = PURCHASE_BUTTON_BASE_TEXT
 		purchase_button.disabled = true
+		restore_button.text = RESTORE_BUTTON_BASE_TEXT
+		restore_button.disabled = true
+		restore_button.visible = false
 		return
 
 	for item in paid_encounters:
@@ -128,7 +139,7 @@ func _build_payment_view() -> void:
 	_refresh_purchase_button()
 
 func _preselect_requested_encounter() -> void:
-	var encounter_id := EncounterAutoloadSingleton.PAYMENT_ENCOUNTER_ID
+	var encounter_id: int = EncounterAutoloadSingleton.PAYMENT_ENCOUNTER_ID
 	if encounter_id < 0:
 		return
 	var item: PaymentPackageItem = item_by_encounter_id.get(encounter_id, null)
@@ -174,9 +185,6 @@ func _start_ios_iap() -> void:
 		if product_result != OK:
 			_show_payment_unavailable("App Store product loading failed to start (%d)." % product_result)
 			return
-		var restore_result: int = ios_iap.restore_purchases()
-		if restore_result != OK:
-			push_warning("App Store restore failed to start (%d)." % restore_result)
 		return
 
 	if Engine.has_singleton("IOSInAppPurchase"):
@@ -191,9 +199,6 @@ func _start_ios_iap() -> void:
 		if products_result != OK:
 			_show_payment_unavailable("App Store product loading failed to start (%d)." % products_result)
 			return
-		var entitlement_result: int = ios_iap.request("transactionCurrentEntitlements", {})
-		if entitlement_result != OK:
-			push_warning("App Store entitlement restore failed to start (%d)." % entitlement_result)
 		return
 
 	_show_payment_unavailable("Apple in-app purchase support is not installed. Add and enable the Godot iOS InAppStore plugin.")
@@ -262,7 +267,7 @@ func _on_in_app_store_event(event: Dictionary) -> void:
 						"restored",
 						"store_restore")
 			elif restore_result == "error":
-				push_warning("App Store restore failed: %s" % str(event.get("error", "")))
+				_finish_restore("App Store restore failed: %s" % str(event.get("error", "")))
 
 func _ios_event_product_id(event: Dictionary) -> String:
 	var product_id := str(event.get("product_id", ""))
@@ -328,6 +333,15 @@ func _refresh_purchase_button() -> void:
 	purchase_button.disabled = \
 		not store_ready or selected_count == 0 or not purchase_queue.is_empty() \
 		or not active_purchase.is_empty()
+	_refresh_restore_button()
+
+func _refresh_restore_button() -> void:
+	if restore_button == null:
+		return
+	restore_button.text = RESTORE_BUTTON_BASE_TEXT
+	restore_button.visible = _should_show_restore_button()
+	restore_button.disabled = not store_ready or restore_in_progress \
+		or not purchase_queue.is_empty() or not active_purchase.is_empty()
 
 func _selected_unpurchased_items() -> Array:
 	var selected_items: Array = []
@@ -357,6 +371,44 @@ func _on_purchase_pressed() -> void:
 	)
 	status_label.text = "Starting purchase."
 	_start_next_purchase()
+
+func _on_restore_pressed() -> void:
+	if not store_ready:
+		status_label.text = "Store purchases are still loading."
+		_refresh_restore_button()
+		return
+	if android_billing == null and ios_iap == null:
+		status_label.text = "Restore is available on Android and iOS builds."
+		_refresh_restore_button()
+		return
+
+	restore_in_progress = true
+	restored_purchase_count = 0
+	status_label.text = "Restoring purchases."
+	_set_items_selectable(false)
+	_refresh_purchase_button()
+	Event.log_payment_event(
+		Event.EVENT_PAYMENT_RESTORE_BUTTON_PRESSED,
+		-1,
+		-1,
+		{
+			"purchase_source": "store_restore",
+			"purchase_timestamp": _utc_timestamp(),
+		}
+	)
+
+	if android_billing != null:
+		android_billing.query_purchases(BillingClient.ProductType.INAPP)
+	elif ios_iap_kind == "in_app_store":
+		var restore_result: int = ios_iap.restore_purchases()
+		if restore_result != OK:
+			_finish_restore("App Store restore failed to start (%d)." % restore_result)
+			return
+		_start_restore_timeout()
+	elif ios_iap_kind == "ios_in_app_purchase":
+		var entitlement_result: int = ios_iap.request("transactionCurrentEntitlements", {})
+		if entitlement_result != OK:
+			_finish_restore("App Store restore failed to start (%d)." % entitlement_result)
 
 func _start_next_purchase() -> void:
 	if purchase_queue.is_empty():
@@ -478,8 +530,12 @@ func _optional_billing_string(value: Variant, fallback := "") -> String:
 
 func _on_android_query_purchases_response(query_result: Dictionary) -> void:
 	if int(query_result.get("response_code", -1)) != BillingClient.BillingResponseCode.OK:
+		if restore_in_progress:
+			_finish_restore("Google Play restore failed.")
 		return
 	_process_android_restore_purchases(query_result.get("purchases", []))
+	if restore_in_progress:
+		_finish_restore()
 
 func _on_android_purchase_updated(result: Dictionary) -> void:
 	if int(result.get("response_code", -1)) != BillingClient.BillingResponseCode.OK:
@@ -599,6 +655,8 @@ func _on_ios_iap_response(response_name: String, data: Dictionary) -> void:
 						_purchase_id_from_ios_purchase(transaction),
 						"restored",
 						"store_restore")
+			if restore_in_progress:
+				_finish_restore()
 
 func _apply_owned_purchase(
 	encounter_id: int,
@@ -632,6 +690,8 @@ func _apply_owned_purchase(
 			"purchase_timestamp": _utc_timestamp(),
 		}
 	)
+	if purchase_source == "store_restore" and restore_in_progress:
+		restored_purchase_count += 1
 
 	if not active_purchase.is_empty() and int(active_purchase.get("encounter_id", -1)) == encounter_id:
 		active_purchase = {}
@@ -692,6 +752,19 @@ func _has_local_purchase(purchases: Dictionary, encounter_id: int, product_id: S
 		return true
 	return purchases.has(product_id)
 
+func _has_any_local_purchase() -> bool:
+	return not _read_purchase_privileges().is_empty()
+
+func _has_unpurchased_paid_encounter() -> bool:
+	for item in paid_encounters:
+		if not bool(item.get("purchased", false)):
+			return true
+	return false
+
+func _should_show_restore_button() -> bool:
+	return store_ready and _has_unpurchased_paid_encounter() \
+		and not _has_any_local_purchase() and not _was_restore_successful()
+
 func _purchase_entitlement_key(encounter_id: int) -> String:
 	return "encounter_%d" % encounter_id
 
@@ -699,6 +772,33 @@ func _ensure_purchase_dir() -> void:
 	var dir := DirAccess.open("user://")
 	if dir:
 		dir.make_dir_recursive("user://data")
+
+func _was_restore_successful() -> bool:
+	return FileAccess.file_exists(RESTORE_SUCCESS_FILE)
+
+func _mark_restore_successful() -> void:
+	_ensure_purchase_dir()
+	var file := FileAccess.open(RESTORE_SUCCESS_FILE, FileAccess.WRITE)
+	if not file:
+		push_error("Failed to write restore success marker: %s" % RESTORE_SUCCESS_FILE)
+		return
+	file.store_string(JSON.stringify({
+		"restored_purchase_count": restored_purchase_count,
+		"timestamp": _utc_timestamp(),
+	}, "\t"))
+	file.close()
+
+func _mark_restore_failed(message: String) -> void:
+	_ensure_purchase_dir()
+	var file := FileAccess.open(RESTORE_FAILURE_FILE, FileAccess.WRITE)
+	if not file:
+		push_error("Failed to write restore failure marker: %s" % RESTORE_FAILURE_FILE)
+		return
+	file.store_string(JSON.stringify({
+		"message": message,
+		"timestamp": _utc_timestamp(),
+	}, "\t"))
+	file.close()
 
 func _utc_timestamp() -> String:
 	return Time.get_datetime_string_from_system(true) + "Z"
@@ -718,12 +818,37 @@ func _purchase_id_from_ios_purchase(purchase: Dictionary) -> String:
 
 func _show_payment_unavailable(message: String) -> void:
 	store_ready = false
+	restore_in_progress = false
 	status_label.text = message
 	_set_items_selectable(false)
 	_refresh_purchase_button()
 
+func _start_restore_timeout() -> void:
+	var timer := get_tree().create_timer(5.0)
+	timer.timeout.connect(_finish_restore_if_pending)
+
+func _finish_restore_if_pending() -> void:
+	if restore_in_progress:
+		_finish_restore()
+
+func _finish_restore(message := "") -> void:
+	var restore_succeeded := restored_purchase_count > 0
+	if message == "":
+		if restore_succeeded:
+			message = "Purchases restored."
+		else:
+			message = "No previous purchases were found."
+	if restore_succeeded:
+		_mark_restore_successful()
+	else:
+		_mark_restore_failed(message)
+	restore_in_progress = false
+	status_label.text = message
+	_set_items_selectable(true)
+	_refresh_purchase_button()
+
 func _log_payment_entered() -> void:
-	var encounter_id := EncounterAutoloadSingleton.PAYMENT_ENCOUNTER_ID
+	var encounter_id: int = EncounterAutoloadSingleton.PAYMENT_ENCOUNTER_ID
 	var paid_item := _paid_item_by_encounter_id(encounter_id)
 	Event.log_payment_event(
 		Event.EVENT_PAYMENT_ENTERED,
