@@ -470,7 +470,6 @@ func _set_items_selectable(enabled: bool) -> void:
 func _on_android_connected() -> void:
 	status_label.text = "Loading Google Play products."
 	android_billing.query_product_details(_all_product_ids(), BillingClient.ProductType.INAPP)
-	android_billing.query_purchases(BillingClient.ProductType.INAPP)
 
 func _on_android_connect_error(response_code: int, debug_message: String) -> void:
 	_show_payment_unavailable("Google Play Billing failed: %s (%d)" % [debug_message, response_code])
