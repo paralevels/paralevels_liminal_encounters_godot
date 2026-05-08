@@ -4,6 +4,7 @@ const ANDROID_BILLING_CLIENT := preload("res://addons/GodotGooglePlayBilling/Bil
 const PAYMENT_PACKAGE_ITEM_SCENE := preload("res://scenes/payment_package_item.tscn")
 const MAIN_MENU := "res://scenes/encounters_menu.tscn"
 const PURCHASES_FILE := "user://data/purchases.json"
+const RESTORE_CHECKED_FILE := "user://data/restore_purchases_checked.json"
 const RESTORE_SUCCESS_FILE := "user://data/restore_purchases_success.json"
 const RESTORE_FAILURE_FILE := "user://data/restore_purchases_failure.json"
 const PURCHASE_BUTTON_BASE_TEXT := "Purchase Selected"
@@ -763,13 +764,13 @@ func _should_show_restore_button() -> bool:
 	return store_ready and not _unrestored_unpurchased_product_ids().is_empty()
 
 func _unrestored_unpurchased_product_ids() -> Array:
-	var restored_product_ids := _read_restore_success_product_ids()
+	var checked_product_ids := _read_restore_checked_product_ids()
 	var unrestored_product_ids: Array = []
 	for item in paid_encounters:
 		if bool(item.get("purchased", false)):
 			continue
 		var product_id := str(item.get("product_id", ""))
-		if product_id == "" or restored_product_ids.has(product_id) or unrestored_product_ids.has(product_id):
+		if product_id == "" or checked_product_ids.has(product_id) or unrestored_product_ids.has(product_id):
 			continue
 		unrestored_product_ids.append(product_id)
 	return unrestored_product_ids
@@ -782,10 +783,17 @@ func _ensure_purchase_dir() -> void:
 	if dir:
 		dir.make_dir_recursive("user://data")
 
-func _read_restore_success_product_ids() -> Array:
-	if not FileAccess.file_exists(RESTORE_SUCCESS_FILE):
+func _read_restore_checked_product_ids() -> Array:
+	var product_ids := _read_restore_product_ids(RESTORE_CHECKED_FILE)
+	for product_id in _read_restore_product_ids(RESTORE_SUCCESS_FILE):
+		if not product_ids.has(product_id):
+			product_ids.append(product_id)
+	return product_ids
+
+func _read_restore_product_ids(path: String) -> Array:
+	if not FileAccess.file_exists(path):
 		return []
-	var file := FileAccess.open(RESTORE_SUCCESS_FILE, FileAccess.READ)
+	var file := FileAccess.open(path, FileAccess.READ)
 	if not file:
 		return []
 	var text := file.get_as_text()
@@ -798,12 +806,26 @@ func _read_restore_success_product_ids() -> Array:
 	var product_ids: Variant = data.get("product_ids", [])
 	return product_ids if product_ids is Array else []
 
-func _mark_restore_successful() -> void:
+func _mark_restore_checked() -> void:
 	_ensure_purchase_dir()
-	var product_ids := _read_restore_success_product_ids()
+	var product_ids := _read_restore_checked_product_ids()
 	for product_id in restore_product_ids:
 		if not product_ids.has(product_id):
 			product_ids.append(product_id)
+	var file := FileAccess.open(RESTORE_CHECKED_FILE, FileAccess.WRITE)
+	if not file:
+		push_error("Failed to write restore checked marker: %s" % RESTORE_CHECKED_FILE)
+		return
+	file.store_string(JSON.stringify({
+		"product_ids": product_ids,
+		"restored_purchase_count": restored_purchase_count,
+		"timestamp": _utc_timestamp(),
+	}, "\t"))
+	file.close()
+
+func _mark_restore_successful() -> void:
+	_ensure_purchase_dir()
+	var product_ids := _read_restore_checked_product_ids()
 	var file := FileAccess.open(RESTORE_SUCCESS_FILE, FileAccess.WRITE)
 	if not file:
 		push_error("Failed to write restore success marker: %s" % RESTORE_SUCCESS_FILE)
@@ -861,11 +883,14 @@ func _finish_restore_if_pending() -> void:
 
 func _finish_restore(message := "") -> void:
 	var restore_succeeded := restored_purchase_count > 0
+	var restore_checked := message == ""
 	if message == "":
 		if restore_succeeded:
 			message = "Purchases restored."
 		else:
 			message = "No previous purchases were found."
+	if restore_checked:
+		_mark_restore_checked()
 	if restore_succeeded:
 		_mark_restore_successful()
 	else:
