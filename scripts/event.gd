@@ -32,7 +32,7 @@ const APP_SERVER := "https://paralevels.com/api/event"
 const CONTENT_TYPE := "Content-Type: application/json"
 
 # Version
-const APP_VERSION := "1.1.2"
+const APP_VERSION := "1.1.3"
 const USER_ID_FILE := "user://data/event_user_id.txt"
 
 # Body
